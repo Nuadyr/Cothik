@@ -10,6 +10,8 @@ public sealed class RollPrompt
     public string Breakdown { get; init; } = "";
     public List<string> Tips { get; init; } = new();
     public string Reference { get; init; } = "";
+    /// <summary>True when the extra detail is safety-critical and must not be tucked away behind a toggle (death saves).</summary>
+    public bool ExpandDetails { get; init; }
 }
 
 /// <summary>Turns a character + a situation into "grab these physical dice, add this number".</summary>
@@ -83,6 +85,7 @@ public static class Advisor
             "Taking damage at 0 HP is a failure; a Critical Hit counts as two.",
         },
         Reference = "Death Saving Throws, p.28",
+        ExpandDetails = true,
     };
 
     public static RollPrompt Concentration(Character c, int damage)

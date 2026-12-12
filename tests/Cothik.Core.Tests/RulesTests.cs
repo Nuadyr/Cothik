@@ -104,6 +104,16 @@ public class RulesTests
     }
 
     [Fact]
+    public void OnlyDeathSaveForcesItsDetailOpen()
+    {
+        // The app collapses roll details by default; the death-save rules (natural 1 / natural 20) must never be hidden.
+        Assert.True(Advisor.DeathSave().ExpandDetails);
+        Assert.NotEmpty(Advisor.DeathSave().Tips);
+        Assert.False(Advisor.SkillCheck(Fighter(), "Athletics").ExpandDetails);
+        Assert.False(Advisor.Initiative(Fighter()).ExpandDetails);
+    }
+
+    [Fact]
     public void WeaponAttackWithNoWeaponDoesNotThrow()
     {
         var p = Advisor.WeaponAttack(new Character(), 3);

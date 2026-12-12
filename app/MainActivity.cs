@@ -48,7 +48,6 @@ public class MainActivity : Activity
     const int PlayTab = 1;
     const int SpellsTab = 2;
     const string TabKey = "tab";
-    string? _openGroup;
 
     static string? s_crashPath;
 
@@ -61,16 +60,28 @@ public class MainActivity : Activity
     LinearLayout _bar = null!;
     ScrollView? _scroll;
 
-    // Play tab
-    LinearLayout? _cardHost;
+    // Character tab: which page is open (OverviewPage = the list), and whether first-time setup is running
+    int _charStep = OverviewPage;
+    bool _setup;
+    bool _classMore;
+    bool _otherSkills;
+
+    // Play tab: PageHome is the list of situations; the others are one-level-down pages. A roll result replaces the page.
+    const string PageHome = "", PageAttack = "attack", PageTry = "try", PageHappening = "happening",
+        PageSaves = "saves", PageConcentration = "concentration";
+    string _playPage = PageHome;
     RollPrompt? _lastPrompt;
     int _concDamage = 10;
+    bool _allSkills;
 
-    // Spells tab
-    LinearLayout? _spellCardHost;
+    // "How this is worked out" is collapsed until asked for, and stays open once opened (this session only).
+    bool _showWhy;
+
+    // Spells tab: choosing a spell replaces the list with that spell; Back returns to the same scroll position.
     LinearLayout? _spellRows;
     TextView? _spellCount;
     SpellInfo? _selectedSpell;
+    int _spellListY;
     string _spellClass = "All";
     int _spellLevel = -1;
     string _spellQuery = "";
@@ -100,9 +111,11 @@ public class MainActivity : Activity
             if (File.Exists(s_crashPath)) _crashText = File.ReadAllText(s_crashPath);
 
             LoadCharacter();
-            int start = string.IsNullOrWhiteSpace(_c.Name) ? CharacterTab : PlayTab;
+            // A brand-new character is walked through the steps one at a time; otherwise open on Play.
+            _setup = string.IsNullOrWhiteSpace(_c.Name);
+            int start = _setup ? CharacterTab : PlayTab;
             _tab = savedInstanceState?.GetInt(TabKey, start) ?? start;
-            if (start == CharacterTab) _openGroup = StepWho;
+            if (_setup) _charStep = StepWho;
             BuildShell();
             Render();
         }
@@ -222,8 +235,6 @@ public class MainActivity : Activity
     void Render()
     {
         _content.RemoveAllViews();
-        _cardHost = null;
-        _spellCardHost = null;
         _spellRows = null;
         _spellCount = null;
 
@@ -263,7 +274,7 @@ public class MainActivity : Activity
         for (int i = 0; i < names.Length; i++)
         {
             int idx = i;
-            var chip = Chip(names[i], () => { _tab = idx; Render(); }, _tab == i);
+            var chip = Chip(names[i], () => SelectTab(idx), _tab == i);
             chip.Selected = _tab == i;
             int[] navIcons = { Resource.Drawable.cothik_ic_user, Resource.Drawable.cothik_ic_dice, Resource.Drawable.cothik_ic_star };
             SetIcon(chip, navIcons[i], 0);
@@ -272,6 +283,29 @@ public class MainActivity : Activity
             lp.SetMargins(Dp(3), 0, Dp(3), 0);
             _bar.AddView(chip, lp);
         }
+    }
+
+    /// <summary>Tapping another tab switches to it. Tapping the tab you are already on returns it to its list.</summary>
+    void SelectTab(int idx)
+    {
+        if (_tab == idx)
+        {
+            switch (idx)
+            {
+                case CharacterTab:
+                    if (!_setup) _charStep = OverviewPage;
+                    break;
+                case PlayTab:
+                    _lastPrompt = null;
+                    _playPage = PageHome;
+                    break;
+                default:
+                    _selectedSpell = null;
+                    break;
+            }
+        }
+        _tab = idx;
+        Render();
     }
 
     void BuildCrashBanner(LinearLayout col)
@@ -289,13 +323,53 @@ public class MainActivity : Activity
         }), 8);
     }
 
+    // ------------------------------------------------------------------ navigation helpers
+    //
+    // Design rule for every tab: ONE thing on screen at a time. A tab opens on a short list; each row opens a single
+    // page with a Back button at the top. Detail that only some people need sits one tap away.
+
+    /// <summary>Applies a state change, then redraws the tab from the top.</summary>
+    void Go(Action change)
+    {
+        change();
+        Later(Render);
+    }
+
+    /// <summary>Small left-aligned button (Back, "show more"). Keeps secondary actions visually quiet.</summary>
+    Button LeftChip(LinearLayout parent, string text, Action onClick, string? description = null, int topDp = 0)
+    {
+        var b = Chip(text, onClick);
+        if (description != null) b.ContentDescription = description;
+        var lp = new LinearLayout.LayoutParams(Wrap, Wrap);
+        lp.TopMargin = Dp(topDp);
+        parent.AddView(b, lp);
+        return b;
+    }
+
+    void BackButton(LinearLayout parent, Action onClick, string description) =>
+        LeftChip(parent, "Back", onClick, description);
+
+    /// <summary>A full-width row that opens a page (drill = true, shows a chevron) or does something straight away.</summary>
+    void Nav(LinearLayout parent, string title, string hint, Action onClick, int topDp = Tokens.SpaceS, bool drill = true)
+    {
+        var b = Chip($"{title}\n{hint}", onClick);
+        b.Gravity = GravityFlags.Start | GravityFlags.CenterVertical;
+        b.Background = Surface(CardC, Tokens.CornerCard);
+        b.SetPadding(Dp(Tokens.SpaceL), Dp(Tokens.SpaceM), Dp(Tokens.SpaceL), Dp(Tokens.SpaceM));
+        if (drill) SetIcon(b, 0, Resource.Drawable.cothik_ic_chevron_right);
+        b.ContentDescription = $"{title}, {hint}";
+        AddTo(parent, b, topDp);
+    }
+
     // ------------------------------------------------------------------ Character tab
 
-    const string StepWho = "1. Who are you?";
-    const string StepClass = "2. What can you do?";
-    const string StepScores = "3. How good are you?";
-    const string StepSkills = "4. What are you trained in?";
-    const string StepGear = "5. What do you carry?";
+    static readonly string[] StepTitles =
+    {
+        "Who are you?", "What can you do?", "How good are you?", "What are you trained in?", "What do you carry?",
+    };
+    const int StepWho = 0, StepClass = 1, StepScores = 2, StepSkills = 3, StepGear = 4;
+    const int StepCount = 5;
+    const int NotesPage = 5, NumbersPage = 6, OverviewPage = -1;
     const int DefaultScore = 10;
     const int BackgroundSkills = 2;
     const int MinLevel = 1, MaxLevel = 20, MinScore = 1, MaxScore = 30;
@@ -311,83 +385,205 @@ public class MainActivity : Activity
         [Ability.Cha] = "Talking and presence",
     };
 
+    static readonly Dictionary<string, string> SkillHints = new()
+    {
+        ["Acrobatics"] = "Keep your balance, tumble", ["Animal Handling"] = "Calm or steer an animal",
+        ["Arcana"] = "Recall magic lore", ["Athletics"] = "Climb, jump, swim, shove",
+        ["Deception"] = "Lie convincingly", ["History"] = "Recall past events",
+        ["Insight"] = "Tell if someone is honest", ["Intimidation"] = "Threaten someone",
+        ["Investigation"] = "Search for clues", ["Medicine"] = "Diagnose or stabilise",
+        ["Nature"] = "Recall plants, animals, terrain", ["Perception"] = "Notice something",
+        ["Performance"] = "Entertain people", ["Persuasion"] = "Talk someone round",
+        ["Religion"] = "Recall gods and rites", ["Sleight of Hand"] = "Pick a pocket, palm an item",
+        ["Stealth"] = "Sneak or hide", ["Survival"] = "Track, forage, find the way",
+    };
+
     void BuildCharacter(LinearLayout col)
     {
-        Heading(col, "Your character", Tokens.TextHeadline);
-        bool named = !string.IsNullOrWhiteSpace(_c.Name);
-        if (named) BuildNumbers(col);
-        else AddTo(col, Tx("Five short steps. Everything saves as you go.", Tokens.TextBody, Dim), Tokens.SpaceXs);
-
-        bool who = named && !string.IsNullOrEmpty(_c.Species) && !string.IsNullOrEmpty(_c.Background);
-        Group(col, StepWho, Status(who, "Name, species, background"), g =>
-        {
-            Field(g, "Name", Edit(_c.Name, "Character name", v => { _c.Name = v; Save(); }));
-            Field(g, "Species (what you are)", DropOptional(Rules.Species, _c.Species, "Choose a species", v => { _c.Species = v; Save(); Later(Refresh); }));
-            Field(g, "Background (your life before adventuring)", DropOptional(Rules.Backgrounds, _c.Background, "Choose a background", v => { _c.Background = v; Save(); Later(Refresh); }));
-            Next(g, StepClass);
-        });
-
-        Group(col, StepClass, $"✓ {_c.ClassName}, level {_c.Level}", g =>
-        {
-            Field(g, "Class (your adventuring job)", Drop(GameData.Classes.Select(k => k.Name).ToList(), _c.ClassName, v =>
-            {
-                string oldClass = _c.ClassName;
-                int? oldHp = _c.CurrentHp;
-                Offer($"Class is now {v}. HP reset to full.", () => { _c.ClassName = oldClass; _c.CurrentHp = oldHp; });
-                _c.ClassName = v;
-                _c.CurrentHp = null; // new class starts at full HP
-                NormalizeHp();
-                Save();
-                Later(Refresh);
-            }));
-            AddTo(g, Stepper("Level (new characters are usually 1)", () => _c.Level, MinLevel, MaxLevel, v => { _c.Level = v; NormalizeHp(); Save(); }), Tokens.SpaceS);
-            AddTo(Card(g), Tx(ClassGuide()), 0);
-            Next(g, StepScores);
-        });
-
-        bool scored = Abilities.All.Any(a => _c.Get(a) != DefaultScore);
-        Group(col, StepScores, Status(scored, "Six ability scores"), g =>
-        {
-            AddTo(g, Tx("Not sure? Use 15, 14, 13, 12, 10, 8, with the highest in your class's primary ability. Then your background adds +2 and +1, or +1 to three scores.", Tokens.TextLabel, Dim), Tokens.SpaceS);
-            foreach (var a in Abilities.All)
-            {
-                var ab = a;
-                string label = $"{ab.Name()} {_c.Get(ab)} gives {Rules.Signed(Rules.AbilityMod(_c.Get(ab)))}\n{AbilityHints[ab]}";
-                AddTo(g, Stepper(label, () => _c.Get(ab), MinScore, MaxScore, v => { _c.Set(ab, v); NormalizeHp(); Save(); }), Tokens.SpaceS);
-            }
-            Next(g, StepSkills);
-        });
-
-        var cls = GameData.FindClass(_c.ClassName);
-        int wanted = (cls?.SkillChoices ?? 0) + BackgroundSkills;
-        int picked = Rules.Skills.Count(x => Rules.HasSkill(_c, x.Name));
-        Group(col, StepSkills, Status(picked >= wanted, $"{picked} of {wanted} chosen"), g =>
-        {
-            AddTo(g, Tx($"Your class gives {cls?.SkillChoices ?? 0} (marked ★). Your background gives {BackgroundSkills} more: check which in your book.", Tokens.TextLabel, Dim), Tokens.SpaceS);
-            foreach (var (name, ability) in Rules.Skills)
-            {
-                string skill = name;
-                bool fromClass = cls != null && (cls.SkillOptions == null || cls.SkillOptions.Contains(skill, StringComparer.OrdinalIgnoreCase));
-                var cb = Tick($"{(fromClass ? "★ " : "")}{skill} ({ability.Short()}) {Rules.Signed(Rules.SkillBonus(_c, skill))}\n{SkillHints.GetValueOrDefault(skill, "")}", Rules.HasSkill(_c, skill), on =>
-                {
-                    _c.SkillProficiencies.RemoveAll(x => string.Equals(x, skill, StringComparison.OrdinalIgnoreCase));
-                    if (on) _c.SkillProficiencies.Add(skill);
-                    Save();
-                    Later(Refresh);
-                });
-                AddTo(g, cb, Tokens.SpaceXs);
-            }
-            Next(g, StepGear);
-        });
-
-        Group(col, StepGear, Status(_c.Weapons.Count > 0, "Weapons"), BuildWeapons);
-
-        if (!named) BuildNumbers(col);
-        Heading(col, "Notes");
-        AddTo(Card(col), Edit(_c.Notes, "Backstory, bonds, reminders", v => { _c.Notes = v; Save(); }, multiline: true), 0);
+        if (_charStep == OverviewPage) BuildOverview(col);
+        else BuildCharacterPage(col, _charStep);
     }
 
+    string Summary()
+    {
+        string who = string.Join(" ", new[] { $"Level {_c.Level}", _c.Species, _c.ClassName }.Where(s => !string.IsNullOrWhiteSpace(s)));
+        return string.IsNullOrWhiteSpace(_c.Background) ? who : $"{who} · {_c.Background}";
+    }
+
+    int SkillsWanted() => (GameData.FindClass(_c.ClassName)?.SkillChoices ?? 0) + BackgroundSkills;
+
+    int SkillsPicked() => Rules.Skills.Count(x => Rules.HasSkill(_c, x.Name));
+
     static string Status(bool done, string text) => done ? $"✓ {text}" : text;
+
+    string StepStatus(int step)
+    {
+        switch (step)
+        {
+            case StepWho:
+                return Status(!string.IsNullOrWhiteSpace(_c.Name) && !string.IsNullOrEmpty(_c.Species) && !string.IsNullOrEmpty(_c.Background),
+                    "Name, species, background");
+            case StepClass:
+                return $"✓ {_c.ClassName}, level {_c.Level}";
+            case StepScores:
+                return Status(Abilities.All.Any(a => _c.Get(a) != DefaultScore), "Six ability scores");
+            case StepSkills:
+                return Status(SkillsPicked() >= SkillsWanted(), $"{SkillsPicked()} of {SkillsWanted()} chosen");
+            case StepGear:
+                return Status(_c.Weapons.Count > 0, "Weapons");
+            case NotesPage:
+                return "Backstory and reminders";
+            default:
+                return "Bonuses and saves";
+        }
+    }
+
+    /// <summary>The Character tab's home: who this is, and one row per page. Nothing else.</summary>
+    void BuildOverview(LinearLayout col)
+    {
+        bool named = !string.IsNullOrWhiteSpace(_c.Name);
+        Heading(col, named ? _c.Name : "Your character", Tokens.TextHeadline);
+        AddTo(col, Tx(Summary(), Tokens.TextBody, Dim), Tokens.SpaceXs);
+        for (int i = 0; i < StepCount; i++)
+        {
+            int step = i;
+            Nav(col, StepTitles[i], StepStatus(i), () => Go(() => _charStep = step), i == 0 ? Tokens.SpaceM : Tokens.SpaceS);
+        }
+        Nav(col, "Notes", StepStatus(NotesPage), () => Go(() => _charStep = NotesPage), Tokens.SpaceL);
+        Nav(col, "All my numbers", StepStatus(NumbersPage), () => Go(() => _charStep = NumbersPage));
+    }
+
+    /// <summary>One page of the character. First-time players get Back / Next and a step counter; everyone else gets a Back button.</summary>
+    void BuildCharacterPage(LinearLayout col, int step)
+    {
+        bool wizard = _setup && step < StepCount;
+        if (!wizard) BackButton(col, () => Go(() => _charStep = OverviewPage), "Back to your character");
+
+        string title = step < StepCount ? StepTitles[step] : step == NotesPage ? "Notes" : "All my numbers";
+        Heading(col, title, Tokens.TextHeadline);
+        if (wizard) AddTo(col, Tx($"Step {step + 1} of {StepCount}. Everything saves as you go.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+
+        switch (step)
+        {
+            case StepWho: BuildWhoPage(col); break;
+            case StepClass: BuildClassPage(col); break;
+            case StepScores: BuildScoresPage(col); break;
+            case StepSkills: BuildSkillsPage(col); break;
+            case StepGear: BuildWeapons(col); break;
+            case NotesPage: AddTo(Card(col), Edit(_c.Notes, "Backstory, bonds, reminders", v => { _c.Notes = v; Save(); }, multiline: true), 0); break;
+            default: BuildNumbersPage(col); break;
+        }
+
+        if (wizard) BuildWizardButtons(col, step);
+    }
+
+    void BuildWizardButtons(LinearLayout col, int step)
+    {
+        bool last = step == StepCount - 1;
+        var row = Row();
+        if (step > 0) AddW(row, Chip("Back", () => Go(() => _charStep = step - 1)));
+        AddW(row, Chip(last ? "Finish" : "Next", () => Go(() =>
+        {
+            if (last)
+            {
+                _setup = false;
+                _charStep = OverviewPage;
+                _tab = PlayTab;
+            }
+            else
+            {
+                _charStep = step + 1;
+            }
+        }), true));
+        AddTo(col, row, Tokens.SpaceL);
+    }
+
+    void BuildWhoPage(LinearLayout g)
+    {
+        Field(g, "Name", Edit(_c.Name, "Character name", v => { _c.Name = v; Save(); }));
+        Field(g, "Species (what you are)", DropOptional(Rules.Species, _c.Species, "Choose a species", v => { _c.Species = v; Save(); }));
+        Field(g, "Background (your life before adventuring)", DropOptional(Rules.Backgrounds, _c.Background, "Choose a background", v => { _c.Background = v; Save(); }));
+    }
+
+    void BuildClassPage(LinearLayout g)
+    {
+        Field(g, "Class (your adventuring job)", Drop(GameData.Classes.Select(k => k.Name).ToList(), _c.ClassName, v =>
+        {
+            string oldClass = _c.ClassName;
+            int? oldHp = _c.CurrentHp;
+            Offer($"Class is now {v}. HP reset to full.", () => { _c.ClassName = oldClass; _c.CurrentHp = oldHp; });
+            _c.ClassName = v;
+            _c.CurrentHp = null; // new class starts at full HP
+            NormalizeHp();
+            Save();
+            Later(Refresh);
+        }));
+        AddTo(g, Stepper("Level (new characters are usually 1)", () => _c.Level, MinLevel, MaxLevel, v => { _c.Level = v; NormalizeHp(); Save(); }), Tokens.SpaceS);
+        AddTo(Card(g), Tx(ClassSummary()), 0);
+        LeftChip(g, _classMore ? "Hide class details" : $"More about {_c.ClassName}", () => { _classMore = !_classMore; Later(Refresh); }, null, Tokens.SpaceS);
+        if (_classMore) AddTo(Card(g), Tx(ClassDetails()), 0);
+    }
+
+    void BuildScoresPage(LinearLayout g)
+    {
+        AddTo(g, Tx("Not sure? Use 15, 14, 13, 12, 10, 8, with the highest in your class's primary ability. Then your background adds +2 and +1, or +1 to three scores.", Tokens.TextLabel, Dim), Tokens.SpaceS);
+        foreach (var a in Abilities.All)
+        {
+            var ab = a;
+            string label = $"{ab.Name()} {_c.Get(ab)} gives {Rules.Signed(Rules.AbilityMod(_c.Get(ab)))}\n{AbilityHints[ab]}";
+            AddTo(g, Stepper(label, () => _c.Get(ab), MinScore, MaxScore, v => { _c.Set(ab, v); NormalizeHp(); Save(); }), Tokens.SpaceS);
+        }
+    }
+
+    CheckBox SkillTick(string skill, Ability ability)
+    {
+        string text = $"{skill} ({ability.Short()}) {Rules.Signed(Rules.SkillBonus(_c, skill))}\n{SkillHints.GetValueOrDefault(skill, "")}";
+        return Tick(text, Rules.HasSkill(_c, skill), on =>
+        {
+            _c.SkillProficiencies.RemoveAll(x => string.Equals(x, skill, StringComparison.OrdinalIgnoreCase));
+            if (on) _c.SkillProficiencies.Add(skill);
+            Save();
+            Later(Refresh);
+        });
+    }
+
+    /// <summary>Only the skills the class offers are shown first; the rest (for the background's picks) are one tap away.</summary>
+    void BuildSkillsPage(LinearLayout g)
+    {
+        var cls = GameData.FindClass(_c.ClassName);
+        bool FromClass(string skill) => cls != null && (cls.SkillOptions == null || cls.SkillOptions.Contains(skill, StringComparer.OrdinalIgnoreCase));
+
+        AddTo(g, Tx($"{SkillsPicked()} of {SkillsWanted()} chosen", Tokens.TextTitle, null, true), Tokens.SpaceS);
+        AddTo(g, Tx($"Your class lets you pick {cls?.SkillChoices ?? 0} of these. Your background gives {BackgroundSkills} more: check which in your book.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+
+        foreach (var (name, ability) in Rules.Skills)
+            if (FromClass(name)) AddTo(g, SkillTick(name, ability), Tokens.SpaceXs);
+
+        var others = Rules.Skills.Where(x => !FromClass(x.Name)).ToList();
+        if (others.Count == 0) return;
+        if (_otherSkills || others.Any(x => Rules.HasSkill(_c, x.Name)))
+        {
+            AddTo(g, Tx("Other skills (for your background's picks)", Tokens.TextLabel, Dim), Tokens.SpaceM);
+            foreach (var (name, ability) in others) AddTo(g, SkillTick(name, ability), Tokens.SpaceXs);
+        }
+        else
+        {
+            LeftChip(g, $"Show the other {others.Count} skills", () => { _otherSkills = true; Later(Refresh); }, null, Tokens.SpaceS);
+        }
+    }
+
+    void BuildNumbersPage(LinearLayout g)
+    {
+        var card = Card(g);
+        void Line(string k, string v) => AddTo(card, KeyVal(k, v), Tokens.SpaceXs);
+        Line("Max Hit Points", Rules.MaxHp(_c).ToString());
+        Line("Proficiency Bonus", Rules.Signed(Rules.ProficiencyBonus(_c.Level)));
+        Line("Initiative", Rules.Signed(Rules.InitiativeBonus(_c)));
+        Line("Passive Perception", Rules.PassivePerception(_c).ToString());
+        if (Rules.SpellSaveDc(_c) is int dc) Line("Spell save DC", dc.ToString());
+        if (Rules.SpellAttackBonus(_c) is int atk) Line("Spell attack", Rules.Signed(atk));
+        foreach (var a in Abilities.All) Line(a.Name() + " save", Rules.Signed(Rules.SaveBonus(_c, a)));
+    }
 
     void Field(LinearLayout parent, string label, View input)
     {
@@ -398,9 +594,6 @@ public class MainActivity : Activity
         AddTo(parent, input, Tokens.SpaceXs);
     }
 
-    void Next(LinearLayout parent, string step) =>
-        AddTo(parent, Chip($"Next: {step[(step.IndexOf(' ') + 1)..]}", () => { _openGroup = step; Later(Refresh); }), Tokens.SpaceM);
-
     CheckBox Tick(string text, bool on, Action<bool> changed)
     {
         var cb = new CheckBox(this) { Text = text, Checked = on };
@@ -410,9 +603,11 @@ public class MainActivity : Activity
         return cb;
     }
 
-    void BuildNumbers(LinearLayout col)
+    /// <summary>Hit Points live on the Play tab: that is where they change.</summary>
+    void BuildHp(LinearLayout col)
     {
-        var nums = Card(col);
+        var nums = NewCard();
+        AddTo(col, nums, Tokens.SpaceL);
         AddTo(nums, Tx($"Hit Points {Rules.CurrentHp(_c)} / {Rules.MaxHp(_c)}", Tokens.TextTitle, null, true), 0);
         var hpRow = Row();
         foreach (int delta in new[] { -HpBigStep, -HpSmallStep, HpSmallStep, HpBigStep })
@@ -424,19 +619,6 @@ public class MainActivity : Activity
         }
         AddW(hpRow, Chip("Full", () => { _c.CurrentHp = Rules.MaxHp(_c); Save(); Later(Refresh); }));
         AddTo(nums, hpRow, Tokens.SpaceS);
-
-        const string More = "All my numbers";
-        Group(col, More, "Bonuses and saves", g =>
-        {
-            var card = Card(g);
-            void Line(string k, string v) => AddTo(card, KeyVal(k, v), Tokens.SpaceXs);
-            Line("Proficiency Bonus", Rules.Signed(Rules.ProficiencyBonus(_c.Level)));
-            Line("Initiative", Rules.Signed(Rules.InitiativeBonus(_c)));
-            Line("Passive Perception", Rules.PassivePerception(_c).ToString());
-            if (Rules.SpellSaveDc(_c) is int dc) Line("Spell save DC", dc.ToString());
-            if (Rules.SpellAttackBonus(_c) is int atk) Line("Spell attack", Rules.Signed(atk));
-            foreach (var a in Abilities.All) Line(a.Name() + " save", Rules.Signed(Rules.SaveBonus(_c, a)));
-        });
     }
 
     void BuildWeapons(LinearLayout g)
@@ -508,16 +690,24 @@ public class MainActivity : Activity
         Later(Refresh);
     }
 
-    string ClassGuide()
+    /// <summary>The two lines a beginner needs when choosing a class.</summary>
+    string ClassSummary()
+    {
+        var k = GameData.FindClass(_c.ClassName);
+        if (k == null) return "";
+        return $"{k.Name}: Hit Point Die d{k.HitDie}. Primary ability: {k.PrimaryAbility}.\n" +
+               $"Saving throws: {string.Join(" and ", k.SavingThrows)}.";
+    }
+
+    /// <summary>Everything else about the class, behind "More about ...".</summary>
+    string ClassDetails()
     {
         var k = GameData.FindClass(_c.ClassName);
         if (k == null) return "";
         string skills = k.SkillOptions != null
             ? $"choose {k.SkillChoices} from {string.Join(", ", k.SkillOptions)}"
             : $"choose any {k.SkillChoices}";
-        var s = $"{k.Name}: Hit Point Die d{k.HitDie}. Primary ability: {k.PrimaryAbility}.\n" +
-                $"Saving throws: {string.Join(" and ", k.SavingThrows)}.\nSkills: {skills}.\n" +
-                $"Weapons: {k.WeaponProficiencies}. Armor: {k.ArmorTraining}.";
+        var s = $"Skills: {skills}.\nWeapons: {k.WeaponProficiencies}. Armor: {k.ArmorTraining}.";
         if (!string.IsNullOrEmpty(k.ToolProficiencies)) s += $"\nTools: {k.ToolProficiencies}.";
         s += "\nStarting equipment (pick one):\n" + string.Join("\n", k.StartingEquipment);
         if (!string.IsNullOrEmpty(k.SpellcastingAbility)) s += $"\nSpellcasting ability: {k.SpellcastingAbility}.";
@@ -527,83 +717,104 @@ public class MainActivity : Activity
 
     // ------------------------------------------------------------------ Play tab
 
-    static readonly Dictionary<string, string> SkillHints = new()
-    {
-        ["Acrobatics"] = "Keep your balance, tumble", ["Animal Handling"] = "Calm or steer an animal",
-        ["Arcana"] = "Recall magic lore", ["Athletics"] = "Climb, jump, swim, shove",
-        ["Deception"] = "Lie convincingly", ["History"] = "Recall past events",
-        ["Insight"] = "Tell if someone is honest", ["Intimidation"] = "Threaten someone",
-        ["Investigation"] = "Search for clues", ["Medicine"] = "Diagnose or stabilise",
-        ["Nature"] = "Recall plants, animals, terrain", ["Perception"] = "Notice something",
-        ["Performance"] = "Entertain people", ["Persuasion"] = "Talk someone round",
-        ["Religion"] = "Recall gods and rites", ["Sleight of Hand"] = "Pick a pocket, palm an item",
-        ["Stealth"] = "Sneak or hide", ["Survival"] = "Track, forage, find the way",
-    };
-
     void BuildPlay(LinearLayout col)
+    {
+        if (_lastPrompt != null)
+        {
+            bool fromHome = _playPage == PageHome;
+            BackButton(col, () => Go(() => _lastPrompt = null), fromHome ? "Back to what's happening" : "Back to the choices");
+            AddResult(col, _lastPrompt);
+            if (!fromHome)
+            {
+                var done = Chip("Done", () => Go(() => { _lastPrompt = null; _playPage = PageHome; }));
+                done.ContentDescription = "Done, back to what's happening";
+                AddTo(col, done, Tokens.SpaceM);
+            }
+            return;
+        }
+
+        switch (_playPage)
+        {
+            case PageAttack: BuildAttackPage(col); break;
+            case PageTry: BuildTryPage(col); break;
+            case PageHappening: BuildHappeningPage(col); break;
+            case PageSaves: BuildSavesPage(col); break;
+            case PageConcentration: BuildConcentrationPage(col); break;
+            default: BuildPlayHome(col); break;
+        }
+    }
+
+    void BuildPlayHome(LinearLayout col)
     {
         Heading(col, "What's happening?", Tokens.TextHeadline);
         AddTo(col, Tx("Pick one. Cothik tells you which dice to roll.", Tokens.TextBody, Dim), Tokens.SpaceXs);
-
-        _cardHost = Col();
-        _cardHost.AccessibilityLiveRegion = AccessibilityLiveRegion.Polite;
-        AddTo(col, _cardHost, Tokens.SpaceM);
-        if (_lastPrompt != null) _cardHost.AddView(RollCardView(_lastPrompt));
-
-        Group(col, "I'm attacking", "Weapon or spell", g =>
-        {
-            for (int i = 0; i < _c.Weapons.Count; i++)
-            {
-                int idx = i;
-                Option(g, _c.Weapons[i].Name, () => Show(Advisor.WeaponAttack(_c, idx)));
-            }
-            if (_c.Weapons.Count == 0) Option(g, "Add a weapon first", () => { _tab = CharacterTab; Render(); });
-            Option(g, "Cast a spell", () => { _tab = SpellsTab; Render(); });
-        });
-
-        Group(col, "I'm trying something", "Sneak, search, persuade", g =>
-        {
-            foreach (var (name, _) in Rules.Skills)
-            {
-                string skill = name;
-                string hint = SkillHints.GetValueOrDefault(skill, skill);
-                Option(g, $"{hint} ({skill})", () => Show(Advisor.SkillCheck(_c, skill)));
-            }
-            Option(g, "Notice without looking (Passive Perception)", () => Show(Advisor.PassivePerception(_c)));
-        });
-
-        Group(col, "Something is happening to me", "Traps, spells, damage", g =>
-        {
-            AddTo(g, Tx("The DM asks for a saving throw:", Tokens.TextLabel, Dim), Tokens.SpaceS);
-            foreach (var a in Abilities.All)
-            {
-                var ab = a;
-                Option(g, ab.Name() + " save", () => Show(Advisor.SavingThrow(_c, ab)));
-            }
-            AddTo(g, Tx("Hurt while concentrating on a spell? Damage taken:", Tokens.TextLabel, Dim), Tokens.SpaceM);
-            AddTo(g, Edit(_concDamage.ToString(), "Damage", v => { if (int.TryParse(v, out var n)) _concDamage = Math.Clamp(n, 0, 1000); }, number: true), Tokens.SpaceXs);
-            Option(g, "Check concentration", () => Show(Advisor.Concentration(_c, _concDamage)));
-            Option(g, "I'm at 0 Hit Points (death save)", () => Show(Advisor.DeathSave()));
-        });
-
-        Group(col, "A fight is starting", "Turn order", g => Option(g, "Roll initiative", () => Show(Advisor.Initiative(_c))));
-        Group(col, "We're taking a short rest", "Heal", g => Option(g, "Spend a Hit Die", () => Show(Advisor.ShortRestHitDie(_c))));
+        Nav(col, "I'm attacking", "Weapon or spell", () => Go(() => _playPage = PageAttack), Tokens.SpaceM);
+        Nav(col, "I'm trying something", "Sneak, search, persuade", () => Go(() => _playPage = PageTry));
+        Nav(col, "Something is happening to me", "Traps, spells, damage", () => Go(() => _playPage = PageHappening));
+        Nav(col, "A fight is starting", "Roll initiative", () => Show(Advisor.Initiative(_c)), Tokens.SpaceS, false);
+        Nav(col, "We're taking a short rest", "Spend a Hit Die", () => Show(Advisor.ShortRestHitDie(_c)), Tokens.SpaceS, false);
+        BuildHp(col);
     }
 
-    void Group(LinearLayout col, string title, string hint, Action<LinearLayout> body)
+    void PlayPageTop(LinearLayout col, string title, string back, string? subtitle = null)
     {
-        bool open = _openGroup == title;
-        var header = Chip($"{title}\n{hint}", () => { _openGroup = open ? null : title; Later(Refresh); });
-        header.Gravity = GravityFlags.Start | GravityFlags.CenterVertical;
-        header.Background = Surface(CardC, Tokens.CornerCard);
-        header.SetPadding(Dp(Tokens.SpaceL), Dp(Tokens.SpaceM), Dp(Tokens.SpaceL), Dp(Tokens.SpaceM));
-        SetIcon(header, 0, open ? Resource.Drawable.cothik_ic_chevron_up : Resource.Drawable.cothik_ic_chevron_down);
-        header.ContentDescription = $"{title}, {hint}, {(open ? "expanded" : "collapsed")}";
-        AddTo(col, header, Tokens.SpaceS);
-        if (!open) return;
-        var inner = Col();
-        body(inner);
-        AddTo(col, inner, 0);
+        BackButton(col, () => Go(() => _playPage = back), back == PageHome ? "Back to what's happening" : "Back to something is happening to me");
+        Heading(col, title, Tokens.TextHeadline);
+        if (subtitle != null) AddTo(col, Tx(subtitle, Tokens.TextBody, Dim), Tokens.SpaceXs);
+    }
+
+    void BuildAttackPage(LinearLayout col)
+    {
+        PlayPageTop(col, "I'm attacking", PageHome);
+        for (int i = 0; i < _c.Weapons.Count; i++)
+        {
+            int idx = i;
+            Option(col, _c.Weapons[i].Name, () => Show(Advisor.WeaponAttack(_c, idx)));
+        }
+        if (_c.Weapons.Count == 0) Option(col, "Add a weapon first", () => Go(() => { _tab = CharacterTab; _charStep = StepGear; }));
+        Option(col, "Cast a spell", () => Go(() => _tab = SpellsTab));
+    }
+
+    /// <summary>Trained skills first (a few buttons); the full list is one tap away.</summary>
+    void BuildTryPage(LinearLayout col)
+    {
+        var trained = Rules.Skills.Where(s => Rules.HasSkill(_c, s.Name)).ToList();
+        bool all = _allSkills || trained.Count == 0;
+        PlayPageTop(col, "I'm trying something", PageHome, all ? "Pick what you're trying to do." : "Your trained skills first.");
+        foreach (var (name, _) in all ? Rules.Skills.ToList() : trained)
+        {
+            string skill = name;
+            string hint = SkillHints.GetValueOrDefault(skill, skill);
+            Option(col, $"{hint} ({skill}) {Rules.Signed(Rules.SkillBonus(_c, skill))}", () => Show(Advisor.SkillCheck(_c, skill)));
+        }
+        if (trained.Count > 0)
+            LeftChip(col, _allSkills ? "Show only my trained skills" : "Show all skills", () => { _allSkills = !_allSkills; Later(Refresh); }, null, Tokens.SpaceS);
+        Option(col, "Notice without looking (Passive Perception)", () => Show(Advisor.PassivePerception(_c)));
+    }
+
+    void BuildHappeningPage(LinearLayout col)
+    {
+        PlayPageTop(col, "Something is happening to me", PageHome);
+        Nav(col, "I have to make a saving throw", "The DM tells you which one", () => Go(() => _playPage = PageSaves), Tokens.SpaceM);
+        Nav(col, "I'm hurt while concentrating", "Does your spell hold?", () => Go(() => _playPage = PageConcentration));
+        Nav(col, "I'm at 0 Hit Points", "Death saving throw", () => Show(Advisor.DeathSave()), Tokens.SpaceS, false);
+    }
+
+    void BuildSavesPage(LinearLayout col)
+    {
+        PlayPageTop(col, "Which saving throw?", PageHappening, "The DM asks for a saving throw.");
+        foreach (var a in Abilities.All)
+        {
+            var ab = a;
+            Option(col, ab.Name() + " save", () => Show(Advisor.SavingThrow(_c, ab)));
+        }
+    }
+
+    void BuildConcentrationPage(LinearLayout col)
+    {
+        PlayPageTop(col, "Concentration", PageHappening, "Hurt while concentrating on a spell? Enter the damage you took.");
+        Field(col, "Damage taken", Edit(_concDamage.ToString(), "Damage", v => { if (int.TryParse(v, out var n)) _concDamage = Math.Clamp(n, 0, 1000); }, number: true));
+        Option(col, "Check concentration", () => Show(Advisor.Concentration(_c, _concDamage)));
     }
 
     void Option(LinearLayout parent, string text, Action onClick) => AddTo(parent, Chip(text, onClick), Tokens.SpaceS);
@@ -611,21 +822,36 @@ public class MainActivity : Activity
     void Show(RollPrompt p)
     {
         _lastPrompt = p;
-        if (_cardHost == null) return;
-        _cardHost.RemoveAllViews();
-        _cardHost.AddView(RollCardView(p));
-        _scroll?.SmoothScrollTo(0, 0);
+        Later(Render);
     }
 
-    View RollCardView(RollPrompt p)
+    /// <summary>The answer on its own: the dice, the sum, and an optional "how this is worked out".</summary>
+    void AddResult(LinearLayout col, RollPrompt p)
+    {
+        var card = RollCardView(p);
+        // Announced by screen readers when the answer appears (replaces the old live region).
+        if (OperatingSystem.IsAndroidVersionAtLeast(28)) card.AccessibilityPaneTitle = p.Title;
+        AddTo(col, card, Tokens.SpaceM);
+    }
+
+    LinearLayout RollCardView(RollPrompt p)
     {
         var card = NewCard();
-        AddTo(card, Tx(p.Title, 18, Accent, true), 0);
+        AddTo(card, Tx(p.Title, Tokens.TextTitle, Accent, true), 0);
         AddTo(card, Tx(p.Roll, Tokens.TextRoll, null, true), 8);
-        AddTo(card, Tx(p.Then, 16), 8);
-        if (p.Breakdown.Length > 0) AddTo(card, Tx(p.Breakdown, 14, Dim), 8);
-        if (p.Tips.Count > 0) AddTo(card, Tx(string.Join("\n", p.Tips), 14, Dim), 8);
-        if (p.Reference.Length > 0) AddTo(card, Tx(p.Reference, 13, Accent), 8);
+        AddTo(card, Tx(p.Then, Tokens.TextBody), 8);
+        bool hasMore = p.Breakdown.Length > 0 || p.Tips.Count > 0 || p.Reference.Length > 0;
+        if (!hasMore) return card;
+
+        bool open = _showWhy || p.ExpandDetails;
+        if (open)
+        {
+            if (p.Breakdown.Length > 0) AddTo(card, Tx(p.Breakdown, Tokens.TextLabel, Dim), 8);
+            if (p.Tips.Count > 0) AddTo(card, Tx(string.Join("\n", p.Tips), Tokens.TextLabel, Dim), 8);
+            if (p.Reference.Length > 0) AddTo(card, Tx(p.Reference, 13, Accent), 8);
+        }
+        if (!p.ExpandDetails)
+            LeftChip(card, open ? "Hide the working" : "How this is worked out", () => { _showWhy = !_showWhy; Later(Refresh); }, null, Tokens.SpaceM);
         return card;
     }
 
@@ -636,6 +862,13 @@ public class MainActivity : Activity
 
     void BuildSpells(LinearLayout col)
     {
+        if (_selectedSpell != null)
+        {
+            BackButton(col, () => Later(CloseSpell), "Back to the spell list");
+            AddResult(col, Advisor.SpellPrompt(_c, _selectedSpell));
+            return;
+        }
+
         Heading(col, "Spells", Tokens.TextHeadline);
         bool caster = Rules.SpellSaveDc(_c) != null;
         string intro = _allSpells ? "Showing every spell."
@@ -643,25 +876,26 @@ public class MainActivity : Activity
             : $"The {_c.ClassName} class has no spellcasting of its own. A species, feat or subclass may still give you spells.";
         AddTo(col, Tx(intro, Tokens.TextBody, Dim), Tokens.SpaceXs);
 
-        _spellCardHost = Col();
-        _spellCardHost.AccessibilityLiveRegion = AccessibilityLiveRegion.Polite;
-        AddTo(col, _spellCardHost, Tokens.SpaceM);
-        if (_selectedSpell != null) _spellCardHost.AddView(RollCardView(Advisor.SpellPrompt(_c, _selectedSpell)));
-
-        AddTo(col, Chip(_allSpells ? "Show my class only" : "Show all spells", () => { _allSpells = !_allSpells; Later(Refresh); }), Tokens.SpaceM);
+        LeftChip(col, _allSpells ? "Show my class only" : "Show all spells", () => { _allSpells = !_allSpells; Later(Refresh); }, null, Tokens.SpaceM);
         if (!caster && !_allSpells) return;
 
         if (_allSpells)
         {
             var classes = new List<string> { "All", "Bard", "Cleric", "Druid", "Paladin", "Ranger", "Sorcerer", "Warlock", "Wizard" };
             var levels = new List<string> { "Any level", "Cantrip", "1", "2", "3", "4", "5", "6", "7", "8", "9" };
-            Field(col, "Class", Drop(classes, _spellClass, v => { _spellClass = v; RefreshSpells(); }));
             string current = _spellLevel < 0 ? levels[0] : _spellLevel == 0 ? levels[1] : _spellLevel.ToString();
-            Field(col, "Spell level", Drop(levels, current, v =>
+            var left = Col();
+            Field(left, "Class", Drop(classes, _spellClass, v => { _spellClass = v; RefreshSpells(); }));
+            var right = Col();
+            Field(right, "Spell level", Drop(levels, current, v =>
             {
                 _spellLevel = v == "Any level" ? -1 : v == "Cantrip" ? 0 : int.Parse(v);
                 RefreshSpells();
             }));
+            var filters = Row();
+            AddW(filters, left);
+            AddW(filters, right);
+            AddTo(col, filters, 0);
         }
 
         Field(col, "Search by name", Edit(_spellQuery, "For example, light", v => { _spellQuery = v; RefreshSpells(); }));
@@ -694,7 +928,8 @@ public class MainActivity : Activity
                 Heading(_spellRows, shown == 0 ? "Cantrips: cast as often as you like" : $"Level {shown}: usually uses a spell slot");
             }
             var card = NewCard();
-            string detail = $"{spell.CastingTime}, {spell.School}{(spell.Concentration ? ", needs concentration" : "")}, p.{spell.Page}";
+            // The list only needs enough to choose by; school, range and page are on the spell's own page.
+            string detail = $"{spell.CastingTime}{(spell.Concentration ? ", needs concentration" : "")}";
             AddTo(card, Tx(spell.Name + (spell.NameUncertain ? " (name unverified)" : ""), Tokens.TextBody, null, true), 0);
             AddTo(card, Tx(detail, Tokens.TextLabel, Dim), Tokens.SpaceXs);
             card.Clickable = true;
@@ -706,11 +941,19 @@ public class MainActivity : Activity
 
     void ShowSpell(SpellInfo sp)
     {
+        _spellListY = _scroll?.ScrollY ?? 0;
         _selectedSpell = sp;
-        if (_spellCardHost == null) return;
-        _spellCardHost.RemoveAllViews();
-        _spellCardHost.AddView(RollCardView(Advisor.SpellPrompt(_c, sp)));
-        _scroll?.SmoothScrollTo(0, 0);
+        Later(Render);
+    }
+
+    /// <summary>Back to the list exactly where the player left it.</summary>
+    void CloseSpell()
+    {
+        _selectedSpell = null;
+        Render();
+        int y = _spellListY;
+        var s = _scroll;
+        s?.Post(() => s.ScrollTo(0, y));
     }
 
     // ------------------------------------------------------------------ view helpers
