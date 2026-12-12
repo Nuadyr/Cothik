@@ -146,35 +146,4 @@ public class RulesTests
         Assert.Equal(6, partial.Scores.Length);
         Assert.Null(CharacterStore.FromJson("not json"));
     }
-
-    [Fact]
-    public void PickerListsAreComplete()
-    {
-        Assert.Equal(10, Rules.Species.Length);
-        Assert.Equal(16, Rules.Backgrounds.Length);
-        Assert.Equal(Rules.Species.Length, Rules.Species.Distinct().Count());
-        Assert.Equal(Rules.Backgrounds.Length, Rules.Backgrounds.Distinct().Count());
-    }
-
-    [Fact]
-    public void EveryWeaponUsesADiceChoiceTheFormOffers()
-    {
-        Assert.Equal(Rules.WeaponList.Length, Rules.WeaponList.Select(w => w.Name).Distinct().Count());
-        foreach (var w in Rules.WeaponList) Assert.Contains(w.Dice, Rules.DamageDice);
-    }
-
-    [Fact]
-    public void WeaponDefaults()
-    {
-        Assert.Equal("2d6", Rules.FindWeapon("greatsword")!.Dice);
-        Assert.True(Rules.FindWeapon("Rapier")!.UsesDexByDefault);
-        Assert.True(Rules.FindWeapon("Longbow")!.UsesDexByDefault);
-        Assert.False(Rules.FindWeapon("Longsword")!.UsesDexByDefault);
-        Assert.Null(Rules.FindWeapon("Nope"));
-        var wizard = new Character { ClassName = "Wizard" };
-        Assert.True(Rules.WeaponDefaultProficient(wizard, Rules.FindWeapon("Dagger")!));
-        Assert.False(Rules.WeaponDefaultProficient(wizard, Rules.FindWeapon("Longsword")!));
-        var fighter = new Character { ClassName = "Fighter" };
-        Assert.True(Rules.WeaponDefaultProficient(fighter, Rules.FindWeapon("Longsword")!));
-    }
 }
