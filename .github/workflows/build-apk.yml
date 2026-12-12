@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: "9.0.x" }
+        with: { dotnet-version: "10.0.x" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Validate data files (Python)
@@ -30,14 +30,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: "17" }
+        with: { distribution: temurin, java-version: "21" }
       - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: "9.0.x" }
+        with: { dotnet-version: "10.0.x" }
       - name: Install the .NET Android workload
         run: dotnet workload install android
       - name: Install Android SDK pieces the project needs
         run: >
-          dotnet build app/Cothik.App.csproj -t:InstallAndroidDependencies -f net9.0-android
+          dotnet build app/Cothik.App.csproj -t:InstallAndroidDependencies -f net10.0-android
           -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True
       - name: Signing key (uses repo secrets if set, otherwise a throwaway key)
         run: |
@@ -55,7 +55,7 @@ jobs:
           echo "KS_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
       - name: Build signed release APK
         run: >
-          dotnet publish app/Cothik.App.csproj -c Release -f net9.0-android -o out
+          dotnet publish app/Cothik.App.csproj -c Release -f net10.0-android -o out
           -p:AndroidSdkDirectory="$ANDROID_HOME"
           -p:AndroidKeyStore=true
           -p:AndroidSigningKeyStore="$KS_FILE"
