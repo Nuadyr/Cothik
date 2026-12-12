@@ -95,15 +95,6 @@ public static class Rules
     public static Ability? SpellcastingAbility(Character c) =>
         Abilities.FromName(GameData.FindClass(c.ClassName)?.SpellcastingAbility);
 
-    /// <summary>Highest spell level a class can use at a character level (class only, no subclasses).</summary>
-    public static int MaxSpellLevel(string className, int level)
-    {
-        const int top = 9, halfCasterStep = 4;
-        bool half = className.Equals("Paladin", StringComparison.OrdinalIgnoreCase) ||
-                    className.Equals("Ranger", StringComparison.OrdinalIgnoreCase);
-        return half ? (level - 1) / halfCasterStep + 1 : Math.Min(top, (level + 1) / 2);
-    }
-
     /// <summary>8 + spellcasting modifier + Proficiency Bonus (p.238).</summary>
     public static int? SpellSaveDc(Character c)
     {
