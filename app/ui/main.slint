@@ -40,7 +40,10 @@ component Chip inherits Rectangle {
     min-width: 44px;
     border-radius: 22px;
     background: active ? Theme.accent : #2a3045;
-    Text { text: root.label; color: root.active ? #12151f : Theme.text; font-size: 15px; horizontal-alignment: center; vertical-alignment: center; }
+    HorizontalLayout {
+        padding-left: 14px; padding-right: 14px;
+        Text { text: root.label; color: root.active ? #12151f : Theme.text; font-size: 15px; horizontal-alignment: center; vertical-alignment: center; overflow: elide; }
+    }
     TouchArea { clicked => { root.clicked(); } }
 }
 
@@ -204,12 +207,13 @@ export component MainWindow inherits Window {
                     RollView { card: root.roll-card; }
                     Heading { text: "Combat"; }
                     HorizontalLayout { spacing: 8px;
-                        Chip { label: "Initiative"; clicked => { root.roll-simple("initiative"); } }
-                        Chip { label: "Death save"; clicked => { root.roll-simple("death"); } }
-                        Chip { label: "Hit Die (short rest)"; clicked => { root.roll-simple("hitdie"); } }
+                        Chip { label: "Initiative"; horizontal-stretch: 1; clicked => { root.roll-simple("initiative"); } }
+                        Chip { label: "Death save"; horizontal-stretch: 1; clicked => { root.roll-simple("death"); } }
                     }
+                    Chip { label: "Hit Die (short rest)"; clicked => { root.roll-simple("hitdie"); } }
                     Body { text: "Weapon attack"; }
-                    HorizontalLayout { spacing: 8px;
+                    VerticalLayout { spacing: 8px;
+                        if root.weapon-names.length == 0 : Text { text: "No weapons yet - add one in the Character tab."; color: Theme.dim; font-size: 14px; wrap: word-wrap; }
                         for n[i] in root.weapon-names : Chip { label: n; clicked => { root.roll-weapon(i); } }
                     }
                     Body { text: "Concentration check - damage taken:"; }
@@ -232,7 +236,7 @@ export component MainWindow inherits Window {
                         Chip { label: "Roll it"; clicked => { root.roll-skill(root.pick-skill); } }
                     }
                     Heading { text: "Look-ups"; }
-                    HorizontalLayout { Chip { label: "Passive Perception"; clicked => { root.roll-simple("passive"); } } }
+                    Chip { label: "Passive Perception"; clicked => { root.roll-simple("passive"); } }
                 }
             }
             if tab == 2 : ScrollView {
@@ -260,9 +264,9 @@ export component MainWindow inherits Window {
             }
         }
         Rectangle {
-            height: 64px;
+            height: 80px;
             background: Theme.card;
-            HorizontalLayout { padding: 6px; spacing: 6px;
+            HorizontalLayout { padding: 6px; padding-bottom: 22px; spacing: 6px;
                 for name[i] in ["Character", "Play", "Spells"] : Chip {
                     label: name; active: root.tab == i; horizontal-stretch: 1;
                     clicked => { root.tab = i; }

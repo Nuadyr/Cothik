@@ -81,14 +81,18 @@ fn show_spells(w: &MainWindow, st: &mut State, class: &str, level: i32, q: &str)
 
 pub fn run(dir: Option<PathBuf>) {
     let file = dir.map(|d| { let _ = std::fs::create_dir_all(&d); d.join("character.json") });
-    let c = file.as_ref().and_then(|f| std::fs::read_to_string(f).ok()).and_then(|t| Character::from_json(&t).ok()).unwrap_or_default();
+    let loaded = file.as_ref().and_then(|f| std::fs::read_to_string(f).ok()).and_then(|t| Character::from_json(&t).ok());
+    let is_new = loaded.is_none();
+    let c = loaded.unwrap_or_default();
     let st = Rc::new(RefCell::new(State { c, file, spell_hits: vec![] }));
     let w = MainWindow::new().expect("window");
     w.set_class_names(model(data::classes().iter().map(|k| s(&k.name)).collect()));
     w.set_skill_names(model(rules::SKILLS.iter().map(|(n, _)| s(*n)).collect()));
     {
         let mut b = st.borrow_mut();
-        if b.c.current_hp == 0 { b.c.current_hp = rules::max_hp(&b.c); }
+        let max = rules::max_hp(&b.c);
+        if is_new { b.c.current_hp = max; }
+        b.c.current_hp = b.c.current_hp.clamp(0, max.max(1));
         refresh(&w, &b);
         show_spells(&w, &mut b, "All", -1, "");
     }

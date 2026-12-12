@@ -22,6 +22,7 @@ It never rolls dice. It looks at your character and says things like
 ## Build
 - CI: push to GitHub; the **Build APK** workflow builds and uploads the APK. Tag `v0.1.0` to attach it to a release.
 - Signing: add repo secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD`, otherwise a throwaway key is used (updates will not install over older builds).
+- Local APK: `scripts/build-apk.sh` (needs Rust, JDK 17+, Android SDK/NDK; see the header of the script)
 - Local desktop preview: `cargo run -p companion_app --bin companion`
 - Tests: `cargo test -p companion_core`
 - Android package id: `com.nuadyr.cothik` (set in `app/Cargo.toml`).
