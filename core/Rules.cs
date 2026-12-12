@@ -86,6 +86,10 @@ public static class Rules
         return baseMod + (HasSkill(c, skill) ? ProficiencyBonus(c.Level) : 0);
     }
 
+    /// <summary>To-hit bonus for a weapon: Strength or Dexterity modifier, plus proficiency if trained.</summary>
+    public static int WeaponAttackBonus(Character c, Weapon w) =>
+        AbilityBonus(c, w.UsesDex ? Ability.Dex : Ability.Str) + (w.Proficient ? ProficiencyBonus(c.Level) : 0);
+
     /// <summary>Initiative is a Dexterity check (p.23).</summary>
     public static int InitiativeBonus(Character c) => AbilityBonus(c, Ability.Dex);
 

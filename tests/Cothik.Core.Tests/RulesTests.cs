@@ -26,6 +26,18 @@ public class RulesTests
     }
 
     [Fact]
+    public void WeaponAttackBonusUsesRightAbilityAndProficiency()
+    {
+        var c = Fighter(); // STR 16 (+3), DEX 14 (+2), level 1 (proficiency +2)
+        var sword = c.Weapons[0];
+        Assert.Equal(5, Rules.WeaponAttackBonus(c, sword));
+        sword.Proficient = false;
+        Assert.Equal(3, Rules.WeaponAttackBonus(c, sword));
+        sword.UsesDex = true;
+        Assert.Equal(2, Rules.WeaponAttackBonus(c, sword));
+    }
+
+    [Fact]
     public void ProficiencyAndXp()
     {
         int[] levels = { 1, 4, 5, 8, 9, 12, 13, 16, 17, 20 };
