@@ -64,7 +64,11 @@ public class MainActivity : Activity
     string _spellQuery = "";
 
     // New-weapon form (kept across redraws)
+    const string ChooseWeapon = "Choose a weapon";
+    const string OtherWeapon = "Other weapon";
+    const string ChooseDice = "Choose damage dice";
     string _newWName = "";
+    string _newWCustom = "";
     string _newWDice = "";
     bool _newWDex;
     bool _newWProf = true;
@@ -239,9 +243,9 @@ public class MainActivity : Activity
         AddTo(card, Tx("Name"), 0);
         AddTo(card, Edit(_c.Name, "Character name", v => { _c.Name = v; Save(); }), 0);
         AddTo(card, Tx("Species"), 8);
-        AddTo(card, Edit(_c.Species, "e.g. Elf", v => { _c.Species = v; Save(); }), 0);
+        AddTo(card, DropOptional(Rules.Species, _c.Species, "Choose a species", v => { _c.Species = v; Save(); }), 0);
         AddTo(card, Tx("Background"), 8);
-        AddTo(card, Edit(_c.Background, "e.g. Soldier", v => { _c.Background = v; Save(); }), 0);
+        AddTo(card, DropOptional(Rules.Backgrounds, _c.Background, "Choose a background", v => { _c.Background = v; Save(); }), 0);
         AddTo(card, Tx("Class"), 8);
         AddTo(card, Drop(GameData.Classes.Select(k => k.Name).ToList(), _c.ClassName, v =>
         {
@@ -330,22 +334,47 @@ public class MainActivity : Activity
             }));
             AddTo(weapons, row, 4);
         }
-        AddTo(weapons, Edit(_newWName, "Weapon name", v => _newWName = v), 8);
-        AddTo(weapons, Edit(_newWDice, "Damage dice from your sheet, e.g. 1d8", v => _newWDice = v), 8);
+        AddTo(weapons, Tx("Weapon"), 12);
+        var weaponItems = new List<string> { ChooseWeapon };
+        weaponItems.AddRange(Rules.WeaponList.Select(w => w.Name));
+        weaponItems.Add(OtherWeapon);
+        AddTo(weapons, Drop(weaponItems, string.IsNullOrEmpty(_newWName) ? ChooseWeapon : _newWName, v =>
+        {
+            _newWName = v == ChooseWeapon ? "" : v;
+            var t = Rules.FindWeapon(v);
+            if (t != null)
+            {
+                _newWDice = t.Dice;
+                _newWDex = t.UsesDexByDefault;
+                _newWProf = Rules.WeaponDefaultProficient(_c, t);
+            }
+            Later(Refresh);
+        }), 0);
+        if (_newWName == OtherWeapon)
+            AddTo(weapons, Edit(_newWCustom, "Name of the weapon", v => _newWCustom = v), 8);
+        AddTo(weapons, Tx("Damage dice"), 8);
+        var diceItems = new List<string> { ChooseDice };
+        diceItems.AddRange(Rules.DamageDice);
+        AddTo(weapons, Drop(diceItems, string.IsNullOrEmpty(_newWDice) ? ChooseDice : _newWDice,
+            v => _newWDice = v == ChooseDice ? "" : v), 0);
         var dex = new CheckBox(this) { Text = "Uses Dexterity (finesse / ranged)", Checked = _newWDex };
         dex.SetTextColor(TextC);
         dex.CheckedChange += (_, e) => _newWDex = e.IsChecked;
-        AddTo(weapons, dex, 4);
+        AddTo(weapons, dex, 8);
         var prof = new CheckBox(this) { Text = "I'm proficient", Checked = _newWProf };
         prof.SetTextColor(TextC);
         prof.CheckedChange += (_, e) => _newWProf = e.IsChecked;
         AddTo(weapons, prof, 0);
         AddTo(weapons, Chip("Add weapon", () =>
         {
-            if (string.IsNullOrWhiteSpace(_newWName)) return;
-            _c.Weapons.Add(new Weapon { Name = _newWName.Trim(), DamageDice = _newWDice.Trim(), UsesDex = _newWDex, Proficient = _newWProf });
+            string name = _newWName == OtherWeapon ? _newWCustom.Trim() : _newWName;
+            if (string.IsNullOrWhiteSpace(name)) return;
+            _c.Weapons.Add(new Weapon { Name = name, DamageDice = _newWDice, UsesDex = _newWDex, Proficient = _newWProf });
             _newWName = "";
+            _newWCustom = "";
             _newWDice = "";
+            _newWDex = false;
+            _newWProf = true;
             Save();
             Later(Refresh);
         }), 8);
@@ -641,6 +670,21 @@ public class MainActivity : Activity
             picked(v);
         };
         return sp;
+    }
+
+    /// <summary>Dropdown with a "nothing chosen" first row. A saved value that is not in the list is kept as an extra row.</summary>
+    Spinner DropOptional(IEnumerable<string> options, string selected, string blank, Action<string> picked)
+    {
+        var items = new List<string> { blank };
+        items.AddRange(options);
+        string current = blank;
+        if (!string.IsNullOrWhiteSpace(selected))
+        {
+            var match = items.FirstOrDefault(x => string.Equals(x, selected.Trim(), StringComparison.OrdinalIgnoreCase));
+            if (match == null) { match = selected.Trim(); items.Add(match); }
+            current = match;
+        }
+        return Drop(items, current, v => picked(v == blank ? "" : v));
     }
 
     View Stepper(string label, Func<int> get, int min, int max, Action<int> set)
