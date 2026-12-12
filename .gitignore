@@ -1,4 +1,8 @@
-target/
-.companion/
+bin/
+obj/
+out/
+dist/
 *.jks
 *.pdf
+*.apk
+__pycache__/

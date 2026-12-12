@@ -1,0 +1,10 @@
+Delete these from the repo (replaced by the C# version):
+Cargo.toml
+Cargo.lock
+.cargo/
+app/Cargo.toml
+app/build.rs
+app/src/
+app/ui/
+core/Cargo.toml
+core/src/

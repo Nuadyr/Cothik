@@ -1,0 +1,149 @@
+using Cothik.Core;
+
+namespace Cothik.Core.Tests;
+
+public class RulesTests
+{
+    static Character Fighter()
+    {
+        var c = new Character { ClassName = "Fighter" };
+        c.Set(Ability.Str, 16);
+        c.Set(Ability.Dex, 14);
+        c.SkillProficiencies.Add("Athletics");
+        c.Weapons.Add(new Weapon { Name = "Longsword", DamageDice = "1d8", UsesDex = false, Proficient = true });
+        return c;
+    }
+
+    [Fact]
+    public void ModifiersMatchTable()
+    {
+        Assert.Equal(-5, Rules.AbilityMod(1));
+        Assert.Equal(-1, Rules.AbilityMod(8));
+        Assert.Equal(0, Rules.AbilityMod(10));
+        Assert.Equal(0, Rules.AbilityMod(11));
+        Assert.Equal(3, Rules.AbilityMod(16));
+        Assert.Equal(10, Rules.AbilityMod(30));
+    }
+
+    [Fact]
+    public void ProficiencyAndXp()
+    {
+        int[] levels = { 1, 4, 5, 8, 9, 12, 13, 16, 17, 20 };
+        int[] expected = { 2, 2, 3, 3, 4, 4, 5, 5, 6, 6 };
+        Assert.Equal(expected, levels.Select(Rules.ProficiencyBonus).ToArray());
+        Assert.Equal(1, Rules.LevelForXp(0));
+        Assert.Equal(1, Rules.LevelForXp(299));
+        Assert.Equal(2, Rules.LevelForXp(300));
+        Assert.Equal(20, Rules.LevelForXp(355000));
+    }
+
+    [Fact]
+    public void HitPoints()
+    {
+        var c = new Character { ClassName = "Wizard" };
+        c.Set(Ability.Con, 14);
+        Assert.Equal(6 + 2, Rules.MaxHp(c));
+        c.Level = 3;
+        Assert.Equal(8 + 2 * (4 + 2), Rules.MaxHp(c)); // fixed value for a d6 is 4
+        c.HpRolls = new List<int> { 6, 1 };
+        Assert.Equal(8 + (6 + 2) + (1 + 2), Rules.MaxHp(c));
+        Assert.Equal(new[] { 7, 6, 5, 4 }, new[] { 12, 10, 8, 6 }.Select(Rules.FixedHpPerLevel).ToArray());
+    }
+
+    [Fact]
+    public void ZeroHpIsKeptAndNewCharacterStartsFull()
+    {
+        var c = new Character { ClassName = "Fighter" };
+        Assert.Null(c.CurrentHp);
+        Assert.Equal(Rules.MaxHp(c), Rules.CurrentHp(c));
+        c.CurrentHp = 0;
+        Assert.Equal(0, Rules.CurrentHp(c));
+        c.CurrentHp = 999;
+        Assert.Equal(Rules.MaxHp(c), Rules.CurrentHp(c));
+    }
+
+    [Fact]
+    public void Concentration()
+    {
+        Assert.Equal(10, Rules.ConcentrationDc(4));
+        Assert.Equal(15, Rules.ConcentrationDc(30));
+        Assert.Equal(30, Rules.ConcentrationDc(200));
+    }
+
+    [Fact]
+    public void FighterSavesUseProficiency()
+    {
+        var c = Fighter();
+        Assert.Equal(5, Rules.SaveBonus(c, Ability.Str));
+        Assert.Equal(2, Rules.SaveBonus(c, Ability.Dex));
+    }
+
+    [Fact]
+    public void SignedFormatting()
+    {
+        Assert.Equal("+0", Rules.Signed(0));
+        Assert.Equal("+5", Rules.Signed(5));
+        Assert.Equal("-2", Rules.Signed(-2));
+    }
+
+    [Fact]
+    public void AthleticsCheckText()
+    {
+        var p = Advisor.SkillCheck(Fighter(), "Athletics");
+        Assert.Contains("+5", p.Then);
+        Assert.Equal("Roll one d20", p.Roll);
+    }
+
+    [Fact]
+    public void WeaponAttackText()
+    {
+        var p = Advisor.WeaponAttack(Fighter(), 0);
+        Assert.Contains("+5 to hit", p.Then);
+        Assert.Contains("1d8", p.Then);
+        Assert.Contains("+3", p.Then);
+    }
+
+    [Fact]
+    public void WeaponAttackWithNoWeaponDoesNotThrow()
+    {
+        var p = Advisor.WeaponAttack(new Character(), 3);
+        Assert.Contains("Add a weapon", p.Roll);
+    }
+
+    [Fact]
+    public void DataLoadsAndSpellPromptsWork()
+    {
+        Assert.Equal(12, GameData.Classes.Count);
+        Assert.True(GameData.Spells.Count > 300);
+        var fb = GameData.FindSpell("Fireball");
+        Assert.NotNull(fb);
+        Assert.Equal(3, fb!.Level);
+        Assert.Equal("Dexterity", fb.Save);
+        var w = new Character { ClassName = "Wizard" };
+        w.Set(Ability.Int, 16); // DC = 8 + 3 + 2
+        Assert.Contains("DC 13", Advisor.SpellPrompt(w, fb).Then);
+        Assert.NotEmpty(GameData.SearchSpells("Wizard", 0, ""));
+        Assert.Equal(GameData.Spells.Count, GameData.SearchSpells("All", null, "").Count);
+    }
+
+    [Fact]
+    public void CharacterJsonRoundTripAndMissingFields()
+    {
+        var c = Fighter();
+        c.Name = "Aria";
+        c.CurrentHp = 0;
+        var back = CharacterStore.FromJson(CharacterStore.ToJson(c));
+        Assert.NotNull(back);
+        Assert.Equal("Aria", back!.Name);
+        Assert.Equal(0, back.CurrentHp);
+        Assert.Equal(16, back.Get(Ability.Str));
+        Assert.Single(back.Weapons);
+
+        var partial = CharacterStore.FromJson("{\"name\":\"Old save\",\"level\":4}");
+        Assert.NotNull(partial);
+        Assert.Equal("Old save", partial!.Name);
+        Assert.Equal(4, partial.Level);
+        Assert.Equal(6, partial.Scores.Length);
+        Assert.Null(CharacterStore.FromJson("not json"));
+    }
+}
