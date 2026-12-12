@@ -1,0 +1,71 @@
+name: Populate repo from zip
+
+# One-off bootstrap. Upload Cothik-project.zip to the repo root, add this file at
+# .github/workflows/populate-repo.yml, then run it from the Actions tab.
+#
+# GitHub refuses to let the default GITHUB_TOKEN create or change files under
+# .github/workflows. To bring in the project's own build-apk.yml, add a repo secret
+# WORKFLOW_PAT (a personal access token with "repo" and "workflow" scopes).
+# Without it, everything else is committed and build-apk.yml is attached to the run
+# as an artifact for you to add by hand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      zip_path:
+        description: Path of the zip inside the repo
+        default: Cothik-project.zip
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  populate:
+    runs-on: ubuntu-latest
+    env:
+      ZIP: ${{ inputs.zip_path }}
+      HAVE_PAT: ${{ secrets.WORKFLOW_PAT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.WORKFLOW_PAT || github.token }}
+
+      - name: Extract zip into the repo
+        run: |
+          set -euo pipefail
+          [ -f "$ZIP" ] || { echo "::error::$ZIP not found in the repo"; exit 1; }
+          tmp=$(mktemp -d)
+          unzip -q "$ZIP" -d "$tmp"
+          # If the zip wraps everything in one top-level folder, step inside it
+          src="$tmp"
+          if [ "$(ls -A "$tmp" | wc -l)" = 1 ] && [ -d "$tmp/$(ls -A "$tmp")" ]; then
+            src="$tmp/$(ls -A "$tmp")"
+          fi
+          if [ "$HAVE_PAT" = "true" ]; then
+            cp -a "$src"/. ./
+            git rm -q -f "$ZIP" .github/workflows/populate-repo.yml
+          else
+            mkdir -p "$RUNNER_TEMP/held"
+            [ -d "$src/.github/workflows" ] && cp -a "$src/.github/workflows/." "$RUNNER_TEMP/held/" || true
+            rm -rf "$src/.github/workflows"
+            cp -a "$src"/. ./
+            git rm -q -f "$ZIP"
+            echo "::warning::No WORKFLOW_PAT secret, so build-apk.yml was not committed. Download it from this run's artifacts and add it to .github/workflows/."
+          fi
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Populate repo with Cothik project"
+          git push
+
+      - name: Keep build-apk.yml for manual upload (no PAT only)
+        if: env.HAVE_PAT != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflows-to-add-manually
+          path: ${{ runner.temp }}/held/
