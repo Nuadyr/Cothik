@@ -34,6 +34,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ''   # default 'tools' package no longer exists; we install what we need below
       - name: Install SDK / NDK pieces
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;${NDK_VERSION}"
       - name: Install cargo-apk
