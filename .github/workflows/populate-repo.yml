@@ -1,13 +1,15 @@
 name: Populate repo from zip
 
-# One-off bootstrap. Upload Cothik-project.zip to the repo root, add this file at
+# One-off bootstrap / replace. Upload Cothik-project.zip to the repo root, add this file at
 # .github/workflows/populate-repo.yml, then run it from the Actions tab.
 #
-# GitHub refuses to let the default GITHUB_TOKEN create or change files under
-# .github/workflows. To bring in the project's own build-apk.yml, add a repo secret
-# WORKFLOW_PAT (a personal access token with "repo" and "workflow" scopes).
-# Without it, everything else is committed and build-apk.yml is attached to the run
-# as an artifact for you to add by hand.
+# "clean" (default on) first deletes every tracked file except the zip and this workflow, so the old
+# Rust version is removed and the repo ends up exactly equal to the zip.
+#
+# GitHub refuses to let the default GITHUB_TOKEN create, change or delete files under .github/workflows.
+# To also replace the workflow files, add a repo secret WORKFLOW_PAT (personal access token with "repo"
+# and "workflow" scopes). Without it, everything else is committed and the new workflow files are attached
+# to the run as an artifact to add by hand.
 
 on:
   workflow_dispatch:
@@ -16,6 +18,10 @@ on:
         description: Path of the zip inside the repo
         default: Cothik-project.zip
         required: true
+      clean:
+        description: Delete all other tracked files first
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -25,13 +31,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ZIP: ${{ inputs.zip_path }}
+      CLEAN: ${{ inputs.clean }}
       HAVE_PAT: ${{ secrets.WORKFLOW_PAT != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.WORKFLOW_PAT || github.token }}
 
-      - name: Extract zip into the repo
+      - name: Replace repo contents with the zip
         run: |
           set -euo pipefail
           [ -f "$ZIP" ] || { echo "::error::$ZIP not found in the repo"; exit 1; }
@@ -42,16 +49,24 @@ jobs:
           if [ "$(ls -A "$tmp" | wc -l)" = 1 ] && [ -d "$tmp/$(ls -A "$tmp")" ]; then
             src="$tmp/$(ls -A "$tmp")"
           fi
+          if [ "$CLEAN" = "true" ]; then
+            if [ "$HAVE_PAT" = "true" ]; then
+              git ls-files -z | { grep -zv -e "^$ZIP\$" -e '^\.github/workflows/populate-repo\.yml$' || true; } | xargs -0 -r git rm -q -f
+            else
+              git ls-files -z | { grep -zv -e "^$ZIP\$" -e '^\.github/' || true; } | xargs -0 -r git rm -q -f
+            fi
+          fi
           if [ "$HAVE_PAT" = "true" ]; then
+            rm -f "$src/.github/workflows/populate-repo.yml"
             cp -a "$src"/. ./
             git rm -q -f "$ZIP" .github/workflows/populate-repo.yml
           else
             mkdir -p "$RUNNER_TEMP/held"
             [ -d "$src/.github/workflows" ] && cp -a "$src/.github/workflows/." "$RUNNER_TEMP/held/" || true
-            rm -rf "$src/.github/workflows"
+            rm -rf "$src/.github"
             cp -a "$src"/. ./
             git rm -q -f "$ZIP"
-            echo "::warning::No WORKFLOW_PAT secret, so build-apk.yml was not committed. Download it from this run's artifacts and add it to .github/workflows/."
+            echo "::warning::No WORKFLOW_PAT secret, so workflow files were not committed. Download them from this run's artifacts and add them to .github/workflows/."
           fi
 
       - name: Commit and push
@@ -63,7 +78,7 @@ jobs:
           git commit -m "Populate repo with Cothik project"
           git push
 
-      - name: Keep build-apk.yml for manual upload (no PAT only)
+      - name: Keep workflow files for manual upload (no PAT only)
         if: env.HAVE_PAT != 'true'
         uses: actions/upload-artifact@v4
         with:
