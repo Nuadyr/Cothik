@@ -4,12 +4,12 @@ By Nuadyr. An Android app for first-time and regular players of the **2024 Playe
 It never rolls dice. It looks at your character and says things like *"Roll one d20, add +5"* so you use your own physical dice.
 
 **What works now**
-- Character tab: name, species, background, class, level, ability scores, skill proficiencies, weapons, HP tracker, class guide. Saved automatically on the device.
+- Character tab: name, species, background, class (all picked from dropdowns), level, ability scores, skill proficiencies, weapons (picked from the Player's Handbook weapon list, with damage dice and Dexterity filled in for you), HP tracker, class guide. Saved automatically on the device.
 - Play tab: skill checks, saving throws, initiative, death saves, concentration checks, weapon attacks, short-rest Hit Dice, passive Perception.
 - Spells tab: filter by class, level and name; shows your spell save DC / attack bonus and which dice to roll.
 - If the app ever crashes, the next launch shows the error text on screen so it can be reported.
 
-**Not built yet:** species and background pickers, class features by level, level-up wizard, spell slots, inventory, subclass choices.
+**Not built yet:** species and background features, class features by level, level-up wizard, spell slots, inventory, subclass choices.
 
 ## Layout
 - `core/` - C# rules and advice engine (`Cothik.Core`, no UI, unit tested)

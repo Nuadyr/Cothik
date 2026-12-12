@@ -95,6 +95,15 @@ public static class Rules
     public static Ability? SpellcastingAbility(Character c) =>
         Abilities.FromName(GameData.FindClass(c.ClassName)?.SpellcastingAbility);
 
+    /// <summary>Highest spell level a class can use at a character level (class only, no subclasses).</summary>
+    public static int MaxSpellLevel(string className, int level)
+    {
+        const int top = 9, halfCasterStep = 4;
+        bool half = className.Equals("Paladin", StringComparison.OrdinalIgnoreCase) ||
+                    className.Equals("Ranger", StringComparison.OrdinalIgnoreCase);
+        return half ? (level - 1) / halfCasterStep + 1 : Math.Min(top, (level + 1) / 2);
+    }
+
     /// <summary>8 + spellcasting modifier + Proficiency Bonus (p.238).</summary>
     public static int? SpellSaveDc(Character c)
     {
@@ -111,6 +120,80 @@ public static class Rules
 
     /// <summary>Con save, DC 10 or half the damage (rounded down), whichever is higher, max 30 (App. C, p.363).</summary>
     public static int ConcentrationDc(int damage) => Math.Min(30, Math.Max(10, damage / 2));
+
+    /// <summary>Species in the 2024 Player's Handbook (Chapter 4).</summary>
+    public static readonly string[] Species =
+    {
+        "Aasimar", "Dragonborn", "Dwarf", "Elf", "Gnome", "Goliath", "Halfling", "Human", "Orc", "Tiefling",
+    };
+
+    /// <summary>Backgrounds in the 2024 Player's Handbook (Chapter 4).</summary>
+    public static readonly string[] Backgrounds =
+    {
+        "Acolyte", "Artisan", "Charlatan", "Criminal", "Entertainer", "Farmer", "Guard", "Guide",
+        "Hermit", "Merchant", "Noble", "Sage", "Sailor", "Scribe", "Soldier", "Wayfarer",
+    };
+
+    /// <summary>Damage dice choices for the weapon form. "1" is a flat 1 (Unarmed Strike, Blowgun).</summary>
+    public static readonly string[] DamageDice = { "1", "1d4", "1d6", "1d8", "1d10", "1d12", "2d6" };
+
+    public sealed record WeaponTemplate(string Name, string Dice, bool Martial, bool Finesse, bool Ranged)
+    {
+        /// <summary>Finesse and ranged weapons start on Dexterity; the player can still change it.</summary>
+        public bool UsesDexByDefault => Finesse || Ranged;
+    }
+
+    /// <summary>Weapons table (2024 Player's Handbook, Equipment chapter): damage die only, no rules text.</summary>
+    public static readonly WeaponTemplate[] WeaponList =
+    {
+        new("Unarmed Strike", "1", false, false, false),
+        new("Club", "1d4", false, false, false),
+        new("Dagger", "1d4", false, true, false),
+        new("Greatclub", "1d8", false, false, false),
+        new("Handaxe", "1d6", false, false, false),
+        new("Javelin", "1d6", false, false, false),
+        new("Light Hammer", "1d4", false, false, false),
+        new("Mace", "1d6", false, false, false),
+        new("Quarterstaff", "1d6", false, false, false),
+        new("Sickle", "1d4", false, false, false),
+        new("Spear", "1d6", false, false, false),
+        new("Dart", "1d4", false, true, true),
+        new("Light Crossbow", "1d8", false, false, true),
+        new("Shortbow", "1d6", false, false, true),
+        new("Sling", "1d4", false, false, true),
+        new("Battleaxe", "1d8", true, false, false),
+        new("Flail", "1d8", true, false, false),
+        new("Glaive", "1d10", true, false, false),
+        new("Greataxe", "1d12", true, false, false),
+        new("Greatsword", "2d6", true, false, false),
+        new("Halberd", "1d10", true, false, false),
+        new("Lance", "1d10", true, false, false),
+        new("Longsword", "1d8", true, false, false),
+        new("Maul", "2d6", true, false, false),
+        new("Morningstar", "1d8", true, false, false),
+        new("Pike", "1d10", true, false, false),
+        new("Rapier", "1d8", true, true, false),
+        new("Scimitar", "1d6", true, true, false),
+        new("Shortsword", "1d6", true, true, false),
+        new("Trident", "1d8", true, false, false),
+        new("Warhammer", "1d8", true, false, false),
+        new("War Pick", "1d8", true, false, false),
+        new("Whip", "1d4", true, true, false),
+        new("Blowgun", "1", true, false, true),
+        new("Hand Crossbow", "1d6", true, false, true),
+        new("Heavy Crossbow", "1d10", true, false, true),
+        new("Longbow", "1d8", true, false, true),
+    };
+
+    public static WeaponTemplate? FindWeapon(string? name) =>
+        WeaponList.FirstOrDefault(w => string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Suggested "I'm proficient" tick: the class lists Simple or Martial weapons. The player can change it.</summary>
+    public static bool WeaponDefaultProficient(Character c, WeaponTemplate w)
+    {
+        var prof = GameData.FindClass(c.ClassName)?.WeaponProficiencies ?? "";
+        return prof.Contains(w.Martial ? "Martial" : "Simple", StringComparison.OrdinalIgnoreCase);
+    }
 
     public static string Signed(int n) => n >= 0 ? "+" + n : n.ToString();
 }
