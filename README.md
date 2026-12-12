@@ -13,7 +13,7 @@ It never rolls dice. It looks at your character and says things like *"Roll one 
 
 ## Layout
 - `core/` - C# rules and advice engine (`Cothik.Core`, no UI, unit tested)
-- `app/` - C# Android app (.NET 9 for Android, native views)
+- `app/` - C# Android app (.NET 10 for Android, native views)
 - `tests/` - xUnit tests for the engine
 - `data/` - structured mechanics built from the book (see `data/PROVENANCE.md`)
 - `tools/` - Python: `validate_data.py` checks the data files, `extract_spells.py` rebuilds `spells.json` from *your own* PDF
@@ -21,7 +21,7 @@ It never rolls dice. It looks at your character and says things like *"Roll one 
 ## Build
 - CI: push to GitHub; the **Build APK** workflow tests, builds and uploads one signed `Cothik.apk`. Tag `v0.1.0` to attach it to a release.
 - Signing: add repo secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` (optional `ANDROID_KEY_ALIAS`), otherwise a throwaway key is used (updates will not install over older builds).
-- Local: `scripts/build-apk.sh` (needs the .NET 9 SDK and a JDK).
+- Local: `scripts/build-apk.sh` (needs the .NET 10 SDK and a JDK).
 - Tests only: `dotnet test tests/Cothik.Core.Tests/Cothik.Core.Tests.csproj`
 - Android package id: `com.nuadyr.cothik`
 
