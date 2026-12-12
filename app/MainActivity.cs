@@ -30,16 +30,19 @@ public class MainActivity : Activity
     const int Match = -1;
     const int Wrap = -2;
 
-    Color Bg => GetColor(Resource.Color.cothik_background);
-    Color CardC => GetColor(Resource.Color.cothik_surface_low);
-    Color BarC => GetColor(Resource.Color.cothik_surface_container);
-    Color ChipC => GetColor(Resource.Color.cothik_secondary_container);
-    Color OnChip => GetColor(Resource.Color.cothik_on_secondary_container);
-    Color Accent => GetColor(Resource.Color.cothik_primary);
-    Color TextC => GetColor(Resource.Color.cothik_on_surface);
-    Color Dim => GetColor(Resource.Color.cothik_on_surface_variant);
-    Color Edge => GetColor(Resource.Color.cothik_outline_variant);
-    Color HeadingC => GetColor(Resource.Color.cothik_heading);
+    Color Bg => Res(Resource.Color.cothik_background);
+    Color CardC => Res(Resource.Color.cothik_surface_low);
+    Color BarC => Res(Resource.Color.cothik_surface_container);
+    Color ChipC => Res(Resource.Color.cothik_secondary_container);
+    Color OnChip => Res(Resource.Color.cothik_on_secondary_container);
+    Color Accent => Res(Resource.Color.cothik_primary);
+    Color TextC => Res(Resource.Color.cothik_on_surface);
+    Color Dim => Res(Resource.Color.cothik_on_surface_variant);
+    Color Edge => Res(Resource.Color.cothik_outline_variant);
+    Color HeadingC => Res(Resource.Color.cothik_heading);
+
+    // GetColor returns a plain ARGB int in the .NET 10 Android bindings, so wrap it.
+    Color Res(int id) => new Color(GetColor(id));
 
     const int CharacterTab = 0;
     const int PlayTab = 1;
@@ -896,9 +899,9 @@ public class MainActivity : Activity
 
     sealed class InsetsListener : Java.Lang.Object, View.IOnApplyWindowInsetsListener
     {
-        public WindowInsets? OnApplyWindowInsets(View? v, WindowInsets? insets)
+        public WindowInsets OnApplyWindowInsets(View? v, WindowInsets? insets)
         {
-            if (v == null || insets == null) return insets;
+            if (v == null || insets == null) return insets!;
             int top, bottom;
             if (OperatingSystem.IsAndroidVersionAtLeast(30))
             {
