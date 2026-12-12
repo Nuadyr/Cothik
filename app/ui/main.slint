@@ -1,0 +1,273 @@
+import { Button, LineEdit, SpinBox, ComboBox, CheckBox, ScrollView } from "std-widgets.slint";
+
+export struct SkillRow { name: string, ability: string, bonus: string, proficient: bool }
+export struct LabelValue { label: string, value: string }
+export struct WeaponRow { name: string, dice: string, dex: bool, proficient: bool }
+export struct SpellRow { title: string, detail: string }
+export struct RollCard { title: string, roll: string, then: string, breakdown: string, tips: string, reference: string }
+
+global Theme {
+    out property <color> bg: #12151f;
+    out property <color> card: #1c2130;
+    out property <color> accent: #e0b34a;
+    out property <color> text: #f2efe6;
+    out property <color> dim: #a7adbd;
+}
+
+component Card inherits Rectangle {
+    background: Theme.card;
+    border-radius: 12px;
+    min-height: 8px;
+}
+
+component Heading inherits Text {
+    color: Theme.accent;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+component Body inherits Text {
+    color: Theme.text;
+    font-size: 16px;
+    wrap: word-wrap;
+}
+
+component Chip inherits Rectangle {
+    in property <string> label;
+    in property <bool> active: false;
+    callback clicked();
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 22px;
+    background: active ? Theme.accent : #2a3045;
+    Text { text: root.label; color: root.active ? #12151f : Theme.text; font-size: 15px; horizontal-alignment: center; vertical-alignment: center; }
+    TouchArea { clicked => { root.clicked(); } }
+}
+
+component RollView inherits Card {
+    in property <RollCard> card;
+    visible: card.title != "";
+    VerticalLayout {
+        padding: 14px;
+        spacing: 8px;
+        Heading { text: card.title; wrap: word-wrap; }
+        Text { text: card.roll; color: Theme.text; font-size: 26px; font-weight: 800; wrap: word-wrap; }
+        Body { text: card.then; }
+        Text { text: card.breakdown; color: Theme.dim; font-size: 14px; wrap: word-wrap; }
+        if card.tips != "" : Text { text: card.tips; color: Theme.dim; font-size: 14px; wrap: word-wrap; }
+        Text { text: card.reference; color: Theme.accent; font-size: 13px; wrap: word-wrap; }
+    }
+}
+
+export component MainWindow inherits Window {
+    title: "Cothik";
+    background: Theme.bg;
+    preferred-width: 420px;
+    preferred-height: 860px;
+
+    // ---- state pushed from Rust ----
+    in property <[string]> class-names;
+    in property <[string]> skill-names;
+    in property <[string]> weapon-names;
+    in property <[SkillRow]> skills;
+    in property <[LabelValue]> saves;
+    in property <[LabelValue]> derived;
+    in property <[WeaponRow]> weapons;
+    in property <string> class-guide;
+    in property <string> hp-line;
+    in property <[SpellRow]> spell-rows;
+    in property <string> spell-count;
+    in property <RollCard> roll-card;
+    in property <RollCard> spell-card;
+    // ---- values edited in the UI (Rust seeds them at start) ----
+    in-out property <string> char-name;
+    in-out property <string> species;
+    in-out property <string> background-name;
+    in-out property <string> class-name;
+    in-out property <int> level: 1;
+    in-out property <int> str-score: 10;
+    in-out property <int> dex-score: 10;
+    in-out property <int> con-score: 10;
+    in-out property <int> int-score: 10;
+    in-out property <int> wis-score: 10;
+    in-out property <int> cha-score: 10;
+    in-out property <string> notes;
+
+    callback text-edited(string, string);
+    callback class-picked(string);
+    callback level-changed(int);
+    callback score-changed(int, int);
+    callback skill-toggled(string, bool);
+    callback add-weapon(string, string, bool, bool);
+    callback remove-weapon(int);
+    callback hp-adjust(int);
+    callback hp-full();
+    callback roll-skill(string);
+    callback roll-save(int);
+    callback roll-simple(string);
+    callback roll-concentration(int);
+    callback roll-weapon(int);
+    callback spell-search(string, int, string);
+    callback spell-pick(int);
+
+    property <int> tab: 0;
+    property <int> conc-damage: 10;
+    property <string> pick-skill: "Perception";
+    property <string> new-weapon-name;
+    property <string> new-weapon-dice;
+    property <bool> new-weapon-dex;
+    property <bool> new-weapon-prof: true;
+    property <string> spell-class: "All";
+    property <int> spell-level: -1;
+    property <string> spell-query;
+
+    VerticalLayout {
+        // top safe-area padding so content clears the status bar
+        padding-top: 28px;
+        Rectangle {
+            vertical-stretch: 1;
+            if tab == 0 : ScrollView {
+                VerticalLayout {
+                    padding: 14px; spacing: 12px;
+                    Heading { text: "Your character"; font-size: 24px; }
+                    Card { VerticalLayout { padding: 14px; spacing: 8px;
+                        Body { text: "Name"; }
+                        LineEdit { text: root.char-name; edited(t) => { root.text-edited("name", t); } }
+                        Body { text: "Species"; }
+                        LineEdit { text: root.species; edited(t) => { root.text-edited("species", t); } }
+                        Body { text: "Background"; }
+                        LineEdit { text: root.background-name; edited(t) => { root.text-edited("background", t); } }
+                        Body { text: "Class"; }
+                        ComboBox { model: root.class-names; current-value: root.class-name; selected(v) => { root.class-picked(v); } }
+                        Body { text: "Level"; }
+                        SpinBox { minimum: 1; maximum: 20; value <=> root.level; edited(v) => { root.level-changed(v); } }
+                    } }
+                    Heading { text: "Ability scores"; }
+                    Card { GridLayout { padding: 14px; spacing: 10px;
+                        Row {
+                            VerticalLayout { Body { text: "STR"; } SpinBox { minimum: 1; maximum: 30; value <=> root.str-score; edited(v) => { root.score-changed(0, v); } } }
+                            VerticalLayout { Body { text: "DEX"; } SpinBox { minimum: 1; maximum: 30; value <=> root.dex-score; edited(v) => { root.score-changed(1, v); } } }
+                            VerticalLayout { Body { text: "CON"; } SpinBox { minimum: 1; maximum: 30; value <=> root.con-score; edited(v) => { root.score-changed(2, v); } } }
+                        }
+                        Row {
+                            VerticalLayout { Body { text: "INT"; } SpinBox { minimum: 1; maximum: 30; value <=> root.int-score; edited(v) => { root.score-changed(3, v); } } }
+                            VerticalLayout { Body { text: "WIS"; } SpinBox { minimum: 1; maximum: 30; value <=> root.wis-score; edited(v) => { root.score-changed(4, v); } } }
+                            VerticalLayout { Body { text: "CHA"; } SpinBox { minimum: 1; maximum: 30; value <=> root.cha-score; edited(v) => { root.score-changed(5, v); } } }
+                        }
+                    } }
+                    Heading { text: "Class guide"; }
+                    Card { VerticalLayout { padding: 14px; Body { text: root.class-guide; } } }
+                    Heading { text: "Numbers"; }
+                    Card { VerticalLayout { padding: 14px; spacing: 4px;
+                        Body { text: root.hp-line; font-weight: 700; }
+                        HorizontalLayout { spacing: 8px;
+                            Chip { label: "-5"; clicked => { root.hp-adjust(-5); } }
+                            Chip { label: "-1"; clicked => { root.hp-adjust(-1); } }
+                            Chip { label: "+1"; clicked => { root.hp-adjust(1); } }
+                            Chip { label: "+5"; clicked => { root.hp-adjust(5); } }
+                            Chip { label: "Full"; clicked => { root.hp-full(); } }
+                        }
+                        for d in root.derived : HorizontalLayout { Body { text: d.label; horizontal-stretch: 1; } Body { text: d.value; font-weight: 700; } }
+                        for s in root.saves : HorizontalLayout { Body { text: s.label; horizontal-stretch: 1; } Body { text: s.value; font-weight: 700; } }
+                    } }
+                    Heading { text: "Skills (tick the ones you are proficient in)"; }
+                    Card { VerticalLayout { padding: 10px; spacing: 2px;
+                        for sk in root.skills : HorizontalLayout { spacing: 8px;
+                            CheckBox { checked: sk.proficient; text: sk.name + " (" + sk.ability + ")"; toggled => { root.skill-toggled(sk.name, self.checked); } }
+                            Body { text: sk.bonus; font-weight: 700; horizontal-alignment: right; }
+                        }
+                    } }
+                    Heading { text: "Weapons"; }
+                    Card { VerticalLayout { padding: 14px; spacing: 8px;
+                        for w[i] in root.weapons : HorizontalLayout { spacing: 8px;
+                            Body { text: w.name + "  " + w.dice + (w.dex ? "  DEX" : "  STR") + (w.proficient ? "  prof" : ""); horizontal-stretch: 1; }
+                            Chip { label: "x"; clicked => { root.remove-weapon(i); } }
+                        }
+                        LineEdit { placeholder-text: "Weapon name"; text <=> root.new-weapon-name; }
+                        LineEdit { placeholder-text: "Damage dice from your sheet, e.g. 1d8"; text <=> root.new-weapon-dice; }
+                        CheckBox { text: "Uses Dexterity (finesse / ranged)"; checked <=> root.new-weapon-dex; }
+                        CheckBox { text: "I'm proficient"; checked <=> root.new-weapon-prof; }
+                        Button { text: "Add weapon"; clicked => {
+                            root.add-weapon(root.new-weapon-name, root.new-weapon-dice, root.new-weapon-dex, root.new-weapon-prof);
+                            root.new-weapon-name = ""; root.new-weapon-dice = "";
+                        } }
+                    } }
+                    Heading { text: "Notes"; }
+                    Card { VerticalLayout { padding: 14px; LineEdit { text: root.notes; placeholder-text: "Backstory, bonds, reminders"; edited(t) => { root.text-edited("notes", t); } } } }
+                }
+            }
+            if tab == 1 : ScrollView {
+                VerticalLayout {
+                    padding: 14px; spacing: 12px;
+                    Heading { text: "What do I roll?"; font-size: 24px; }
+                    Body { text: "Tap what is happening. The app tells you which physical dice to grab - it never rolls for you."; }
+                    RollView { card: root.roll-card; }
+                    Heading { text: "Combat"; }
+                    HorizontalLayout { spacing: 8px;
+                        Chip { label: "Initiative"; clicked => { root.roll-simple("initiative"); } }
+                        Chip { label: "Death save"; clicked => { root.roll-simple("death"); } }
+                        Chip { label: "Hit Die (short rest)"; clicked => { root.roll-simple("hitdie"); } }
+                    }
+                    Body { text: "Weapon attack"; }
+                    HorizontalLayout { spacing: 8px;
+                        for n[i] in root.weapon-names : Chip { label: n; clicked => { root.roll-weapon(i); } }
+                    }
+                    Body { text: "Concentration check - damage taken:"; }
+                    HorizontalLayout { spacing: 8px;
+                        SpinBox { minimum: 1; maximum: 400; value <=> root.conc-damage; }
+                        Chip { label: "Check"; clicked => { root.roll-concentration(root.conc-damage); } }
+                    }
+                    Heading { text: "Saving throws"; }
+                    HorizontalLayout { spacing: 6px;
+                        Chip { label: "STR"; clicked => { root.roll-save(0); } }
+                        Chip { label: "DEX"; clicked => { root.roll-save(1); } }
+                        Chip { label: "CON"; clicked => { root.roll-save(2); } }
+                        Chip { label: "INT"; clicked => { root.roll-save(3); } }
+                        Chip { label: "WIS"; clicked => { root.roll-save(4); } }
+                        Chip { label: "CHA"; clicked => { root.roll-save(5); } }
+                    }
+                    Heading { text: "Skill check"; }
+                    HorizontalLayout { spacing: 8px;
+                        ComboBox { model: root.skill-names; current-value <=> root.pick-skill; }
+                        Chip { label: "Roll it"; clicked => { root.roll-skill(root.pick-skill); } }
+                    }
+                    Heading { text: "Look-ups"; }
+                    HorizontalLayout { Chip { label: "Passive Perception"; clicked => { root.roll-simple("passive"); } } }
+                }
+            }
+            if tab == 2 : ScrollView {
+                VerticalLayout {
+                    padding: 14px; spacing: 10px;
+                    Heading { text: "Spells"; font-size: 24px; }
+                    HorizontalLayout { spacing: 8px;
+                        ComboBox { model: ["All", "Bard", "Cleric", "Druid", "Paladin", "Ranger", "Sorcerer", "Warlock", "Wizard"]; current-value <=> root.spell-class;
+                            selected(v) => { root.spell-search(v, root.spell-level, root.spell-query); } }
+                        ComboBox { model: ["Any level", "Cantrip", "1", "2", "3", "4", "5", "6", "7", "8", "9"]; current-value: "Any level";
+                            selected(v) => { root.spell-level = v == "Any level" ? -1 : (v == "Cantrip" ? 0 : v.to-float()); root.spell-search(root.spell-class, root.spell-level, root.spell-query); } }
+                    }
+                    LineEdit { placeholder-text: "Search by name"; text <=> root.spell-query; edited(t) => { root.spell-search(root.spell-class, root.spell-level, t); } }
+                    Body { text: root.spell-count; }
+                    RollView { card: root.spell-card; }
+                    for r[i] in root.spell-rows : Card {
+                        min-height: 56px;
+                        VerticalLayout { padding: 10px; spacing: 2px;
+                            Text { text: r.title; color: Theme.text; font-size: 16px; font-weight: 700; wrap: word-wrap; }
+                            Text { text: r.detail; color: Theme.dim; font-size: 13px; wrap: word-wrap; }
+                        }
+                        TouchArea { clicked => { root.spell-pick(i); } }
+                    }
+                }
+            }
+        }
+        Rectangle {
+            height: 64px;
+            background: Theme.card;
+            HorizontalLayout { padding: 6px; spacing: 6px;
+                for name[i] in ["Character", "Play", "Spells"] : Chip {
+                    label: name; active: root.tab == i; horizontal-stretch: 1;
+                    clicked => { root.tab = i; }
+                }
+            }
+        }
+    }
+}

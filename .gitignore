@@ -1,0 +1,4 @@
+target/
+.companion/
+*.jks
+*.pdf

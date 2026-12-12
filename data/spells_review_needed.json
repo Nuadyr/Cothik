@@ -1,0 +1,170 @@
+[
+ {
+  "pdf_page": 245,
+  "printed_page": 246,
+  "column": "R",
+  "guess_name": null,
+  "school": "Evocation",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 259,
+  "printed_page": 260,
+  "column": "R",
+  "guess_name": null,
+  "school": "Transmutation",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 260,
+  "printed_page": 261,
+  "column": "R",
+  "guess_name": null,
+  "school": "Divination",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 262,
+  "printed_page": 263,
+  "column": "R",
+  "guess_name": null,
+  "school": "Abjuration",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 265,
+  "printed_page": 266,
+  "column": "L",
+  "guess_name": null,
+  "school": "Conjuration",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 269,
+  "printed_page": 270,
+  "column": "L",
+  "guess_name": null,
+  "school": "Transmutation",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 274,
+  "printed_page": 275,
+  "column": "L",
+  "guess_name": null,
+  "school": "Evocation",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 276,
+  "printed_page": 277,
+  "column": "L",
+  "guess_name": null,
+  "school": "Evocation",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 276,
+  "printed_page": 277,
+  "column": "L",
+  "guess_name": null,
+  "school": null,
+  "stats_found": true
+ },
+ {
+  "pdf_page": 279,
+  "printed_page": 280,
+  "column": "R",
+  "guess_name": null,
+  "school": "Conjuration",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 282,
+  "printed_page": 283,
+  "column": "L",
+  "guess_name": null,
+  "school": "Conjuration",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 284,
+  "printed_page": 285,
+  "column": "L",
+  "guess_name": "He X",
+  "school": "Enchantment",
+  "stats_found": false
+ },
+ {
+  "pdf_page": 288,
+  "printed_page": 289,
+  "column": "R",
+  "guess_name": null,
+  "school": "Evocation",
+  "stats_found": false
+ },
+ {
+  "pdf_page": 290,
+  "printed_page": 291,
+  "column": "L",
+  "guess_name": null,
+  "school": "Evocation",
+  "stats_found": false
+ },
+ {
+  "pdf_page": 292,
+  "printed_page": 293,
+  "column": "L",
+  "guess_name": null,
+  "school": "Divination",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 305,
+  "printed_page": 306,
+  "column": "L",
+  "guess_name": null,
+  "school": "Transmutation",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 306,
+  "printed_page": 307,
+  "column": "L",
+  "guess_name": null,
+  "school": "Abjuration",
+  "stats_found": false
+ },
+ {
+  "pdf_page": 306,
+  "printed_page": 307,
+  "column": "L",
+  "guess_name": null,
+  "school": null,
+  "stats_found": false
+ },
+ {
+  "pdf_page": 308,
+  "printed_page": 309,
+  "column": "R",
+  "guess_name": null,
+  "school": "Abjuration",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 310,
+  "printed_page": 311,
+  "column": "L",
+  "guess_name": null,
+  "school": "Divination",
+  "stats_found": true
+ },
+ {
+  "pdf_page": 317,
+  "printed_page": 318,
+  "column": "L",
+  "guess_name": null,
+  "school": null,
+  "stats_found": true
+ }
+]
