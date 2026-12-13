@@ -63,12 +63,6 @@ def main():
         sc = k.get("spellcasting_ability")
         if sc is not None and sc not in ABILITIES:
             err(f"class {k.get('name')}: bad spellcasting ability '{sc}'")
-        asi = k.get("asi_levels")
-        if asi is not None and (asi != sorted(set(asi)) or not all(isinstance(x, int) and 1 <= x <= 20 for x in asi)):
-            err(f"class {k.get('name')}: asi_levels must be ascending levels 1-20")
-        for f in k.get("features", []):
-            if not (isinstance(f.get("level"), int) and 1 <= f["level"] <= 20 and f.get("name")):
-                err(f"class {k.get('name')}: bad feature {f}")
         if k.get("primary_ability") == "":
             err(f"class {k.get('name')}: empty primary ability")
 

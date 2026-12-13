@@ -68,13 +68,6 @@ public sealed class Character
     /// <summary>null means "not set yet" (a new character starts at full HP). 0 is a real value.</summary>
     public int? CurrentHp { get; set; }
     public List<Weapon> Weapons { get; set; } = new();
-    /// <summary>Which starting equipment option the player took: "A", "B", "C". Empty = not chosen yet (treated as "A").</summary>
-    public string StartingKit { get; set; } = "";
-    /// <summary>Experience points. Level follows from them, or the player levels up by milestone.</summary>
-    public int Xp { get; set; }
-    public string Subclass { get; set; } = "";
-    /// <summary>Feats taken instead of an Ability Score Improvement, as typed by the player.</summary>
-    public List<string> Feats { get; set; } = new();
     public string Notes { get; set; } = "";
 
     public int Get(Ability a) => Scores[(int)a];
@@ -96,23 +89,6 @@ public sealed class ClassInfo
     public List<string> StartingEquipment { get; set; } = new();
     public string? SpellcastingAbility { get; set; }
     public int TraitsPage { get; set; }
-    /// <summary>Levels that grant an Ability Score Improvement. Null/empty = the standard 4, 8, 12, 16, 19.</summary>
-    public List<int>? AsiLevels { get; set; }
-    /// <summary>Level at which the class picks a subclass (0 = unknown, treated as 3).</summary>
-    public int SubclassLevel { get; set; }
-    /// <summary>Optional: subclass names for a dropdown. Empty = the player types it.</summary>
-    public List<string>? Subclasses { get; set; }
-    /// <summary>Optional: short feature names by level. Empty = the level-up guide skips its "new features" page.</summary>
-    public List<ClassFeature>? Features { get; set; }
-}
-
-public sealed class ClassFeature
-{
-    public int Level { get; set; }
-    public string Name { get; set; } = "";
-    /// <summary>One short plain line (written by us, not copied from the book).</summary>
-    public string Summary { get; set; } = "";
-    public int Page { get; set; }
 }
 
 public sealed class SpellInfo
@@ -178,12 +154,6 @@ public static class CharacterStore
         c.SkillProficiencies ??= new List<string>();
         c.HpRolls ??= new List<int>();
         c.Weapons ??= new List<Weapon>();
-        c.StartingKit ??= "";
-        c.Subclass ??= "";
-        c.Feats ??= new List<string>();
-        c.Xp = Math.Max(0, c.Xp);
-        // A level set directly (older saves, the level stepper) never leaves XP below that level's threshold.
-        c.Xp = Math.Max(c.Xp, Rules.XpForLevel[c.Level - 1]);
         return c;
     }
 }

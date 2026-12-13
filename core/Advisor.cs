@@ -30,8 +30,8 @@ public static class Advisor
         return new RollPrompt
         {
             Title = $"{skill} ({a.Name()}) check",
-            Roll = $"Roll d20 {S(total)}",
-            Then = "Tell the DM the total.",
+            Roll = "Roll one d20",
+            Then = $"Add {S(total)} to the result and tell the DM the total.",
             Breakdown = $"{a.Short()} {S(Rules.AbilityBonus(c, a))}{how}",
             Tips = { AdvTip },
             Reference = "Ability Checks, p.10-14",
@@ -41,8 +41,8 @@ public static class Advisor
     public static RollPrompt AbilityCheck(Character c, Ability a) => new()
     {
         Title = $"{a.Name()} check",
-        Roll = $"Roll d20 {S(Rules.AbilityBonus(c, a))}",
-        Then = "Tell the DM the total.",
+        Roll = "Roll one d20",
+        Then = $"Add {S(Rules.AbilityBonus(c, a))}.",
         Breakdown = $"{a.Short()} modifier only",
         Tips = { AdvTip },
         Reference = "Ability Checks, p.10",
@@ -56,8 +56,8 @@ public static class Advisor
         return new RollPrompt
         {
             Title = $"{a.Name()} saving throw",
-            Roll = $"Roll d20 {S(b)}",
-            Then = "The DM compares the total to the DC.",
+            Roll = "Roll one d20",
+            Then = $"Add {S(b)}. The DM compares it to the DC.",
             Breakdown = $"{a.Short()} {S(m)}{how}",
             Tips = { AdvTip },
             Reference = "Saving Throws, p.11",
@@ -67,8 +67,8 @@ public static class Advisor
     public static RollPrompt Initiative(Character c) => new()
     {
         Title = "Initiative",
-        Roll = $"Roll d20 {S(Rules.InitiativeBonus(c))}",
-        Then = "Dexterity check. Tell the DM the total.",
+        Roll = "Roll one d20",
+        Then = $"Add {S(Rules.InitiativeBonus(c))} (Dexterity check) and tell the DM.",
         Breakdown = $"DEX {S(Rules.InitiativeBonus(c))}",
         Reference = "Initiative, p.23",
     };
@@ -76,7 +76,7 @@ public static class Advisor
     public static RollPrompt DeathSave() => new()
     {
         Title = "Death Saving Throw",
-        Roll = "Roll d20 (no bonus)",
+        Roll = "Roll one d20 - no modifier",
         Then = "10 or higher = 1 success; 9 or lower = 1 failure. Three of either decides it.",
         Breakdown = "No bonuses apply by default",
         Tips =
@@ -88,33 +88,36 @@ public static class Advisor
         ExpandDetails = true,
     };
 
-    /// <summary>No input needed to get the roll: the DC depends on damage, so the player works that out after rolling.</summary>
-    public static RollPrompt Concentration(Character c)
+    public static RollPrompt Concentration(Character c, int damage)
     {
+        int dc = Rules.ConcentrationDc(damage);
         int b = Rules.SaveBonus(c, Ability.Con);
         return new RollPrompt
         {
             Title = "Concentration check",
-            Roll = $"Roll d20 {S(b)}",
-            Then = $"Constitution save. You keep concentrating if the total is 10 or more, or half the damage you took if that is higher (max 30).",
-            Breakdown = $"CON save {S(b)}. DC = higher of 10 or half the damage taken, max 30",
+            Roll = "Roll one d20 (Constitution save)",
+            Then = $"Add {S(b)}. You keep concentrating if the total is {dc} or more.",
+            Breakdown = $"DC = higher of 10 or half of {damage} damage, max 30",
             Tips = { AdvTip },
             Reference = "Concentration, p.363",
         };
     }
 
-    public static RollPrompt WeaponAttack(Character c, Weapon w)
+    public static RollPrompt WeaponAttack(Character c, int weaponIndex)
     {
+        if (weaponIndex < 0 || weaponIndex >= c.Weapons.Count)
+            return new RollPrompt { Title = "Weapon attack", Roll = "Add a weapon in the Character tab first" };
+        var w = c.Weapons[weaponIndex];
         var a = w.UsesDex ? Ability.Dex : Ability.Str;
         int m = Rules.AbilityBonus(c, a);
         int pb = w.Proficient ? Rules.ProficiencyBonus(c.Level) : 0;
-        string dice = string.IsNullOrWhiteSpace(w.DamageDice) ? "weapon dice" : w.DamageDice.Trim();
+        string dice = string.IsNullOrWhiteSpace(w.DamageDice) ? "the weapon's damage dice" : w.DamageDice.Trim();
         string how = pb > 0 ? " + proficiency " + S(pb) : " (not proficient)";
         return new RollPrompt
         {
             Title = $"Attack with {w.Name}",
-            Roll = $"Roll d20 {S(m + pb)} to hit\nHit: roll {dice} {S(m)}",
-            Then = "Roll the damage only if the attack hits. Natural 20: roll the damage dice twice.",
+            Roll = "Roll one d20",
+            Then = $"Add {S(m + pb)} to hit. If you hit, roll {dice} and add {S(m)}.",
             Breakdown = $"{a.Short()} {S(m)}{how}",
             Tips = { AdvTip, "A natural 20 is a Critical Hit: roll the damage dice twice (p.27)." },
             Reference = "Attack Rolls, p.12; Damage Rolls, p.27",
@@ -127,8 +130,8 @@ public static class Advisor
         return new RollPrompt
         {
             Title = "Spend a Hit Point Die",
-            Roll = $"Roll d{die} {S(Rules.AbilityBonus(c, Ability.Con))}",
-            Then = "Constitution modifier added. Gain that many Hit Points.",
+            Roll = $"Roll one d{die}",
+            Then = $"Add your Constitution modifier ({S(Rules.AbilityBonus(c, Ability.Con))}) and gain that many Hit Points.",
             Breakdown = $"{c.ClassName} uses a d{die}",
             Tips = { "You can spend up to as many Hit Point Dice as your level has, and only on a Short Rest." },
             Reference = "Short Rest, App. C",
@@ -151,9 +154,9 @@ public static class Advisor
         string then = "";
         if (s.SpellAttack != null)
         {
+            roll = "Roll one d20 for the spell attack";
             var b = Rules.SpellAttackBonus(c);
-            roll = b != null ? $"Roll d20 {S(b.Value)} to hit" : "Roll d20 for the spell attack";
-            then = b != null ? $"{s.SpellAttack} spell attack."
+            then = b != null ? $"Add {S(b.Value)} to hit ({s.SpellAttack} attack)."
                              : "Your class has no spellcasting ability set.";
         }
         else if (s.Save != null)
