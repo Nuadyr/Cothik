@@ -33,8 +33,20 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: "10.0.x" }
-      - name: Install the .NET Android workload
-        run: dotnet workload install android
+      - name: Install the .NET Android workload (with retries)
+        # NuGet/CDN occasionally returns HTTP 500 or times out mid-install; a failed
+        # attempt can also leave a half-rolled-back state, so repair before retrying.
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if dotnet workload install android --disable-parallel; then
+              exit 0
+            fi
+            echo "::warning::Workload install failed (attempt $attempt/5); repairing and retrying..."
+            dotnet workload repair || true
+            sleep $((attempt * 20))
+          done
+          echo "::error::Android workload install failed after 5 attempts"
+          exit 1
       - name: Install Android SDK pieces the project needs
         run: >
           dotnet build app/Cothik.App.csproj -t:InstallAndroidDependencies -f net10.0-android
