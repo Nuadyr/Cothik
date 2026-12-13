@@ -331,7 +331,7 @@ public class MainActivity : Activity
             switch (idx)
             {
                 case CharacterTab:
-                    if (!_setup) _charStep = OverviewPage;
+                    if (!_setup) { _charStep = OverviewPage; _lvlActive = false; }
                     break;
                 case PlayTab:
                     _lastPrompt = null;
@@ -437,6 +437,7 @@ public class MainActivity : Activity
 
     void BuildCharacter(LinearLayout col)
     {
+        if (_lvlActive && _lvlSteps.Count > 0) { BuildLevelUp(col); return; }
         if (_charStep == OverviewPage) BuildOverview(col);
         else BuildCharacterPage(col, _charStep);
     }
@@ -444,6 +445,7 @@ public class MainActivity : Activity
     string Summary()
     {
         string who = string.Join(" ", new[] { $"Level {_c.Level}", _c.Species, _c.ClassName }.Where(s => !string.IsNullOrWhiteSpace(s)));
+        if (!string.IsNullOrWhiteSpace(_c.Subclass)) who += $" ({_c.Subclass})";
         return string.IsNullOrWhiteSpace(_c.Background) ? who : $"{who} · {_c.Background}";
     }
 
@@ -481,6 +483,7 @@ public class MainActivity : Activity
         bool named = !string.IsNullOrWhiteSpace(_c.Name);
         Heading(col, named ? _c.Name : "Your character", Tokens.TextHeadline);
         AddTo(col, Tx(Summary(), Tokens.TextBody, Dim), Tokens.SpaceXs);
+        BuildXpCard(col);
         for (int i = 0; i < StepCount; i++)
         {
             int step = i;
@@ -557,7 +560,9 @@ public class MainActivity : Activity
             Save();
             Later(Refresh);
         }));
-        AddTo(g, Stepper("Level (new characters are usually 1)", () => _c.Level, MinLevel, MaxLevel, v => { _c.Level = v; NormalizeHp(); Save(); }), Tokens.SpaceS);
+        AddTo(g, Tx("Starting a new character above level 1? Set the level here. To level up during play, use Level up on the Character tab: it guides you.", Tokens.TextLabel, Dim), Tokens.SpaceM);
+        AddTo(g, Stepper("Level", () => _c.Level, MinLevel, MaxLevel, v => { _c.Level = v; _c.Xp = Rules.XpForLevel[v - 1]; NormalizeHp(); Save(); }), Tokens.SpaceS);
+        Field(g, "Subclass (chosen at level 3)", Edit(_c.Subclass, "Leave blank until you choose", v => { _c.Subclass = v; Save(); }));
         AddTo(Card(g), Tx(ClassSummary()), 0);
         LeftChip(g, _classMore ? "Hide class details" : $"More about {_c.ClassName}", () => { _classMore = !_classMore; Later(Refresh); }, null, Tokens.SpaceS);
         if (_classMore) AddTo(Card(g), Tx(ClassDetails()), 0);
@@ -617,6 +622,8 @@ public class MainActivity : Activity
         void Line(string k, string v) => AddTo(card, KeyVal(k, v), Tokens.SpaceXs);
         Line("Max Hit Points", Rules.MaxHp(_c).ToString());
         Line("Proficiency Bonus", Rules.Signed(Rules.ProficiencyBonus(_c.Level)));
+        if (!string.IsNullOrWhiteSpace(_c.Subclass)) Line("Subclass", _c.Subclass);
+        if (_c.Feats.Count > 0) Line("Feats", string.Join(", ", _c.Feats));
         Line("Initiative", Rules.Signed(Rules.InitiativeBonus(_c)));
         Line("Passive Perception", Rules.PassivePerception(_c).ToString());
         if (Rules.SpellSaveDc(_c) is int dc) Line("Spell save DC", dc.ToString());
@@ -777,6 +784,229 @@ public class MainActivity : Activity
         return s;
     }
 
+    // ------------------------------------------------------------------ Level up
+    //
+    // One short screen per decision. Every screen opens with a suggestion worked out from THIS character (class, scores,
+    // Hit Die), so the fastest path is: read it, tap Next. Changing it is always one tap away.
+
+    bool _lvlActive;
+    int _lvlTarget;
+    List<LevelStep> _lvlSteps = new();
+    int _lvlIdx;
+    int? _lvlHpRoll;
+    bool _lvlRoll;
+    List<(Ability Ability, int Amount)> _lvlAsi = new();
+    bool _lvlChangeAsi;
+    bool _lvlFeatMode;
+    string _lvlFeat = "";
+    string _lvlSubclass = "";
+    string _xpAdd = "";
+
+    void StartLevelUp()
+    {
+        if (_c.Level >= 20) return;
+        _lvlTarget = _c.Level + 1;
+        _lvlSteps = LevelUp.Steps(_c, _lvlTarget);
+        _lvlIdx = 0;
+        _lvlHpRoll = null;
+        _lvlRoll = false;
+        _lvlAsi = LevelUp.SuggestAsi(_c).Picks.ToList();
+        _lvlChangeAsi = false;
+        _lvlFeatMode = false;
+        _lvlFeat = "";
+        _lvlSubclass = _c.Subclass;
+        _lvlActive = true;
+        _tab = CharacterTab;
+        Later(Render);
+    }
+
+    /// <summary>XP and the Level up button, at the top of the Character tab.</summary>
+    void BuildXpCard(LinearLayout col)
+    {
+        bool pending = LevelUp.Pending(_c);
+        var card = NewCard();
+        AddTo(col, card, Tokens.SpaceM);
+        string line = _c.Level >= 20 ? $"XP {_c.Xp} (top level)" : $"XP {_c.Xp} of {LevelUp.XpForNext(_c)} for level {_c.Level + 1}";
+        AddTo(card, Tx(line, Tokens.TextTitle, null, true), 0);
+        if (pending)
+            AddTo(card, Tx($"You have enough XP for level {_c.Level + 1}.", Tokens.TextBody, Accent, true), Tokens.SpaceXs);
+        if (_c.Level < 20)
+            AddTo(card, Chip($"Level up to {_c.Level + 1}", StartLevelUp, pending), Tokens.SpaceS);
+
+        var row = Row();
+        row.SetGravity(GravityFlags.CenterVertical);
+        var edit = Edit(_xpAdd, "XP gained", v => _xpAdd = v, number: true);
+        row.AddView(edit, new LinearLayout.LayoutParams(0, Wrap, 1f));
+        var add = Chip("Add XP", () =>
+        {
+            if (!int.TryParse(_xpAdd, out var n) || n <= 0) return;
+            _c.Xp = (int)Math.Min(10_000_000L, (long)_c.Xp + n);
+            _xpAdd = "";
+            Save();
+            Later(Refresh);
+        });
+        row.AddView(add);
+        AddTo(card, row, Tokens.SpaceS);
+        AddTo(card, Tx("Your DM levels you up by milestones? Just tap Level up.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+    }
+
+    void BuildLevelUp(LinearLayout col)
+    {
+        var step = _lvlSteps[_lvlIdx];
+        Heading(col, $"Level {_lvlTarget}", Tokens.TextHeadline);
+        AddTo(col, Tx($"Step {_lvlIdx + 1} of {_lvlSteps.Count}", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+        switch (step)
+        {
+            case LevelStep.HitPoints: BuildLvlHp(col); break;
+            case LevelStep.Features: BuildLvlFeatures(col); break;
+            case LevelStep.Asi: BuildLvlAsi(col); break;
+            default: BuildLvlSubclass(col); break;
+        }
+
+        bool last = _lvlIdx == _lvlSteps.Count - 1;
+        var row = Row();
+        AddW(row, Chip(_lvlIdx == 0 ? "Cancel" : "Back", () => Go(() => { if (_lvlIdx == 0) _lvlActive = false; else _lvlIdx--; })));
+        AddW(row, Chip(last ? $"Finish level {_lvlTarget}" : "Next", () =>
+        {
+            if (step == LevelStep.Asi && !AsiValid()) return; // the page says what is missing
+            if (last) FinishLevelUp(); else Go(() => _lvlIdx++);
+        }, true));
+        AddTo(col, row, Tokens.SpaceL);
+    }
+
+    void BuildLvlHp(LinearLayout col)
+    {
+        int die = LevelUp.HitDie(_c);
+        int con = Rules.AbilityBonus(_c, Ability.Con);
+        int avg = Rules.FixedHpPerLevel(die);
+        AddTo(col, Tx("Hit Points", Tokens.TextTitle, null, true), Tokens.SpaceM);
+        AddTo(col, Tx($"Your {_c.ClassName} uses a d{die}. Your Constitution adds {Rules.Signed(con)} each level.", Tokens.TextBody, Dim), Tokens.SpaceXs);
+
+        var avgBtn = Chip($"Take the average: +{avg + con} Hit Points", () => { _lvlRoll = false; _lvlHpRoll = null; Later(Refresh); }, !_lvlRoll);
+        AddTo(col, avgBtn, Tokens.SpaceM);
+        AddTo(col, Tx("Recommended. No dice needed.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+        AddTo(col, Chip($"I'd rather roll a d{die}", () => { _lvlRoll = true; _lvlHpRoll ??= avg; Later(Refresh); }, _lvlRoll), Tokens.SpaceM);
+        if (_lvlRoll)
+        {
+            AddTo(col, Tx($"Roll one d{die} and enter what it shows.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+            AddTo(col, Stepper("Your roll", () => _lvlHpRoll ?? avg, 1, die, v => _lvlHpRoll = v), Tokens.SpaceXs);
+        }
+
+        int before = Rules.MaxHp(_c);
+        int after = LevelUp.PreviewMaxHp(_c, _lvlTarget, _lvlHpRoll, Array.Empty<(Ability, int)>());
+        AddTo(col, Tx($"Max Hit Points: {before} → {after}", Tokens.TextTitle, Accent, true), Tokens.SpaceL);
+
+        int pbNow = Rules.ProficiencyBonus(_c.Level), pbNext = Rules.ProficiencyBonus(_lvlTarget);
+        if (pbNext != pbNow)
+            AddTo(col, Tx($"Your Proficiency Bonus rises to {Rules.Signed(pbNext)}. Cothik updates every roll for you.", Tokens.TextBody), Tokens.SpaceM);
+    }
+
+    void BuildLvlFeatures(LinearLayout col)
+    {
+        AddTo(col, Tx($"New at level {_lvlTarget}", Tokens.TextTitle, null, true), Tokens.SpaceM);
+        foreach (var f in LevelUp.Features(_c, _lvlTarget))
+        {
+            var card = Card(col);
+            AddTo(card, Tx(f.Name, Tokens.TextTitle, Accent, true), 0);
+            if (f.Summary.Length > 0) AddTo(card, Tx(f.Summary, Tokens.TextBody), Tokens.SpaceXs);
+            if (f.Page > 0) AddTo(card, Tx($"Book: p.{f.Page}", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+        }
+    }
+
+    int AsiAdded(Ability a) => _lvlAsi.Where(x => x.Ability == a).Sum(x => x.Amount);
+
+    bool AsiValid()
+    {
+        if (_lvlFeatMode) return !string.IsNullOrWhiteSpace(_lvlFeat);
+        if (!_lvlChangeAsi) return true;
+        return _lvlAsi.Sum(x => x.Amount) >= 2 || Abilities.All.All(a => _c.Get(a) + AsiAdded(a) >= LevelUp.MaxScore);
+    }
+
+    void UseSuggestedAsi()
+    {
+        _lvlAsi = LevelUp.SuggestAsi(_c).Picks.ToList();
+        _lvlChangeAsi = false;
+        _lvlFeatMode = false;
+        Later(Refresh);
+    }
+
+    void BuildLvlAsi(LinearLayout col)
+    {
+        AddTo(col, Tx("Ability Score Improvement", Tokens.TextTitle, null, true), Tokens.SpaceM);
+
+        if (_lvlFeatMode)
+        {
+            Field(col, "Feat name", Edit(_lvlFeat, "Pick it from your book", v => _lvlFeat = v));
+            AddTo(col, Tx("Your book lists the feats you qualify for. Cothik only records the name.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+            if (!AsiValid()) AddTo(col, Tx("Type the feat's name to continue.", Tokens.TextLabel, Accent), Tokens.SpaceXs);
+            LeftChip(col, "Use the suggested scores instead", UseSuggestedAsi, null, Tokens.SpaceM);
+            return;
+        }
+
+        if (!_lvlChangeAsi)
+        {
+            var sug = LevelUp.SuggestAsi(_c);
+            var card = Card(col);
+            AddTo(card, Tx($"Suggested for your {_c.ClassName}", Tokens.TextLabel, Dim), 0);
+            if (sug.Picks.Count == 0)
+                AddTo(card, Tx("No score is worth raising. Take a feat instead.", Tokens.TextTitle, null, true), Tokens.SpaceXs);
+            foreach (var (a, n) in sug.Picks)
+                AddTo(card, Tx($"{a.Name()} {_c.Get(a)} → {Math.Min(LevelUp.MaxScore, _c.Get(a) + n)}  ({Rules.Signed(n)})", Tokens.TextTitle, null, true), Tokens.SpaceXs);
+            AddTo(card, Tx(sug.Reason, Tokens.TextBody), Tokens.SpaceS);
+            LeftChip(col, "Choose my own scores", () => { _lvlChangeAsi = true; _lvlAsi = new(); Later(Refresh); }, null, Tokens.SpaceM);
+            LeftChip(col, "Take a feat instead", () => { _lvlFeatMode = true; _lvlAsi = new(); Later(Refresh); }, null, Tokens.SpaceS);
+            return;
+        }
+
+        int used = _lvlAsi.Sum(x => x.Amount);
+        AddTo(col, Tx($"Points left: {Math.Max(0, 2 - used)}. Tap an ability to add +1 (a score can't pass {LevelUp.MaxScore}).", Tokens.TextBody, Dim), Tokens.SpaceXs);
+        var items = Abilities.All.Select(a =>
+        {
+            int add = AsiAdded(a);
+            string label = add > 0 ? $"{a.Short()} {_c.Get(a)} → {_c.Get(a) + add}" : $"{a.Short()} {_c.Get(a)}";
+            return new QuickRoll(label, $"{a.Name()}, currently {_c.Get(a)}, add one point", () =>
+            {
+                if (_lvlAsi.Sum(x => x.Amount) >= 2 || _c.Get(a) + AsiAdded(a) >= LevelUp.MaxScore) return;
+                int i = _lvlAsi.FindIndex(x => x.Ability == a);
+                if (i >= 0) _lvlAsi[i] = (a, _lvlAsi[i].Amount + 1); else _lvlAsi.Add((a, 1));
+                Later(Refresh);
+            });
+        }).ToList();
+        Grid(col, items, 3);
+        if (!AsiValid()) AddTo(col, Tx("Spend both points to continue.", Tokens.TextLabel, Accent), Tokens.SpaceXs);
+        LeftChip(col, "Start over", () => { _lvlAsi = new(); Later(Refresh); }, null, Tokens.SpaceS);
+        LeftChip(col, "Use the suggestion", UseSuggestedAsi, null, Tokens.SpaceS);
+        LeftChip(col, "Take a feat instead", () => { _lvlFeatMode = true; _lvlAsi = new(); Later(Refresh); }, null, Tokens.SpaceS);
+    }
+
+    void BuildLvlSubclass(LinearLayout col)
+    {
+        AddTo(col, Tx("Subclass", Tokens.TextTitle, null, true), Tokens.SpaceM);
+        AddTo(col, Tx($"Your {_c.ClassName} now chooses a subclass: a specialisation that shapes how you play. Read the options in your book, then pick one.", Tokens.TextBody, Dim), Tokens.SpaceXs);
+        var names = GameData.FindClass(_c.ClassName)?.Subclasses;
+        if (names != null && names.Count > 0)
+            Field(col, "Subclass", DropOptional(names, _lvlSubclass, "Choose a subclass", v => _lvlSubclass = v));
+        else
+            Field(col, "Subclass name", Edit(_lvlSubclass, "For example, Champion", v => _lvlSubclass = v));
+        AddTo(col, Tx("Not decided? Leave it blank and finish. Cothik asks again next level, and you can type it any time on the Class page.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+    }
+
+    void FinishLevelUp()
+    {
+        string snapshot = CharacterStore.ToJson(_c);
+        int target = _lvlTarget;
+        bool feat = _lvlSteps.Contains(LevelStep.Asi) && _lvlFeatMode && !string.IsNullOrWhiteSpace(_lvlFeat);
+        var asi = _lvlSteps.Contains(LevelStep.Asi) && !feat ? _lvlAsi : new List<(Ability Ability, int Amount)>();
+        string? subclass = _lvlSteps.Contains(LevelStep.Subclass) ? _lvlSubclass : null;
+        LevelUp.Apply(_c, target, _lvlHpRoll, asi, feat ? _lvlFeat : null, subclass);
+        Save();
+        _lvlActive = false;
+        _charStep = OverviewPage;
+        string more = LevelUp.Pending(_c) ? " You have XP for another level." : "";
+        Offer($"You are now level {target}.{more}", () => { _c = CharacterStore.FromJson(snapshot) ?? _c; });
+        Later(Render);
+    }
+
     // ------------------------------------------------------------------ Play tab
     //
     // Used mid-session, with a table waiting. So: one flat screen, no menus. Every roll is ONE tap, the buttons already
@@ -785,6 +1015,12 @@ public class MainActivity : Activity
     void BuildPlay(LinearLayout col)
     {
         BuildHp(col);
+        if (LevelUp.Pending(_c))
+        {
+            var up = Chip($"Level up available: level {_c.Level + 1}", StartLevelUp, true);
+            up.ContentDescription = $"Level up to level {_c.Level + 1}";
+            AddTo(col, up, Tokens.SpaceM);
+        }
 
         // Attack: one button per weapon, to-hit on the button. Works with no setup: until the player adds weapons by hand
         // it offers the class's starting weapons. Spells live on their own tab, one tap away on the bar.

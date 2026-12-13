@@ -11,3 +11,12 @@ mechanics are stored (numbers, names, short fields). **No rules prose is copied.
 
 Formulas in `core/Rules.cs` cite the printed page they were checked against.
 Always confirm a spell's actual effect on the printed page shown in the app.
+
+## Level-up data (added with the level-up guide)
+
+| Field in `classes.json` | Status |
+|---|---|
+| `asi_levels`, `subclass_level` | **Typed from memory, not yet checked against the book.** Standard 4/8/12/16/19; Fighter adds 6 and 14, Rogue adds 10; subclass at 3 for every class. Verify against each class's Core Traits table. |
+| `features` (level, name, one-line summary, page) | **Empty.** To be extracted from the Player's Handbook PDF. Until filled, the level-up guide skips its "New features" page. |
+| `subclasses` | **Empty.** Until filled, the guide asks the player to type the subclass name. |
+| Spell slots / spells known | **Not in the data yet.** Needed for a spells step in the guide. |
