@@ -176,6 +176,7 @@ public partial class MainActivity : Activity
 
     void Save()
     {
+        if (Rules.CurrentHp(_c) > 0) { _c.Sheet.Remove("ds_ok"); _c.Sheet.Remove("ds_fail"); }
         CharacterBuild.Sync(_c);
         try { File.WriteAllText(_savePath, CharacterStore.ToJson(_c)); }
         catch (IOException) { }
@@ -450,7 +451,7 @@ public partial class MainActivity : Activity
         return string.IsNullOrWhiteSpace(_c.Background) ? who : $"{who} · {_c.Background}";
     }
 
-    int SkillsWanted() => (GameData.FindClass(_c.ClassName)?.SkillChoices ?? 0) + BackgroundSkills + (SpeciesData.SkillOptions(_c).Length > 0 ? 1 : 0);
+    int SkillsWanted() => (GameData.FindClass(_c.ClassName)?.SkillChoices ?? 0) + BackgroundSkills + (SpeciesData.SkillOptions(_c).Length > 0 ? 1 : 0) + (Cothik.Core.Effects.Has(_c, "Skilled") ? 3 : 0);
 
     int SkillsPicked() => Rules.Skills.Count(x => Rules.HasSkill(_c, x.Name));
 
@@ -1075,7 +1076,7 @@ public partial class MainActivity : Activity
         {
             Battle.StartTurn(f);
             f.Active = true;
-            f.BaseSpeed = SpeciesData.Speed(_c);
+            f.BaseSpeed = SpeciesData.Speed(_c) - Cothik.Core.Effects.SpeedPenalty(_c);
             _fightPrompt = Advisor.Initiative(_c);
         }), true), Tokens.SpaceM);
         if (LevelUp.Pending(_c))

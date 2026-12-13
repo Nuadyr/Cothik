@@ -25,12 +25,13 @@ public partial class MainActivity
         var before = Battle.Save(Fight);
         var hp = _c.CurrentHp;
         var focus = Stored("focus");
+        var sheet = new Dictionary<string, string>(_c.Sheet);
         _fightPrompt = null;
         _fightNews = news;
         change(Fight);
         SaveFight();
         Save();
-        Offer(_fightNews, () => { _fight = Battle.Load(before); _c.CurrentHp = hp; Store("focus", focus); SaveFight(); _fightPrompt = null; _fightNews = ""; });
+        Offer(_fightNews, () => { _fight = Battle.Load(before); _c.CurrentHp = hp; _c.Sheet = sheet; Store("focus", focus); SaveFight(); _fightPrompt = null; _fightNews = ""; });
         Later(Refresh);
     }
 
@@ -48,8 +49,12 @@ public partial class MainActivity
     void BuildBattle(LinearLayout col)
     {
         var s = Fight;
+        s.Untrained = Cothik.Core.Effects.Untrained(_c);
         Heading(col, $"Battle · round {s.Round}", Tokens.TextHeadline);
         AddTo(col, Chip("It's my turn", () => Event("Your turn. Everything is refreshed.", f => Battle.StartTurn(f)), true), Tokens.SpaceS);
+        AddTo(col, KeyVal("Armour Class", Cothik.Core.Effects.ArmourClass(_c, s).ToString()), Tokens.SpaceS);
+        if (s.Untrained) AddTo(col, Tx("Untrained armour: disadvantage on Strength and Dexterity rolls, and no spells."), Tokens.SpaceXs);
+        if (Cothik.Core.Effects.Has(_c, "Savage Attacker")) AddTo(col, Tx(Cothik.Core.Effects.FeatNotes["Savage Attacker"], Tokens.TextLabel, Dim), Tokens.SpaceXs);
         if (_fightNews.Length > 0) AddTo(Card(col), Tx(_fightNews, Tokens.TextTitle, null, true), 0);
         if (_fightPrompt != null) AddResult(col, _fightPrompt);
         foreach (var name in s.Conditions) AddTo(col, Tx($"{name}: {Battle.Conditions[name]}"), Tokens.SpaceS);
@@ -77,8 +82,26 @@ public partial class MainActivity
 
         if (Battle.CanAct(s)) { BuildActions(col, s); BuildExtras(col, s); }
         else AddTo(Card(col), Tx(Rules.CurrentHp(_c) == 0 ? "You can't act. Make a death save on your turn." : "You can't take actions or reactions right now.", Tokens.TextBody, null, true), 0);
-        if (Rules.CurrentHp(_c) == 0) AddTo(col, Chip("Death save", () => { _fightPrompt = Advisor.DeathSave(); Later(Refresh); }), Tokens.SpaceS);
+        if (Rules.CurrentHp(_c) == 0) BuildDeathSaves(col);
         BuildEvents(col, s);
+    }
+
+    void AddDeathSave(string key, int count) =>
+        _c.Sheet[key] = Math.Min(DeathSaveMax, (int.TryParse(Value(key), out var n) ? n : 0) + count).ToString();
+
+    void BuildDeathSaves(LinearLayout col)
+    {
+        var card = Card(col);
+        int ok = int.TryParse(Value("ds_ok"), out var a) ? a : 0, bad = int.TryParse(Value("ds_fail"), out var b) ? b : 0;
+        AddTo(card, Tx($"Death saves: {ok} passed, {bad} failed", Tokens.TextTitle, null, true), 0);
+        if (bad >= DeathSaveMax) AddTo(card, Tx("Three failures: your character has died. Tell the DM."), Tokens.SpaceXs);
+        else if (ok >= DeathSaveMax) AddTo(card, Tx("Three successes: you're stable, but still unconscious."), Tokens.SpaceXs);
+        else Choices(card,
+            ("How to roll", () => { _fightPrompt = Advisor.DeathSave(); Later(Refresh); }),
+            ("10 or higher", () => Event("Death save passed.", _ => AddDeathSave("ds_ok", 1))),
+            ("9 or lower", () => Event("Death save failed.", _ => AddDeathSave("ds_fail", 1))),
+            ("Rolled a 1", () => Event("Two failures.", _ => AddDeathSave("ds_fail", 2))),
+            ("Rolled a 20", () => Event("You're up with 1 Hit Point.", f => { _c.CurrentHp = 1; f.Conditions.Remove("Unconscious"); })));
     }
 
     void BuildActions(LinearLayout col, BattleState s)
@@ -158,6 +181,7 @@ public partial class MainActivity
             ("I took damage", () => Event("", f =>
             {
                 var focus = Stored("focus").FirstOrDefault();
+                if (Rules.CurrentHp(_c) == 0 && _amount > f.TempHp) AddDeathSave("ds_fail", 1);
                 _fightNews = Battle.Damage(_c, f, _amount, focus, out bool lost);
                 if (lost) Store("focus", Array.Empty<string>());
             })),

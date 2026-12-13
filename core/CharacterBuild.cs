@@ -44,7 +44,8 @@ public static class CharacterBuild
 
     /// <summary>Draconic Resilience: extra Hit Points equal to Sorcerer level from level 3.</summary>
     public static int BonusHp(Character c) => (c.ClassName == "Sorcerer" && Has(c, "Draconic Sorcery") ? c.Level : 0)
-        + (c.Species == "Dwarf" ? c.Level : 0); // Dwarven Toughness
+        + (c.Species == "Dwarf" ? c.Level : 0) // Dwarven Toughness
+        + (Effects.Has(c, "Tough") ? 2 * c.Level : 0);
 
     /// <summary>Lowest d20 roll that is a Critical Hit with a weapon (Champion improves it).</summary>
     public static int CritFrom(Character c)

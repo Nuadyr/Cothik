@@ -79,21 +79,33 @@ public partial class MainActivity
     {
         Field(g, "Experience points", Edit(_c.Xp.ToString(), "0", v => { _c.Xp = int.TryParse(v, out var n) ? Math.Clamp(n, 0, CountMax) : 0; Save(); }, number: true));
         Flag(g, "Heroic Inspiration", "inspiration");
-        Number(g, "Armour Class", "ac");
-        Flag(g, "Using a shield", "shield");
+        Field(g, "Armour worn", DropOptional(Cothik.Core.Effects.Armour.Keys.Prepend("No armour"), Value("armor"), Blank, v => { Put("armor", v); Later(Refresh); }));
+        AddTo(g, Tick("Using a shield", Value("shield") == "1", on => { Put("shield", on ? "1" : ""); Later(Refresh); }), Tokens.SpaceXs);
+        AddTo(g, KeyVal("Armour Class", Cothik.Core.Effects.ArmourClass(_c, Fight).ToString()), Tokens.SpaceS);
+        if (Cothik.Core.Effects.Untrained(_c)) AddTo(g, Tx("You aren't trained in this armour: disadvantage on Strength and Dexterity rolls, and no spells."), Tokens.SpaceXs);
         var info = SpeciesData.Find(_c);
-        AddTo(g, KeyVal("Speed", $"{SpeciesData.Speed(_c)} ft"), Tokens.SpaceS);
+        AddTo(g, KeyVal("Speed", $"{SpeciesData.Speed(_c) - Cothik.Core.Effects.SpeedPenalty(_c)} ft"), Tokens.SpaceS);
         AddTo(g, KeyVal("Size", Value("size").Length > 0 ? Value("size") : info?.Sizes.Split(',')[0] ?? "Choose a species"), Tokens.SpaceXs);
         AddTo(g, Stepper("Temporary Hit Points", () => Fight.TempHp, 0, 999, v => { Fight.TempHp = v; SaveFight(); }), Tokens.SpaceS);
         Count(g, $"Hit Dice spent (of {_c.Level})", "hd_spent", _c.Level);
-        Count(g, "Death save successes", "ds_ok", DeathSaveMax);
-        Count(g, "Death save failures", "ds_fail", DeathSaveMax);
+        AddTo(g, KeyVal("Death saves (tracked in battle)", $"{Math.Max(0, int.TryParse(Value("ds_ok"), out var ok) ? ok : 0)} passed, {(int.TryParse(Value("ds_fail"), out var bad) ? bad : 0)} failed"), Tokens.SpaceS);
 
         Heading(g, "Features and feats");
         foreach (var f in GameData.FindClass(_c.ClassName)?.Features?.Where(f => f.Level <= _c.Level) ?? Enumerable.Empty<ClassFeature>())
             AddTo(g, Tx($"{f.Name}: {f.Summary}"), Tokens.SpaceXs);
-        var feats = _c.Feats.Append(Value("sp_feat")).Where(x => x.Length > 0).ToList();
-        AddTo(g, Tx(feats.Count > 0 ? "Feats: " + string.Join(", ", feats) : "Feats: none recorded", Tokens.TextBody, Dim), Tokens.SpaceS);
+        foreach (var feat in Cothik.Core.Effects.Feats(_c))
+            AddTo(g, Tx($"{feat}: {Cothik.Core.Effects.FeatNotes.GetValueOrDefault(feat.Split(" (")[0], "See your book.")}"), Tokens.SpaceXs);
+        if (Cothik.Core.Effects.Has(_c, "Lucky"))
+            Count(g, $"Luck Points spent (of {Rules.ProficiencyBonus(_c.Level)})", "luck_spent", Rules.ProficiencyBonus(_c.Level));
+        if (Cothik.Core.Effects.Has(_c, "Magic Initiate"))
+        {
+            var feat = Cothik.Core.Effects.Feats(_c).First(f => f.StartsWith("Magic Initiate"));
+            var list = feat.Contains('(') ? feat.Split('(', ')')[1] : Value("mi_list");
+            if (!feat.Contains('(')) Field(g, "Magic Initiate spell list", DropOptional(new[] { "Cleric", "Druid", "Wizard" }, list, Blank, v => { Put("mi_list", v); Later(Refresh); }));
+            if (list.Length > 0)
+                foreach (var (label, key, level) in new[] { ("First cantrip", "mi_c1", 0), ("Second cantrip", "mi_c2", 0), ("Level 1 spell", "mi_s", 1) })
+                    Pick(g, label, key, GameData.SearchSpells(list, level, "").Select(x => x.Name));
+        }
 
         Heading(g, "Training and proficiencies");
         foreach (var name in new[] { "Light armour", "Medium armour", "Heavy armour", "Shields" }) Flag(g, name, "train_" + name);
@@ -109,7 +121,7 @@ public partial class MainActivity
         var gods = new[] { "None", "Bahamut", "Chauntea", "Corellon", "Garl Glittergold", "Gruumsh", "Helm", "Ilmater", "Kelemvor", "Lathander", "Lolth", "Mielikki", "Moradin", "Mystra", "Oghma", "Selûne", "Shar", "Silvanus", "Tempus", "Tiamat", "Tymora", "Tyr", "Yondalla", Typed };
         var god = Value("deity");
         bool typed = god == Typed || (god.Length > 0 && !gods.Contains(god));
-        Field(g, "Religion or deity (ask your DM which gods exist)", DropOptional(gods, typed ? Typed : god, Blank, v => { Put("deity", v); Later(Refresh); }));
+        Field(g, "Religion or deity (optional, not on the official sheet)", DropOptional(gods, typed ? Typed : god, Blank, v => { Put("deity", v); Later(Refresh); }));
         if (typed) Field(g, "Deity or faith name", Edit(god == Typed ? "" : god, "Type the name", v => Put("deity", v.Length > 0 ? v : Typed)));
 
         Heading(g, "Languages");

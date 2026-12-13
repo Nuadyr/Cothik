@@ -20,6 +20,8 @@ public sealed class BattleState
     public int TempHp { get; set; }
     public List<string> Conditions { get; set; } = new();
     public List<string> Effects { get; set; } = new();
+    /// <summary>Wearing armour without training. Set by the screen, not saved.</summary>
+    [JsonIgnore] public bool Untrained { get; set; }
 
     public bool Has(string name) => Conditions.Contains(name) || Effects.Contains(name);
 }
@@ -98,7 +100,7 @@ public static class Battle
     /// <summary>What changes the player's own attack roll right now.</summary>
     public static string AttackNote(BattleState s)
     {
-        bool down = new[] { "Blinded", "Frightened", "Poisoned", "Prone", "Restrained", "Grappled" }.Any(s.Has);
+        bool down = new[] { "Blinded", "Frightened", "Poisoned", "Prone", "Restrained", "Grappled" }.Any(s.Has) || s.Untrained;
         bool up = s.Has("Invisible");
         var notes = new List<string> { up == down ? "Roll one d20." : up ? "ADVANTAGE: roll two d20, keep the higher." : "DISADVANTAGE: roll two d20, keep the lower." };
         if (s.Has("Bless")) notes.Add("Add 1d4 (Bless).");
@@ -114,7 +116,7 @@ public static class Battle
         fails = body && new[] { "Stunned", "Paralyzed", "Petrified", "Unconscious" }.Any(s.Has);
         if (fails) return "Automatic fail. Tell the DM, no roll needed.";
         bool dex = a == Ability.Dex;
-        bool down = dex && s.Has("Restrained");
+        bool down = (dex && s.Has("Restrained")) || (body && s.Untrained);
         bool up = dex && (s.Has("Dodging") || s.Has("Haste"));
         var notes = new List<string> { up == down ? "Roll one d20." : up ? "ADVANTAGE: roll two d20, keep the higher." : "DISADVANTAGE: roll two d20, keep the lower." };
         if (s.Has("Bless")) notes.Add("Add 1d4 (Bless).");

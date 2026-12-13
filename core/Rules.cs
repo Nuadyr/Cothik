@@ -91,7 +91,7 @@ public static class Rules
         AbilityBonus(c, w.UsesDex ? Ability.Dex : Ability.Str) + (w.Proficient ? ProficiencyBonus(c.Level) : 0);
 
     /// <summary>Initiative is a Dexterity check (p.23).</summary>
-    public static int InitiativeBonus(Character c) => AbilityBonus(c, Ability.Dex);
+    public static int InitiativeBonus(Character c) => AbilityBonus(c, Ability.Dex) + (Effects.Has(c, "Alert") ? ProficiencyBonus(c.Level) : 0);
 
     /// <summary>10 + the Perception bonus (App. C, p.372).</summary>
     public static int PassivePerception(Character c) => 10 + SkillBonus(c, "Perception");

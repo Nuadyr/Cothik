@@ -94,7 +94,7 @@ public partial class MainActivity
 
     List<SpellInfo> Known()
     {
-        var names = Stored("mine");
+        var names = Stored("mine").Concat(Cothik.Core.Effects.Granted(_c)).ToList();
         return GameData.SearchSpells("All", null, "").Where(s => names.Contains(s.Name))
             .OrderBy(s => s.Level).ThenBy(s => s.Name).ToList();
     }
@@ -166,13 +166,22 @@ public partial class MainActivity
             var card = SpellHeader(col, spell);
             if (_selectedSpell?.Name != spell.Name) continue;
             AddResult(card, Advisor.SpellPrompt(_c, spell));
-            if (spell.Level == 0)
+            bool given = Cothik.Core.Effects.Granted(_c).Contains(spell.Name);
+            if (given && Abilities.All.Any(a => a.Name() == Value("sp_ability")))
+            {
+                int bonus = Rules.ProficiencyBonus(_c.Level) + Rules.AbilityMod(_c.Get(Abilities.All.First(a => a.Name() == Value("sp_ability"))));
+                AddTo(card, Tx($"As species magic: save DC {8 + bonus}, spell attack {Rules.Signed(bonus)}."), Tokens.SpaceXs);
+            }
+            if (Cothik.Core.Effects.Untrained(_c)) AddTo(card, Tx("You can't cast while wearing armour you aren't trained in."), Tokens.SpaceS);
+            else if (spell.Level == 0)
             {
                 if (spell.Concentration) AddTo(card, Chip("Cast and concentrate", () => SpendSlot(0, spell, $"Cast {spell.Name}.")), Tokens.SpaceS);
             }
             else
             {
                 bool any = false;
+                if (given && Value("free:" + spell.Name) != "1")
+                    AddTo(card, Chip("Cast free (once per long rest)", () => { Put("free:" + spell.Name, "1"); SpendSlot(0, spell, $"Cast {spell.Name} for free."); }), Tokens.SpaceS);
                 for (int level = spell.Level; level <= TopSpellLevel; level++)
                 {
                     int at = level;
@@ -183,7 +192,7 @@ public partial class MainActivity
                 if (!any) AddTo(card, Tx("No slot left for this. A long rest restores them.", Tokens.TextBody), Tokens.SpaceS);
                 if (spell.Ritual) AddTo(card, Tx("Ritual: can also be cast without a slot by taking 10 extra minutes.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
             }
-            AddTo(card, Chip("Remove from my spells", () => Forget(spell.Name)), Tokens.SpaceS);
+            if (!given) AddTo(card, Chip("Remove from my spells", () => Forget(spell.Name)), Tokens.SpaceS);
         }
     }
 
@@ -221,6 +230,9 @@ public partial class MainActivity
     void Restore(int upTo)
     {
         var old = Stored("used");
+        if (upTo == TopSpellLevel)
+            foreach (var key in _c.Sheet.Keys.Where(k => k.StartsWith("free:") || k == "luck_spent").ToList()) _c.Sheet.Remove(key);
+        Save();
         Store("used", Used().Select((n, i) => (i <= upTo ? 0 : n).ToString()));
         Offer("Spell slots restored.", () => Store("used", old));
         Later(Refresh);
@@ -239,7 +251,7 @@ public partial class MainActivity
     void BuildAddSpells(LinearLayout col)
     {
         var (maxCantrips, maxSpells) = SpellLimits();
-        var extra = Stored("extra");
+        var extra = Stored("extra").Concat(Cothik.Core.Effects.Granted(_c)).ToList();
         var counted = Known().Where(s => !extra.Contains(s.Name)).ToList();
         AddTo(col, Tx($"Cantrips {counted.Count(s => s.Level == 0)} of {maxCantrips}  ·  Spells {counted.Count(s => s.Level > 0)} of {maxSpells}", Tokens.TextTitle, null, true), Tokens.SpaceM);
         AddTo(col, Tx(_allSpells ? "Every spell. Anything added here is an extra and doesn't count towards your limit." : "Only spells you can use now. Tap a name to read about it.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
@@ -257,7 +269,8 @@ public partial class MainActivity
         int top = CharacterBuild.MaxSpellLevel(_c);
         var (maxCantrips, maxSpells) = SpellLimits();
         var mine = Stored("mine");
-        var extra = Stored("extra");
+        var granted = Cothik.Core.Effects.Granted(_c);
+        var extra = Stored("extra").Concat(granted).ToList();
         var counted = Known().Where(s => !extra.Contains(s.Name)).ToList();
         var hits = (_allSpells
                 ? GameData.SearchSpells("All", null, _spellQuery)
@@ -271,7 +284,8 @@ public partial class MainActivity
             bool full = !_allSpells && (spell.Level == 0
                 ? counted.Count(s => s.Level == 0) >= maxCantrips
                 : counted.Count(s => s.Level > 0) >= maxSpells);
-            if (mine.Contains(spell.Name)) AddTo(card, Chip("✓ Added. Tap to remove", () => Forget(spell.Name)), Tokens.SpaceXs);
+            if (granted.Contains(spell.Name)) AddTo(card, Tx("✓ Granted by your species or feat", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+            else if (mine.Contains(spell.Name)) AddTo(card, Chip("✓ Added. Tap to remove", () => Forget(spell.Name)), Tokens.SpaceXs);
             else if (full) AddTo(card, Tx("Limit reached. Remove one to add this.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
             else AddTo(card, Chip("Add", () =>
             {
