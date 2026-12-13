@@ -67,6 +67,7 @@ public static class Battle
         ["Shield of Faith"] = "+2 AC.",
         ["Mage Armor"] = "AC is 13 + DEX modifier if unarmoured.",
         ["Longstrider"] = "+10 ft speed.",
+        ["Large Form"] = "Large: +10 ft speed, advantage on Strength checks.",
         ["Faerie Fire"] = "Attacks on you have advantage.",
         ["Hex or Hunter's Mark"] = "Its caster deals extra damage to you.",
         ["Dodging"] = "Attacks on you have disadvantage; advantage on DEX saves.",
@@ -82,7 +83,7 @@ public static class Battle
     {
         const int stride = 10, tired = 5;
         if (Rooted.Any(s.Has)) return 0;
-        int speed = s.BaseSpeed + (s.Has("Longstrider") ? stride : 0) - tired * s.Exhaustion;
+        int speed = s.BaseSpeed + (s.Has("Longstrider") ? stride : 0) + (s.Has("Large Form") ? stride : 0) - tired * s.Exhaustion;
         if (s.Has("Haste")) speed *= 2;
         if (s.Has("Slow")) speed /= 2;
         return Math.Max(0, speed);

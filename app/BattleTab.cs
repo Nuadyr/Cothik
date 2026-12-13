@@ -26,12 +26,13 @@ public partial class MainActivity
         var hp = _c.CurrentHp;
         var focus = Stored("focus");
         var sheet = new Dictionary<string, string>(_c.Sheet);
+        var slotsUsed = Stored("used");
         _fightPrompt = null;
         _fightNews = news;
         change(Fight);
         SaveFight();
         Save();
-        Offer(_fightNews, () => { _fight = Battle.Load(before); _c.CurrentHp = hp; _c.Sheet = sheet; Store("focus", focus); SaveFight(); _fightPrompt = null; _fightNews = ""; });
+        Offer(_fightNews, () => { _fight = Battle.Load(before); _c.CurrentHp = hp; _c.Sheet = sheet; Store("used", slotsUsed); Store("focus", focus); SaveFight(); _fightPrompt = null; _fightNews = ""; });
         Later(Refresh);
     }
 
@@ -83,6 +84,7 @@ public partial class MainActivity
         if (Battle.CanAct(s)) { BuildActions(col, s); BuildExtras(col, s); }
         else AddTo(Card(col), Tx(Rules.CurrentHp(_c) == 0 ? "You can't act. Make a death save on your turn." : "You can't take actions or reactions right now.", Tokens.TextBody, null, true), 0);
         if (Rules.CurrentHp(_c) == 0) BuildDeathSaves(col);
+        BuildSpeciesUses(col);
         BuildEvents(col, s);
     }
 
@@ -103,6 +105,64 @@ public partial class MainActivity
             ("Rolled a 1", () => Event("Two failures.", _ => AddDeathSave("ds_fail", 2))),
             ("Rolled a 20", () => Event("You're up with 1 Hit Point.", f => { _c.CurrentHp = 1; f.Conditions.Remove("Unconscious"); })));
     }
+
+    int UsedUp(string name) => int.TryParse(Value("use:" + name), out var n) ? n : 0;
+
+    void BuildSpeciesUses(LinearLayout col)
+    {
+        var list = Cothik.Core.Effects.SpeciesUses(_c);
+        if (list.Count == 0) return;
+        var card = Card(col);
+        AddTo(card, Tx("Species abilities", Tokens.TextTitle, null, true), 0);
+        foreach (var ability in list)
+        {
+            var item = ability;
+            int left = Math.Max(0, item.Uses - UsedUp(item.Name));
+            AddTo(card, Tx($"{item.Name}: {left} of {item.Uses} left. {item.Text}"), Tokens.SpaceS);
+            bool endurance = item.Name == "Relentless Endurance";
+            if (left > 0 && (!endurance || Rules.CurrentHp(_c) == 0))
+                Choices(card, ($"Use {item.Name}", () => UseAbility(item)));
+        }
+        Choices(card, ("Short rest", () => RestAbilities(list, false)), ("Long rest", () => RestAbilities(list, true)));
+    }
+
+    void UseAbility(Cothik.Core.Effects.Limited item)
+    {
+        if (Fight.Active)
+        {
+            bool blocked = item.Name != "Relentless Endurance" && (!Battle.CanAct(Fight)
+                || (item.Kind == "bonus" && Fight.BonusUsed) || (item.Kind == "reaction" && Fight.ReactionUsed)
+                || (item.Kind is "action" or "attack" && Fight.ActionsUsed > Fight.ExtraActions));
+            if (blocked) { _fightNews = $"You can't use {item.Name} right now."; Later(Refresh); return; }
+        }
+        Event($"{item.Name}: {item.Text}", f =>
+        {
+            _c.Sheet["use:" + item.Name] = (UsedUp(item.Name) + 1).ToString();
+            if (item.Name == "Relentless Endurance")
+            {
+                _c.CurrentHp = 1;
+                f.Conditions.Remove("Unconscious");
+                f.Conditions.Remove("Prone");
+            }
+            if (item.Name == "Adrenaline Rush") f.TempHp = Math.Max(f.TempHp, Rules.ProficiencyBonus(_c.Level));
+            if (!f.Active) return;
+            if (item.Kind == "bonus") f.BonusUsed = true;
+            if (item.Kind == "reaction") f.ReactionUsed = true;
+            if (item.Kind == "action") f.ActionsUsed++;
+            if (item.Kind == "attack" && ++f.Attacks >= Battle.AttacksPerAction(_c)) { f.Attacks = 0; f.ActionsUsed++; }
+            if (item.Name == "Adrenaline Rush") f.Dashes++;
+            if (item.Name == "Large Form" && !f.Has("Large Form")) f.Effects.Add("Large Form");
+        });
+    }
+
+    void RestAbilities(List<Cothik.Core.Effects.Limited> list, bool longRest) =>
+        Event(longRest ? "Long rest: abilities and spell slots restored." : "Short rest: short-rest abilities restored.", f =>
+        {
+            foreach (var item in list.Where(x => longRest || x.ShortRest)) _c.Sheet.Remove("use:" + item.Name);
+            if (!longRest) return;
+            foreach (var key in _c.Sheet.Keys.Where(k => k.StartsWith("free:") || k == "luck_spent").ToList()) _c.Sheet.Remove(key);
+            Store("used", Array.Empty<string>());
+        });
 
     void BuildActions(LinearLayout col, BattleState s)
     {

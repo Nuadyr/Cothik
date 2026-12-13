@@ -73,7 +73,7 @@ public static class Rules
     {
         var k = GameData.FindClass(c.ClassName);
         bool prof = k != null && k.SavingThrows.Any(s => Abilities.FromName(s) == a);
-        return AbilityBonus(c, a) + (prof ? ProficiencyBonus(c.Level) : 0);
+        return AbilityBonus(c, a) + (prof ? ProficiencyBonus(c.Level) : 0) + Effects.MagicProtection(c);
     }
 
     public static bool HasSkill(Character c, string skill) =>

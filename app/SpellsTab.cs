@@ -180,7 +180,7 @@ public partial class MainActivity
             else
             {
                 bool any = false;
-                if (given && Value("free:" + spell.Name) != "1")
+                if (given && spell.Name != "Speak with Animals" && Value("free:" + spell.Name) != "1")
                     AddTo(card, Chip("Cast free (once per long rest)", () => { Put("free:" + spell.Name, "1"); SpendSlot(0, spell, $"Cast {spell.Name} for free."); }), Tokens.SpaceS);
                 for (int level = spell.Level; level <= TopSpellLevel; level++)
                 {
@@ -231,7 +231,7 @@ public partial class MainActivity
     {
         var old = Stored("used");
         if (upTo == TopSpellLevel)
-            foreach (var key in _c.Sheet.Keys.Where(k => k.StartsWith("free:") || k == "luck_spent").ToList()) _c.Sheet.Remove(key);
+            foreach (var key in _c.Sheet.Keys.Where(k => k.StartsWith("free:") || k.StartsWith("use:") || k == "luck_spent").ToList()) _c.Sheet.Remove(key);
         Save();
         Store("used", Used().Select((n, i) => (i <= upTo ? 0 : n).ToString()));
         Offer("Spell slots restored.", () => Store("used", old));

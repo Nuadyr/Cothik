@@ -78,6 +78,57 @@ public static class Effects
 
     public static int SpeedPenalty(Character c) => Armour.TryGetValue(Worn(c), out var a) && c.Get(Ability.Str) < a.Str ? 10 : 0;
 
+    static bool Flag(Character c, string key) => c.Sheet.GetValueOrDefault(key, "") == "1";
+
+    static int Plus(Character c, string key) => int.TryParse(c.Sheet.GetValueOrDefault(key, ""), out var n) ? n : 0;
+
+    /// <summary>Ring and Cloak of Protection: each adds 1 to Armour Class and saving throws.</summary>
+    public static int MagicProtection(Character c) => (Flag(c, "ring_prot") ? 1 : 0) + (Flag(c, "cloak_prot") ? 1 : 0);
+
+    public sealed record Limited(string Name, int Uses, bool ShortRest, string Kind, string Text);
+
+    /// <summary>Species abilities that run out.</summary>
+    public static List<Limited> SpeciesUses(Character c)
+    {
+        int pb = Rules.ProficiencyBonus(c.Level), con = Rules.AbilityMod(c.Get(Ability.Con));
+        var list = new List<Limited>();
+        void Add(string name, int uses, string kind, string text, bool shortRest = false) => list.Add(new(name, uses, shortRest, kind, text));
+        var choice = SpeciesData.Choice(c);
+        switch (c.Species)
+        {
+            case "Aasimar":
+                Add("Healing Hands", 1, "action", $"Touch a creature. Roll {pb}d4: it regains that many Hit Points.");
+                if (c.Level >= 3) Add("Celestial Revelation", 1, "bonus", "Pick wings, radiance or shroud. Lasts 1 minute.");
+                break;
+            case "Dragonborn":
+                const int second = 5, third = 11, fourth = 17;
+                int dice = c.Level >= fourth ? 4 : c.Level >= third ? 3 : c.Level >= second ? 2 : 1;
+                Add("Breath Weapon", pb, "attack", $"15 ft cone or 30 ft line. Targets make a DEX save, DC {8 + con + pb}. Roll {dice}d10; half on a success.");
+                if (c.Level >= second) Add("Draconic Flight", 1, "bonus", "Fly at your Speed for 10 minutes.");
+                break;
+            case "Dwarf": Add("Stonecunning", pb, "bonus", "Tremorsense 60 ft for 10 minutes while touching stone."); break;
+            case "Gnome" when choice == "Forest Gnome": Add("Speak with Animals", pb, "action", "Cast it without a spell slot."); break;
+            case "Goliath":
+                if (choice.Length > 0)
+                    Add(choice, pb, choice == "Cloud's Jaunt" ? "bonus" : choice is "Stone's Endurance" or "Storm's Thunder" ? "reaction" : "", choice switch
+                    {
+                        "Cloud's Jaunt" => "Teleport up to 30 ft.",
+                        "Fire's Burn" => "On a hit, add 1d10 fire damage.",
+                        "Frost's Chill" => "On a hit, add 1d6 cold damage and slow the target by 10 ft.",
+                        "Hill's Tumble" => "On a hit, knock a Large or smaller target Prone.",
+                        "Stone's Endurance" => $"Roll 1d12 {Rules.Signed(con)} and take that much less damage.",
+                        _ => "Roll 1d8: the attacker takes that much thunder damage.",
+                    });
+                if (c.Level >= 5) Add("Large Form", 1, "bonus", "Become Large for 10 minutes: +10 ft speed, advantage on Strength checks.");
+                break;
+            case "Orc":
+                Add("Adrenaline Rush", pb, "bonus", $"Dash and gain {pb} temporary Hit Points.", true);
+                Add("Relentless Endurance", 1, "", "At 0 Hit Points, drop to 1 instead.");
+                break;
+        }
+        return list;
+    }
+
     public static int ArmourClass(Character c, BattleState s)
     {
         int Mod(Ability a) => Rules.AbilityMod(c.Get(a));
@@ -92,7 +143,14 @@ public static class Effects
             if (c.ClassName == "Sorcerer" && CharacterBuild.Subclass(c) == "Draconic Sorcery") ac = Math.Max(ac, 10 + Mod(Ability.Dex) + Mod(Ability.Cha));
             if (s.Has("Mage Armor")) ac = Math.Max(ac, 13 + Mod(Ability.Dex));
         }
-        if (shield && TrainedIn(c, "Shield")) ac += 2;
+        if (shield && TrainedIn(c, "Shield")) ac += 2 + Plus(c, "shield_plus");
+        if (Armour.ContainsKey(Worn(c)))
+        {
+            ac += Plus(c, "armor_plus");
+            if (Flag(c, "defense") || Has(c, "Defense")) ac += 1;
+        }
+        else if (!shield && Flag(c, "bracers")) ac += 2;
+        ac += MagicProtection(c) + Plus(c, "ac_other");
         if (s.Has("Shield of Faith")) ac += 2;
         if (s.Has("Haste")) ac += 2;
         if (s.Has("Slow")) ac -= 2;

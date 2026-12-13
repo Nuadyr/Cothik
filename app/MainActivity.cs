@@ -1079,6 +1079,7 @@ public partial class MainActivity : Activity
             f.BaseSpeed = SpeciesData.Speed(_c) - Cothik.Core.Effects.SpeedPenalty(_c);
             _fightPrompt = Advisor.Initiative(_c);
         }), true), Tokens.SpaceM);
+        BuildSpeciesUses(col);
         if (LevelUp.Pending(_c))
         {
             var up = Chip($"Level up available: level {_c.Level + 1}", StartLevelUp, true);

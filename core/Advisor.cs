@@ -21,7 +21,9 @@ public static class Advisor
 
     static string S(int n) => Rules.Signed(n);
 
-    public static RollPrompt SkillCheck(Character c, string skill)
+    public static RollPrompt SkillCheck(Character c, string skill) => Armoured(c, Rules.Skills.FirstOrDefault(x => x.Name == skill).Ability, PlainSkillCheck(c, skill));
+
+    static RollPrompt PlainSkillCheck(Character c, string skill)
     {
         var a = Rules.SkillAbility(skill) ?? Ability.Str;
         bool prof = Rules.HasSkill(c, skill);
@@ -38,7 +40,9 @@ public static class Advisor
         };
     }
 
-    public static RollPrompt AbilityCheck(Character c, Ability a) => new()
+    public static RollPrompt AbilityCheck(Character c, Ability a) => Armoured(c, a, PlainAbilityCheck(c, a));
+
+    static RollPrompt PlainAbilityCheck(Character c, Ability a) => new()
     {
         Title = $"{a.Name()} check",
         Roll = $"Roll d20 {S(Rules.AbilityBonus(c, a))}",
@@ -48,7 +52,9 @@ public static class Advisor
         Reference = "Ability Checks, p.10",
     };
 
-    public static RollPrompt SavingThrow(Character c, Ability a)
+    public static RollPrompt SavingThrow(Character c, Ability a) => Armoured(c, a, PlainSavingThrow(c, a));
+
+    static RollPrompt PlainSavingThrow(Character c, Ability a)
     {
         int b = Rules.SaveBonus(c, a);
         int m = Rules.AbilityBonus(c, a);
@@ -64,7 +70,9 @@ public static class Advisor
         };
     }
 
-    public static RollPrompt Initiative(Character c) => new()
+    public static RollPrompt Initiative(Character c) => Armoured(c, Ability.Dex, PlainInitiative(c));
+
+    static RollPrompt PlainInitiative(Character c) => new()
     {
         Title = "Initiative",
         Roll = $"Roll d20 {S(Rules.InitiativeBonus(c))}",
@@ -103,7 +111,9 @@ public static class Advisor
         };
     }
 
-    public static RollPrompt WeaponAttack(Character c, Weapon w)
+    public static RollPrompt WeaponAttack(Character c, Weapon w) => Armoured(c, w.UsesDex ? Ability.Dex : Ability.Str, PlainWeaponAttack(c, w));
+
+    static RollPrompt PlainWeaponAttack(Character c, Weapon w)
     {
         var a = w.UsesDex ? Ability.Dex : Ability.Str;
         int m = Rules.AbilityBonus(c, a);
@@ -183,6 +193,19 @@ public static class Advisor
             Breakdown = $"{s.CastingTime} | {s.Range} | {s.Components} | {s.Duration}",
             Tips = tips,
             Reference = $"Spell description, p.{s.Page}",
+        };
+    }
+
+    /// <summary>Armour you aren't trained in gives disadvantage on Strength and Dexterity rolls.</summary>
+    static RollPrompt Armoured(Character c, Ability a, RollPrompt p)
+    {
+        if (a is not (Ability.Str or Ability.Dex) || !Effects.Untrained(c)) return p;
+        return new RollPrompt
+        {
+            Title = p.Title,
+            Roll = p.Roll + ". DISADVANTAGE (untrained armour): roll two d20, keep the lower.",
+            Then = p.Then, Breakdown = p.Breakdown, Reference = p.Reference,
+            Tips = new List<string>(p.Tips) { "Take off the armour, or gain its training, to roll normally." },
         };
     }
 }

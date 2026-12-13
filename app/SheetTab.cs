@@ -81,6 +81,13 @@ public partial class MainActivity
         Flag(g, "Heroic Inspiration", "inspiration");
         Field(g, "Armour worn", DropOptional(Cothik.Core.Effects.Armour.Keys.Prepend("No armour"), Value("armor"), Blank, v => { Put("armor", v); Later(Refresh); }));
         AddTo(g, Tick("Using a shield", Value("shield") == "1", on => { Put("shield", on ? "1" : ""); Later(Refresh); }), Tokens.SpaceXs);
+        if (_c.ClassName == "Fighter" || (_c.ClassName is "Paladin" or "Ranger" && _c.Level >= 2))
+            AddTo(g, Tick("Defense fighting style (+1 in armour)", Value("defense") == "1", on => { Put("defense", on ? "1" : ""); Later(Refresh); }), Tokens.SpaceXs);
+        Pick(g, "Magic armour bonus", "armor_plus", new[] { "0", "1", "2", "3" });
+        Pick(g, "Magic shield bonus", "shield_plus", new[] { "0", "1", "2", "3" });
+        foreach (var (label, key) in new[] { ("Ring of Protection (attuned)", "ring_prot"), ("Cloak of Protection (attuned)", "cloak_prot"), ("Bracers of Defense (attuned, no armour or shield)", "bracers") })
+            AddTo(g, Tick(label, Value(key) == "1", on => { Put(key, on ? "1" : ""); Later(Refresh); }), Tokens.SpaceXs);
+        AddTo(g, Stepper("Other Armour Class bonus", () => int.TryParse(Value("ac_other"), out var n) ? n : 0, -5, 10, v => { Put("ac_other", v.ToString()); Later(Refresh); }), Tokens.SpaceS);
         AddTo(g, KeyVal("Armour Class", Cothik.Core.Effects.ArmourClass(_c, Fight).ToString()), Tokens.SpaceS);
         if (Cothik.Core.Effects.Untrained(_c)) AddTo(g, Tx("You aren't trained in this armour: disadvantage on Strength and Dexterity rolls, and no spells."), Tokens.SpaceXs);
         var info = SpeciesData.Find(_c);
