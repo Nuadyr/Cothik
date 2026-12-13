@@ -86,10 +86,6 @@ public static class Rules
         return baseMod + (HasSkill(c, skill) ? ProficiencyBonus(c.Level) : 0);
     }
 
-    /// <summary>To-hit bonus for a weapon: Strength or Dexterity modifier, plus proficiency if trained.</summary>
-    public static int WeaponAttackBonus(Character c, Weapon w) =>
-        AbilityBonus(c, w.UsesDex ? Ability.Dex : Ability.Str) + (w.Proficient ? ProficiencyBonus(c.Level) : 0);
-
     /// <summary>Initiative is a Dexterity check (p.23).</summary>
     public static int InitiativeBonus(Character c) => AbilityBonus(c, Ability.Dex);
 
@@ -198,47 +194,6 @@ public static class Rules
         var prof = GameData.FindClass(c.ClassName)?.WeaponProficiencies ?? "";
         return prof.Contains(w.Martial ? "Martial" : "Simple", StringComparison.OrdinalIgnoreCase);
     }
-
-    /// <summary>The class's starting equipment options, each like "A: Greataxe, 4 Handaxes, ...".</summary>
-    public static IReadOnlyList<string> StarterKits(Character c) =>
-        GameData.FindClass(c.ClassName)?.StartingEquipment ?? new List<string>();
-
-    /// <summary>The option letter in use: the player's choice, or "A" until they choose.</summary>
-    public static string EffectiveKit(Character c)
-    {
-        var kits = StarterKits(c);
-        string pick = (c.StartingKit ?? "").Trim().ToUpperInvariant();
-        return pick.Length > 0 && kits.Any(k => k.StartsWith(pick + ":", StringComparison.Ordinal)) ? pick : "A";
-    }
-
-    /// <summary>
-    /// Weapons from the starting equipment option the player took, so attacks work with no setup.
-    /// Falls back to Unarmed Strike (e.g. the gold-instead option). Weapons added by hand replace this (see <see cref="PlayWeapons"/>).
-    /// </summary>
-    public static List<Weapon> StarterWeapons(Character c)
-    {
-        var found = new List<Weapon>();
-        string letter = EffectiveKit(c);
-        var line = StarterKits(c).FirstOrDefault(k => k.StartsWith(letter + ":", StringComparison.Ordinal));
-        foreach (var raw in (line ?? "").Split(',', '(', ')'))
-        {
-            var token = System.Text.RegularExpressions.Regex.Replace(raw.Trim(), @"^([A-Z]:\s*)?(\d+\s+)?", "");
-            var t = WeaponList.FirstOrDefault(w =>
-                !w.Name.Equals("Unarmed Strike", StringComparison.OrdinalIgnoreCase) &&
-                (token.Equals(w.Name, StringComparison.OrdinalIgnoreCase) || token.Equals(w.Name + "s", StringComparison.OrdinalIgnoreCase)));
-            if (t == null || found.Any(f => f.Name == t.Name)) continue;
-            found.Add(new Weapon { Name = t.Name, DamageDice = t.Dice, UsesDex = t.UsesDexByDefault, Proficient = WeaponDefaultProficient(c, t) });
-        }
-        if (found.Count == 0)
-        {
-            var u = FindWeapon("Unarmed Strike")!;
-            found.Add(new Weapon { Name = u.Name, DamageDice = u.Dice, UsesDex = false, Proficient = true });
-        }
-        return found;
-    }
-
-    /// <summary>What the Play tab offers: the player's own list if they made one, otherwise the weapons of their starting kit.</summary>
-    public static List<Weapon> PlayWeapons(Character c) => c.Weapons.Count > 0 ? c.Weapons : StarterWeapons(c);
 
     public static string Signed(int n) => n >= 0 ? "+" + n : n.ToString();
 }

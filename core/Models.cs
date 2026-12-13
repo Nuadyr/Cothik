@@ -68,8 +68,6 @@ public sealed class Character
     /// <summary>null means "not set yet" (a new character starts at full HP). 0 is a real value.</summary>
     public int? CurrentHp { get; set; }
     public List<Weapon> Weapons { get; set; } = new();
-    /// <summary>Which starting equipment option the player took: "A", "B", "C". Empty = not chosen yet (treated as "A").</summary>
-    public string StartingKit { get; set; } = "";
     public string Notes { get; set; } = "";
 
     public int Get(Ability a) => Scores[(int)a];
@@ -156,7 +154,6 @@ public static class CharacterStore
         c.SkillProficiencies ??= new List<string>();
         c.HpRolls ??= new List<int>();
         c.Weapons ??= new List<Weapon>();
-        c.StartingKit ??= "";
         return c;
     }
 }
