@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sanity-check data/classes.json and data/spells.json before they are embedded in the app.
+"""Sanity-check the files in data/ before they are embedded in the app.
 
 Run: python3 tools/validate_data.py        (exit code 1 if anything is wrong)
 """
@@ -34,6 +34,49 @@ def check_types(kind, row, keys):
             err(f"{kind} {label}: missing '{k}'")
         elif not isinstance(row[k], t) or (t is int and isinstance(row[k], bool)):
             err(f"{kind} {label}: '{k}' should be {t.__name__}, got {type(row[k]).__name__}")
+
+
+def check_extra():
+    """Backgrounds, feats, species and the optional class features/subclasses."""
+    bgs = json.loads((DATA / "backgrounds.json").read_text(encoding="utf-8"))
+    feats = json.loads((DATA / "feats.json").read_text(encoding="utf-8"))
+    species = json.loads((DATA / "species.json").read_text(encoding="utf-8"))
+    classes = json.loads((DATA / "classes.json").read_text(encoding="utf-8"))
+    feat_names = {f["name"] for f in feats}
+    if len(bgs) != 16:
+        err(f"expected 16 backgrounds, found {len(bgs)}")
+    for b in bgs:
+        label = b.get("name", "?")
+        if len(b.get("ability_scores", [])) != 3 or any(a not in ABILITIES for a in b.get("ability_scores", [])):
+            err(f"background {label}: needs three valid ability scores")
+        if len(b.get("skill_proficiencies", [])) != 2 or any(x not in SKILLS for x in b.get("skill_proficiencies", [])):
+            err(f"background {label}: needs two valid skills")
+        base = b.get("feat", "").split(" (")[0]
+        if base not in feat_names:
+            err(f"background {label}: feat '{b.get('feat')}' is not in feats.json")
+        if b.get("gold_b") != 50:
+            err(f"background {label}: unexpected gold alternative {b.get('gold_b')}")
+    cats = {"Origin", "General", "Fighting Style", "Epic Boon"}
+    seen = set()
+    for f in feats:
+        if f.get("category") not in cats:
+            err(f"feat {f.get('name')}: bad category {f.get('category')}")
+        if f.get("name") in seen:
+            err(f"duplicate feat {f.get('name')}")
+        seen.add(f.get("name"))
+    if len(species) != 10:
+        err(f"expected 10 species, found {len(species)}")
+    for sp in species:
+        if not sp.get("traits") or not isinstance(sp.get("speed"), int):
+            err(f"species {sp.get('name')}: missing traits or speed")
+    for c in classes:
+        subs = c.get("subclasses") or []
+        if subs and len(subs) != 4:
+            err(f"class {c.get('name')}: expected 4 subclasses, found {len(subs)}")
+        for f in c.get("features") or []:
+            if not 1 <= f.get("level", 0) <= 20 or not f.get("name"):
+                err(f"class {c.get('name')}: bad feature {f}")
+    return len(bgs), len(feats), len(species)
 
 
 def main():
@@ -95,12 +138,14 @@ def main():
             err(f"duplicate spell name '{label}'")
         seen[key] = True
 
+    extra = check_extra()
+
     if errors:
         print(f"{len(errors)} problem(s):")
         for e in errors[:100]:
             print(" -", e)
         return 1
-    print(f"OK: {len(classes)} classes, {len(spells)} spells")
+    print(f"OK: {len(classes)} classes, {len(spells)} spells, {extra[0]} backgrounds, {extra[1]} feats, {extra[2]} species")
     return 0
 
 

@@ -1,431 +1,1355 @@
 [
-  {
-    "name": "Barbarian",
-    "hit_die": 12,
-    "primary_ability": "Strength",
-    "saving_throws": [
-      "Strength",
-      "Constitution"
-    ],
-    "skill_choices": 2,
-    "skill_options": [
-      "Animal Handling",
-      "Athletics",
-      "Intimidation",
-      "Nature",
-      "Perception",
-      "Survival"
-    ],
-    "weapon_proficiencies": "Simple and Martial",
-    "armor_training": "Light and Medium armor, Shields",
-    "tool_proficiencies": "",
-    "starting_equipment": [
-      "A: Greataxe, 4 Handaxes, Explorer's Pack, 15 GP",
-      "B: 75 GP"
-    ],
-    "spellcasting_ability": null,
-    "traits_page": 51,
-    "asi_levels": [
-      4,
-      8,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Bard",
-    "hit_die": 8,
-    "primary_ability": "Charisma",
-    "saving_throws": [
-      "Dexterity",
-      "Charisma"
-    ],
-    "skill_choices": 3,
-    "skill_options": null,
-    "weapon_proficiencies": "Simple",
-    "armor_training": "Light armor",
-    "tool_proficiencies": "3 Musical Instruments",
-    "starting_equipment": [
-      "A: Leather Armor, 2 Daggers, Musical Instrument of your choice, Entertainer's Pack, 19 GP",
-      "B: 90 GP"
-    ],
-    "spellcasting_ability": "Charisma",
-    "traits_page": 59,
-    "asi_levels": [
-      4,
-      8,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Cleric",
-    "hit_die": 8,
-    "primary_ability": "Wisdom",
-    "saving_throws": [
-      "Wisdom",
-      "Charisma"
-    ],
-    "skill_choices": 2,
-    "skill_options": [
-      "History",
-      "Insight",
-      "Medicine",
-      "Persuasion",
-      "Religion"
-    ],
-    "weapon_proficiencies": "Simple",
-    "armor_training": "Light and Medium armor, Shields",
-    "tool_proficiencies": "",
-    "starting_equipment": [
-      "A: Chain Shirt, Shield, Mace, Holy Symbol, Priest's Pack, 7 GP",
-      "B: 110 GP"
-    ],
-    "spellcasting_ability": "Wisdom",
-    "traits_page": 69,
-    "asi_levels": [
-      4,
-      8,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Druid",
-    "hit_die": 8,
-    "primary_ability": "Wisdom",
-    "saving_throws": [
-      "Intelligence",
-      "Wisdom"
-    ],
-    "skill_choices": 2,
-    "skill_options": [
-      "Arcana",
-      "Animal Handling",
-      "Insight",
-      "Medicine",
-      "Nature",
-      "Perception",
-      "Religion",
-      "Survival"
-    ],
-    "weapon_proficiencies": "Simple",
-    "armor_training": "Light armor, Shields",
-    "tool_proficiencies": "Herbalism Kit",
-    "starting_equipment": [
-      "A: Leather Armor, Shield, Sickle, Druidic Focus (Quarterstaff), Explorer's Pack, Herbalism Kit, 9 GP",
-      "B: 50 GP"
-    ],
-    "spellcasting_ability": "Wisdom",
-    "traits_page": 79,
-    "asi_levels": [
-      4,
-      8,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Fighter",
-    "hit_die": 10,
-    "primary_ability": "Strength or Dexterity",
-    "saving_throws": [
-      "Strength",
-      "Constitution"
-    ],
-    "skill_choices": 2,
-    "skill_options": [
-      "Acrobatics",
-      "Animal Handling",
-      "Athletics",
-      "History",
-      "Insight",
-      "Intimidation",
-      "Persuasion",
-      "Perception",
-      "Survival"
-    ],
-    "weapon_proficiencies": "Simple and Martial",
-    "armor_training": "Light, Medium and Heavy armor, Shields",
-    "tool_proficiencies": "",
-    "starting_equipment": [
-      "A: Chain Mail, Greatsword, Flail, 8 Javelins, Dungeoneer's Pack, 4 GP",
-      "B: Studded Leather Armor, Scimitar, Shortsword, Longbow, 20 Arrows, Quiver, Dungeoneer's Pack, 11 GP",
-      "C: 155 GP"
-    ],
-    "spellcasting_ability": null,
-    "traits_page": 91,
-    "asi_levels": [
-      4,
-      6,
-      8,
-      12,
-      14,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Monk",
-    "hit_die": 8,
-    "primary_ability": "Dexterity and Wisdom",
-    "saving_throws": [
-      "Strength",
-      "Dexterity"
-    ],
-    "skill_choices": 2,
-    "skill_options": [
-      "Acrobatics",
-      "Athletics",
-      "History",
-      "Insight",
-      "Religion",
-      "Stealth"
-    ],
-    "weapon_proficiencies": "Simple and Martial weapons with the Light property",
-    "armor_training": "None",
-    "tool_proficiencies": "One type of Artisan's Tools or Musical Instrument",
-    "starting_equipment": [
-      "A: Spear, 5 Daggers, Artisan's Tools or Musical Instrument (as chosen), Explorer's Pack, 11 GP",
-      "B: 50 GP"
-    ],
-    "spellcasting_ability": null,
-    "traits_page": 101,
-    "asi_levels": [
-      4,
-      8,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Paladin",
-    "hit_die": 10,
-    "primary_ability": "Strength and Charisma",
-    "saving_throws": [
-      "Wisdom",
-      "Charisma"
-    ],
-    "skill_choices": 2,
-    "skill_options": [
-      "Athletics",
-      "Insight",
-      "Intimidation",
-      "Medicine",
-      "Persuasion",
-      "Religion"
-    ],
-    "weapon_proficiencies": "Simple and Martial",
-    "armor_training": "Light, Medium and Heavy armor, Shields",
-    "tool_proficiencies": "",
-    "starting_equipment": [
-      "A: Chain Mail, Shield, Longsword, 6 Javelins, Holy Symbol, Priest's Pack, 9 GP",
-      "B: 150 GP"
-    ],
-    "spellcasting_ability": "Charisma",
-    "traits_page": 109,
-    "asi_levels": [
-      4,
-      8,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Ranger",
-    "hit_die": 10,
-    "primary_ability": "Dexterity and Wisdom",
-    "saving_throws": [
-      "Strength",
-      "Dexterity"
-    ],
-    "skill_choices": 3,
-    "skill_options": [
-      "Animal Handling",
-      "Athletics",
-      "Insight",
-      "Investigation",
-      "Nature",
-      "Perception",
-      "Stealth",
-      "Survival"
-    ],
-    "weapon_proficiencies": "Simple and Martial",
-    "armor_training": "Light and Medium armor, Shields",
-    "tool_proficiencies": "",
-    "starting_equipment": [
-      "A: Studded Leather Armor, Scimitar, Shortsword, Longbow, 20 Arrows, Quiver, Druidic Focus (sprig of mistletoe), Explorer's Pack, 7 GP",
-      "B: 150 GP"
-    ],
-    "spellcasting_ability": "Wisdom",
-    "traits_page": 119,
-    "asi_levels": [
-      4,
-      8,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Rogue",
-    "hit_die": 8,
-    "primary_ability": "Dexterity",
-    "saving_throws": [
-      "Dexterity",
-      "Intelligence"
-    ],
-    "skill_choices": 4,
-    "skill_options": [
-      "Acrobatics",
-      "Athletics",
-      "Deception",
-      "Insight",
-      "Intimidation",
-      "Investigation",
-      "Perception",
-      "Persuasion",
-      "Sleight of Hand",
-      "Stealth"
-    ],
-    "weapon_proficiencies": "Simple and Martial weapons with the Finesse or Light property",
-    "armor_training": "Light armor",
-    "tool_proficiencies": "Thieves' Tools",
-    "starting_equipment": [
-      "A: Leather Armor, 2 Daggers, Shortsword, Shortbow, 20 Arrows, Quiver, Thieves' Tools, Burglar's Pack, 8 GP",
-      "B: 100 GP"
-    ],
-    "spellcasting_ability": null,
-    "traits_page": 129,
-    "asi_levels": [
-      4,
-      8,
-      10,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Sorcerer",
-    "hit_die": 6,
-    "primary_ability": "Charisma",
-    "saving_throws": [
-      "Constitution",
-      "Charisma"
-    ],
-    "skill_choices": 2,
-    "skill_options": [
-      "Arcana",
-      "Deception",
-      "Insight",
-      "Intimidation",
-      "Persuasion",
-      "Religion"
-    ],
-    "weapon_proficiencies": "Simple",
-    "armor_training": "None",
-    "tool_proficiencies": "",
-    "starting_equipment": [
-      "A: Spear, 2 Daggers, Arcane Focus (crystal), Dungeoneer's Pack, 28 GP",
-      "B: 50 GP"
-    ],
-    "spellcasting_ability": "Charisma",
-    "traits_page": 139,
-    "asi_levels": [
-      4,
-      8,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Warlock",
-    "hit_die": 8,
-    "primary_ability": "Charisma",
-    "saving_throws": [
-      "Wisdom",
-      "Charisma"
-    ],
-    "skill_choices": 2,
-    "skill_options": [
-      "Arcana",
-      "Deception",
-      "History",
-      "Intimidation",
-      "Investigation",
-      "Nature",
-      "Religion"
-    ],
-    "weapon_proficiencies": "Simple",
-    "armor_training": "Light armor",
-    "tool_proficiencies": "",
-    "starting_equipment": [
-      "A: Leather Armor, Sickle, 2 Daggers, Arcane Focus (orb), Book (occult lore), Scholar's Pack, 15 GP",
-      "B: 100 GP"
-    ],
-    "spellcasting_ability": "Charisma",
-    "traits_page": 153,
-    "asi_levels": [
-      4,
-      8,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  },
-  {
-    "name": "Wizard",
-    "hit_die": 6,
-    "primary_ability": "Intelligence",
-    "saving_throws": [
-      "Intelligence",
-      "Wisdom"
-    ],
-    "skill_choices": 2,
-    "skill_options": [
-      "Arcana",
-      "History",
-      "Insight",
-      "Investigation",
-      "Medicine",
-      "Nature",
-      "Religion"
-    ],
-    "weapon_proficiencies": "Simple",
-    "armor_training": "None",
-    "tool_proficiencies": "",
-    "starting_equipment": [
-      "A: 2 Daggers, Arcane Focus (Quarterstaff), Robe, Spellbook, Scholar's Pack, 5 GP",
-      "B: 55 GP"
-    ],
-    "spellcasting_ability": "Intelligence",
-    "traits_page": 165,
-    "asi_levels": [
-      4,
-      8,
-      12,
-      16,
-      19
-    ],
-    "subclass_level": 3
-  }
+ {
+  "name": "Barbarian",
+  "hit_die": 12,
+  "primary_ability": "Strength",
+  "saving_throws": [
+   "Strength",
+   "Constitution"
+  ],
+  "skill_choices": 2,
+  "skill_options": [
+   "Animal Handling",
+   "Athletics",
+   "Intimidation",
+   "Nature",
+   "Perception",
+   "Survival"
+  ],
+  "weapon_proficiencies": "Simple and Martial",
+  "armor_training": "Light and Medium armor, Shields",
+  "tool_proficiencies": "",
+  "starting_equipment": [
+   "A: Greataxe, 4 Handaxes, Explorer's Pack, 15 GP",
+   "B: 75 GP"
+  ],
+  "spellcasting_ability": null,
+  "traits_page": 51,
+  "asi_levels": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Rage",
+    "summary": "",
+    "page": 51
+   },
+   {
+    "level": 1,
+    "name": "Unarmored Defense",
+    "summary": "",
+    "page": 51
+   },
+   {
+    "level": 1,
+    "name": "Weapon Mastery",
+    "summary": "",
+    "page": 52
+   },
+   {
+    "level": 2,
+    "name": "Danger Sense",
+    "summary": "",
+    "page": 52
+   },
+   {
+    "level": 2,
+    "name": "Reckless Attack",
+    "summary": "",
+    "page": 52
+   },
+   {
+    "level": 3,
+    "name": "Primal Knowledge",
+    "summary": "",
+    "page": 52
+   },
+   {
+    "level": 5,
+    "name": "Extra Attack",
+    "summary": "",
+    "page": 53
+   },
+   {
+    "level": 5,
+    "name": "Fast Movement",
+    "summary": "",
+    "page": 53
+   },
+   {
+    "level": 7,
+    "name": "Feral Instinct",
+    "summary": "",
+    "page": 53
+   },
+   {
+    "level": 7,
+    "name": "Instinctive Pounce",
+    "summary": "",
+    "page": 53
+   },
+   {
+    "level": 9,
+    "name": "Brutal Strike",
+    "summary": "",
+    "page": 53
+   },
+   {
+    "level": 11,
+    "name": "Relentless Rage",
+    "summary": "",
+    "page": 53
+   },
+   {
+    "level": 13,
+    "name": "Improved Brutal Strike",
+    "summary": "",
+    "page": 53
+   },
+   {
+    "level": 15,
+    "name": "Persistent Rage",
+    "summary": "",
+    "page": 53
+   },
+   {
+    "level": 17,
+    "name": "Improved Brutal Strike",
+    "summary": "",
+    "page": 53
+   },
+   {
+    "level": 18,
+    "name": "Indomitable Might",
+    "summary": "",
+    "page": 53
+   },
+   {
+    "level": 20,
+    "name": "Primal Champion",
+    "summary": "",
+    "page": 53
+   }
+  ],
+  "subclasses": [
+   "Path of the Berserker",
+   "Path of the Wild Heart",
+   "Path of the World Tree",
+   "Path of the Zealot"
+  ]
+ },
+ {
+  "name": "Bard",
+  "hit_die": 8,
+  "primary_ability": "Charisma",
+  "saving_throws": [
+   "Dexterity",
+   "Charisma"
+  ],
+  "skill_choices": 3,
+  "skill_options": null,
+  "weapon_proficiencies": "Simple",
+  "armor_training": "Light armor",
+  "tool_proficiencies": "3 Musical Instruments",
+  "starting_equipment": [
+   "A: Leather Armor, 2 Daggers, Musical Instrument of your choice, Entertainer's Pack, 19 GP",
+   "B: 90 GP"
+  ],
+  "spellcasting_ability": "Charisma",
+  "traits_page": 59,
+  "asi_levels": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Bardic Inspiration",
+    "summary": "",
+    "page": 59
+   },
+   {
+    "level": 1,
+    "name": "Spellcasting",
+    "summary": "",
+    "page": 59
+   },
+   {
+    "level": 2,
+    "name": "Expertise",
+    "summary": "",
+    "page": 60
+   },
+   {
+    "level": 2,
+    "name": "Jack of All Trades",
+    "summary": "",
+    "page": 60
+   },
+   {
+    "level": 5,
+    "name": "Font of Inspiration",
+    "summary": "",
+    "page": 61
+   },
+   {
+    "level": 7,
+    "name": "Countercharm",
+    "summary": "",
+    "page": 61
+   },
+   {
+    "level": 10,
+    "name": "Magical Secrets",
+    "summary": "",
+    "page": 61
+   },
+   {
+    "level": 18,
+    "name": "Superior Inspiration",
+    "summary": "",
+    "page": 61
+   },
+   {
+    "level": 20,
+    "name": "Words of Creation",
+    "summary": "",
+    "page": 61
+   }
+  ],
+  "subclasses": [
+   "College of Dance",
+   "College of Glamour",
+   "College of Lore",
+   "College of Valor"
+  ]
+ },
+ {
+  "name": "Cleric",
+  "hit_die": 8,
+  "primary_ability": "Wisdom",
+  "saving_throws": [
+   "Wisdom",
+   "Charisma"
+  ],
+  "skill_choices": 2,
+  "skill_options": [
+   "History",
+   "Insight",
+   "Medicine",
+   "Persuasion",
+   "Religion"
+  ],
+  "weapon_proficiencies": "Simple",
+  "armor_training": "Light and Medium armor, Shields",
+  "tool_proficiencies": "",
+  "starting_equipment": [
+   "A: Chain Shirt, Shield, Mace, Holy Symbol, Priest's Pack, 7 GP",
+   "B: 110 GP"
+  ],
+  "spellcasting_ability": "Wisdom",
+  "traits_page": 69,
+  "asi_levels": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Divine Order",
+    "summary": "",
+    "page": 70
+   },
+   {
+    "level": 1,
+    "name": "Spellcasting",
+    "summary": "",
+    "page": 69
+   },
+   {
+    "level": 2,
+    "name": "Channel Divinity",
+    "summary": "",
+    "page": 70
+   },
+   {
+    "level": 5,
+    "name": "Sear Undead",
+    "summary": "",
+    "page": 71
+   },
+   {
+    "level": 7,
+    "name": "Blessed Strikes",
+    "summary": "",
+    "page": 71
+   },
+   {
+    "level": 10,
+    "name": "Divine Intervention",
+    "summary": "",
+    "page": 71
+   },
+   {
+    "level": 14,
+    "name": "Improved Blessed Strikes",
+    "summary": "",
+    "page": 71
+   },
+   {
+    "level": 20,
+    "name": "Greater Divine Intervention",
+    "summary": "",
+    "page": 71
+   }
+  ],
+  "subclasses": [
+   "Life Domain",
+   "Light Domain",
+   "Trickery Domain",
+   "War Domain"
+  ]
+ },
+ {
+  "name": "Druid",
+  "hit_die": 8,
+  "primary_ability": "Wisdom",
+  "saving_throws": [
+   "Intelligence",
+   "Wisdom"
+  ],
+  "skill_choices": 2,
+  "skill_options": [
+   "Arcana",
+   "Animal Handling",
+   "Insight",
+   "Medicine",
+   "Nature",
+   "Perception",
+   "Religion",
+   "Survival"
+  ],
+  "weapon_proficiencies": "Simple",
+  "armor_training": "Light armor, Shields",
+  "tool_proficiencies": "Herbalism Kit",
+  "starting_equipment": [
+   "A: Leather Armor, Shield, Sickle, Druidic Focus (Quarterstaff), Explorer's Pack, Herbalism Kit, 9 GP",
+   "B: 50 GP"
+  ],
+  "spellcasting_ability": "Wisdom",
+  "traits_page": 79,
+  "asi_levels": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Druidic",
+    "summary": "",
+    "page": 80
+   },
+   {
+    "level": 1,
+    "name": "Primal Order",
+    "summary": "",
+    "page": 80
+   },
+   {
+    "level": 1,
+    "name": "Spellcasting",
+    "summary": "",
+    "page": 79
+   },
+   {
+    "level": 2,
+    "name": "Wild Companion",
+    "summary": "",
+    "page": 81
+   },
+   {
+    "level": 2,
+    "name": "Wild Shape",
+    "summary": "",
+    "page": 80
+   },
+   {
+    "level": 5,
+    "name": "Wild Resurgence",
+    "summary": "",
+    "page": 81
+   },
+   {
+    "level": 7,
+    "name": "Elemental Fury",
+    "summary": "",
+    "page": 81
+   },
+   {
+    "level": 15,
+    "name": "Improved Elemental Fury",
+    "summary": "",
+    "page": 81
+   },
+   {
+    "level": 18,
+    "name": "Beast Spells",
+    "summary": "",
+    "page": 81
+   },
+   {
+    "level": 20,
+    "name": "Archdruid",
+    "summary": "",
+    "page": 82
+   }
+  ],
+  "subclasses": [
+   "Circle of the Land",
+   "Circle of the Moon",
+   "Circle of the Sea",
+   "Circle of the Stars"
+  ]
+ },
+ {
+  "name": "Fighter",
+  "hit_die": 10,
+  "primary_ability": "Strength or Dexterity",
+  "saving_throws": [
+   "Strength",
+   "Constitution"
+  ],
+  "skill_choices": 2,
+  "skill_options": [
+   "Acrobatics",
+   "Animal Handling",
+   "Athletics",
+   "History",
+   "Insight",
+   "Intimidation",
+   "Persuasion",
+   "Perception",
+   "Survival"
+  ],
+  "weapon_proficiencies": "Simple and Martial",
+  "armor_training": "Light, Medium and Heavy armor, Shields",
+  "tool_proficiencies": "",
+  "starting_equipment": [
+   "A: Chain Mail, Greatsword, Flail, 8 Javelins, Dungeoneer's Pack, 4 GP",
+   "B: Studded Leather Armor, Scimitar, Shortsword, Longbow, 20 Arrows, Quiver, Dungeoneer's Pack, 11 GP",
+   "C: 155 GP"
+  ],
+  "spellcasting_ability": null,
+  "traits_page": 91,
+  "asi_levels": [
+   4,
+   6,
+   8,
+   12,
+   14,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Fighting Style",
+    "summary": "",
+    "page": 91
+   },
+   {
+    "level": 1,
+    "name": "Second Wind",
+    "summary": "",
+    "page": 91
+   },
+   {
+    "level": 1,
+    "name": "Weapon Mastery",
+    "summary": "",
+    "page": 91
+   },
+   {
+    "level": 2,
+    "name": "Action Surge",
+    "summary": "",
+    "page": 91
+   },
+   {
+    "level": 2,
+    "name": "Tactical Mind",
+    "summary": "",
+    "page": 91
+   },
+   {
+    "level": 5,
+    "name": "Extra Attack",
+    "summary": "",
+    "page": 92
+   },
+   {
+    "level": 5,
+    "name": "Tactical Shift",
+    "summary": "",
+    "page": 92
+   },
+   {
+    "level": 9,
+    "name": "Indomitable",
+    "summary": "",
+    "page": 92
+   },
+   {
+    "level": 9,
+    "name": "Tactical Master",
+    "summary": "",
+    "page": 92
+   },
+   {
+    "level": 11,
+    "name": "Two Extra Attacks",
+    "summary": "",
+    "page": 92
+   },
+   {
+    "level": 13,
+    "name": "Studied Attacks",
+    "summary": "",
+    "page": 92
+   },
+   {
+    "level": 20,
+    "name": "Three Extra Attacks",
+    "summary": "",
+    "page": 92
+   }
+  ],
+  "subclasses": [
+   "Battle Master",
+   "Champion",
+   "Eldritch Knight",
+   "Psi Warrior"
+  ]
+ },
+ {
+  "name": "Monk",
+  "hit_die": 8,
+  "primary_ability": "Dexterity and Wisdom",
+  "saving_throws": [
+   "Strength",
+   "Dexterity"
+  ],
+  "skill_choices": 2,
+  "skill_options": [
+   "Acrobatics",
+   "Athletics",
+   "History",
+   "Insight",
+   "Religion",
+   "Stealth"
+  ],
+  "weapon_proficiencies": "Simple and Martial weapons with the Light property",
+  "armor_training": "None",
+  "tool_proficiencies": "One type of Artisan's Tools or Musical Instrument",
+  "starting_equipment": [
+   "A: Spear, 5 Daggers, Artisan's Tools or Musical Instrument (as chosen), Explorer's Pack, 11 GP",
+   "B: 50 GP"
+  ],
+  "spellcasting_ability": null,
+  "traits_page": 101,
+  "asi_levels": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Martial Arts",
+    "summary": "",
+    "page": 101
+   },
+   {
+    "level": 1,
+    "name": "Unarmored Defense",
+    "summary": "",
+    "page": 101
+   },
+   {
+    "level": 2,
+    "name": "Monk's Focus",
+    "summary": "",
+    "page": 101
+   },
+   {
+    "level": 2,
+    "name": "Unarmored Movement",
+    "summary": "",
+    "page": 102
+   },
+   {
+    "level": 2,
+    "name": "Uncanny Metabolism",
+    "summary": "",
+    "page": 102
+   },
+   {
+    "level": 3,
+    "name": "Deflect Attacks",
+    "summary": "",
+    "page": 102
+   },
+   {
+    "level": 4,
+    "name": "Slow Fall",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 5,
+    "name": "Extra Attack",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 5,
+    "name": "Stunning Strike",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 6,
+    "name": "Empowered Strikes",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 7,
+    "name": "Evasion",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 9,
+    "name": "Acrobatic Movement",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 10,
+    "name": "Heightened Focus",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 10,
+    "name": "Self-Restoration",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 13,
+    "name": "Deflect Energy",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 14,
+    "name": "Disciplined Survivor",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 15,
+    "name": "Perfect Focus",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 18,
+    "name": "Superior Defense",
+    "summary": "",
+    "page": 103
+   },
+   {
+    "level": 20,
+    "name": "Body and Mind",
+    "summary": "",
+    "page": 103
+   }
+  ],
+  "subclasses": [
+   "Warrior of Mercy",
+   "Warrior of Shadow",
+   "Warrior of the Elements",
+   "Warrior of the Open Hand"
+  ]
+ },
+ {
+  "name": "Paladin",
+  "hit_die": 10,
+  "primary_ability": "Strength and Charisma",
+  "saving_throws": [
+   "Wisdom",
+   "Charisma"
+  ],
+  "skill_choices": 2,
+  "skill_options": [
+   "Athletics",
+   "Insight",
+   "Intimidation",
+   "Medicine",
+   "Persuasion",
+   "Religion"
+  ],
+  "weapon_proficiencies": "Simple and Martial",
+  "armor_training": "Light, Medium and Heavy armor, Shields",
+  "tool_proficiencies": "",
+  "starting_equipment": [
+   "A: Chain Mail, Shield, Longsword, 6 Javelins, Holy Symbol, Priest's Pack, 9 GP",
+   "B: 150 GP"
+  ],
+  "spellcasting_ability": "Charisma",
+  "traits_page": 109,
+  "asi_levels": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Lay On Hands",
+    "summary": "",
+    "page": 109
+   },
+   {
+    "level": 1,
+    "name": "Spellcasting",
+    "summary": "",
+    "page": 109
+   },
+   {
+    "level": 1,
+    "name": "Weapon Mastery",
+    "summary": "",
+    "page": 110
+   },
+   {
+    "level": 2,
+    "name": "Fighting Style",
+    "summary": "",
+    "page": 110
+   },
+   {
+    "level": 2,
+    "name": "Paladin's Smite",
+    "summary": "",
+    "page": 110
+   },
+   {
+    "level": 3,
+    "name": "Channel Divinity",
+    "summary": "",
+    "page": 110
+   },
+   {
+    "level": 5,
+    "name": "Extra Attack",
+    "summary": "",
+    "page": 111
+   },
+   {
+    "level": 5,
+    "name": "Faithful Steed",
+    "summary": "",
+    "page": 111
+   },
+   {
+    "level": 6,
+    "name": "Aura of Protection",
+    "summary": "",
+    "page": 111
+   },
+   {
+    "level": 9,
+    "name": "Abjure Foes",
+    "summary": "",
+    "page": 111
+   },
+   {
+    "level": 10,
+    "name": "Aura of Courage",
+    "summary": "",
+    "page": 111
+   },
+   {
+    "level": 11,
+    "name": "Radiant Strikes",
+    "summary": "",
+    "page": 111
+   },
+   {
+    "level": 14,
+    "name": "Restoring Touch",
+    "summary": "",
+    "page": 111
+   },
+   {
+    "level": 18,
+    "name": "Aura Expansion",
+    "summary": "",
+    "page": 111
+   }
+  ],
+  "subclasses": [
+   "Oath of Devotion",
+   "Oath of Glory",
+   "Oath of the Ancients",
+   "Oath of Vengeance"
+  ]
+ },
+ {
+  "name": "Ranger",
+  "hit_die": 10,
+  "primary_ability": "Dexterity and Wisdom",
+  "saving_throws": [
+   "Strength",
+   "Dexterity"
+  ],
+  "skill_choices": 3,
+  "skill_options": [
+   "Animal Handling",
+   "Athletics",
+   "Insight",
+   "Investigation",
+   "Nature",
+   "Perception",
+   "Stealth",
+   "Survival"
+  ],
+  "weapon_proficiencies": "Simple and Martial",
+  "armor_training": "Light and Medium armor, Shields",
+  "tool_proficiencies": "",
+  "starting_equipment": [
+   "A: Studded Leather Armor, Scimitar, Shortsword, Longbow, 20 Arrows, Quiver, Druidic Focus (sprig of mistletoe), Explorer's Pack, 7 GP",
+   "B: 150 GP"
+  ],
+  "spellcasting_ability": "Wisdom",
+  "traits_page": 119,
+  "asi_levels": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Favored Enemy",
+    "summary": "",
+    "page": 119
+   },
+   {
+    "level": 1,
+    "name": "Spellcasting",
+    "summary": "",
+    "page": 119
+   },
+   {
+    "level": 1,
+    "name": "Weapon Mastery",
+    "summary": "",
+    "page": 120
+   },
+   {
+    "level": 2,
+    "name": "Deft Explorer",
+    "summary": "",
+    "page": 120
+   },
+   {
+    "level": 2,
+    "name": "Fighting Style",
+    "summary": "",
+    "page": 120
+   },
+   {
+    "level": 5,
+    "name": "Extra Attack",
+    "summary": "",
+    "page": 120
+   },
+   {
+    "level": 6,
+    "name": "Roving",
+    "summary": "",
+    "page": 121
+   },
+   {
+    "level": 9,
+    "name": "Expertise",
+    "summary": "",
+    "page": 121
+   },
+   {
+    "level": 10,
+    "name": "Tireless",
+    "summary": "",
+    "page": 121
+   },
+   {
+    "level": 13,
+    "name": "Relentless Hunter",
+    "summary": "",
+    "page": 121
+   },
+   {
+    "level": 14,
+    "name": "Nature's Veil",
+    "summary": "",
+    "page": 121
+   },
+   {
+    "level": 17,
+    "name": "Precise Hunter",
+    "summary": "",
+    "page": 121
+   },
+   {
+    "level": 18,
+    "name": "Feral Senses",
+    "summary": "",
+    "page": 121
+   },
+   {
+    "level": 20,
+    "name": "Foe Slayer",
+    "summary": "",
+    "page": 121
+   }
+  ],
+  "subclasses": [
+   "Beast Master",
+   "Fey Wanderer",
+   "Gloom Stalker",
+   "Hunter"
+  ]
+ },
+ {
+  "name": "Rogue",
+  "hit_die": 8,
+  "primary_ability": "Dexterity",
+  "saving_throws": [
+   "Dexterity",
+   "Intelligence"
+  ],
+  "skill_choices": 4,
+  "skill_options": [
+   "Acrobatics",
+   "Athletics",
+   "Deception",
+   "Insight",
+   "Intimidation",
+   "Investigation",
+   "Perception",
+   "Persuasion",
+   "Sleight of Hand",
+   "Stealth"
+  ],
+  "weapon_proficiencies": "Simple and Martial weapons with the Finesse or Light property",
+  "armor_training": "Light armor",
+  "tool_proficiencies": "Thieves' Tools",
+  "starting_equipment": [
+   "A: Leather Armor, 2 Daggers, Shortsword, Shortbow, 20 Arrows, Quiver, Thieves' Tools, Burglar's Pack, 8 GP",
+   "B: 100 GP"
+  ],
+  "spellcasting_ability": null,
+  "traits_page": 129,
+  "asi_levels": [
+   4,
+   8,
+   10,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Expertise",
+    "summary": "",
+    "page": 129
+   },
+   {
+    "level": 1,
+    "name": "Sneak Attack",
+    "summary": "",
+    "page": 129
+   },
+   {
+    "level": 1,
+    "name": "Thieves' Cant",
+    "summary": "",
+    "page": 129
+   },
+   {
+    "level": 1,
+    "name": "Weapon Mastery",
+    "summary": "",
+    "page": 129
+   },
+   {
+    "level": 2,
+    "name": "Cunning Action",
+    "summary": "",
+    "page": 130
+   },
+   {
+    "level": 3,
+    "name": "Steady Aim",
+    "summary": "",
+    "page": 130
+   },
+   {
+    "level": 5,
+    "name": "Cunning Strike",
+    "summary": "",
+    "page": 130
+   },
+   {
+    "level": 5,
+    "name": "Uncanny Dodge",
+    "summary": "",
+    "page": 131
+   },
+   {
+    "level": 7,
+    "name": "Evasion",
+    "summary": "",
+    "page": 131
+   },
+   {
+    "level": 7,
+    "name": "Reliable Talent",
+    "summary": "",
+    "page": 131
+   },
+   {
+    "level": 11,
+    "name": "Improved Cunning Strike",
+    "summary": "",
+    "page": 131
+   },
+   {
+    "level": 14,
+    "name": "Devious Strikes",
+    "summary": "",
+    "page": 131
+   },
+   {
+    "level": 15,
+    "name": "Slippery Mind",
+    "summary": "",
+    "page": 131
+   },
+   {
+    "level": 18,
+    "name": "Elusive",
+    "summary": "",
+    "page": 131
+   },
+   {
+    "level": 20,
+    "name": "Stroke of Luck",
+    "summary": "",
+    "page": 131
+   }
+  ],
+  "subclasses": [
+   "Arcane Trickster",
+   "Assassin",
+   "Soulknife",
+   "Thief"
+  ]
+ },
+ {
+  "name": "Sorcerer",
+  "hit_die": 6,
+  "primary_ability": "Charisma",
+  "saving_throws": [
+   "Constitution",
+   "Charisma"
+  ],
+  "skill_choices": 2,
+  "skill_options": [
+   "Arcana",
+   "Deception",
+   "Insight",
+   "Intimidation",
+   "Persuasion",
+   "Religion"
+  ],
+  "weapon_proficiencies": "Simple",
+  "armor_training": "None",
+  "tool_proficiencies": "",
+  "starting_equipment": [
+   "A: Spear, 2 Daggers, Arcane Focus (crystal), Dungeoneer's Pack, 28 GP",
+   "B: 50 GP"
+  ],
+  "spellcasting_ability": "Charisma",
+  "traits_page": 139,
+  "asi_levels": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Innate Sorcery",
+    "summary": "",
+    "page": 140
+   },
+   {
+    "level": 1,
+    "name": "Spellcasting",
+    "summary": "",
+    "page": 139
+   },
+   {
+    "level": 2,
+    "name": "Font of Magic",
+    "summary": "",
+    "page": 140
+   },
+   {
+    "level": 2,
+    "name": "Metamagic",
+    "summary": "",
+    "page": 141
+   },
+   {
+    "level": 5,
+    "name": "Sorcerous Restoration",
+    "summary": "",
+    "page": 141
+   },
+   {
+    "level": 7,
+    "name": "Sorcery Incarnate",
+    "summary": "",
+    "page": 141
+   },
+   {
+    "level": 20,
+    "name": "Arcane Apotheosis",
+    "summary": "",
+    "page": 141
+   }
+  ],
+  "subclasses": [
+   "Aberrant Sorcery",
+   "Clockwork Sorcery",
+   "Draconic Sorcery",
+   "Wild Magic Sorcery"
+  ]
+ },
+ {
+  "name": "Warlock",
+  "hit_die": 8,
+  "primary_ability": "Charisma",
+  "saving_throws": [
+   "Wisdom",
+   "Charisma"
+  ],
+  "skill_choices": 2,
+  "skill_options": [
+   "Arcana",
+   "Deception",
+   "History",
+   "Intimidation",
+   "Investigation",
+   "Nature",
+   "Religion"
+  ],
+  "weapon_proficiencies": "Simple",
+  "armor_training": "Light armor",
+  "tool_proficiencies": "",
+  "starting_equipment": [
+   "A: Leather Armor, Sickle, 2 Daggers, Arcane Focus (orb), Book (occult lore), Scholar's Pack, 15 GP",
+   "B: 100 GP"
+  ],
+  "spellcasting_ability": "Charisma",
+  "traits_page": 153,
+  "asi_levels": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Eldritch Invocations",
+    "summary": "",
+    "page": 153
+   },
+   {
+    "level": 1,
+    "name": "Pact Magic",
+    "summary": "",
+    "page": 153
+   },
+   {
+    "level": 2,
+    "name": "Magical Cunning",
+    "summary": "",
+    "page": 154
+   },
+   {
+    "level": 9,
+    "name": "Contact Patron",
+    "summary": "",
+    "page": 155
+   },
+   {
+    "level": 11,
+    "name": "Mystic Arcanum",
+    "summary": "",
+    "page": 155
+   },
+   {
+    "level": 20,
+    "name": "Eldritch Master",
+    "summary": "",
+    "page": 155
+   }
+  ],
+  "subclasses": [
+   "Archfey Patron",
+   "Celestial Patron",
+   "Fiend Patron",
+   "Great Old One Patron"
+  ]
+ },
+ {
+  "name": "Wizard",
+  "hit_die": 6,
+  "primary_ability": "Intelligence",
+  "saving_throws": [
+   "Intelligence",
+   "Wisdom"
+  ],
+  "skill_choices": 2,
+  "skill_options": [
+   "Arcana",
+   "History",
+   "Insight",
+   "Investigation",
+   "Medicine",
+   "Nature",
+   "Religion"
+  ],
+  "weapon_proficiencies": "Simple",
+  "armor_training": "None",
+  "tool_proficiencies": "",
+  "starting_equipment": [
+   "A: 2 Daggers, Arcane Focus (Quarterstaff), Robe, Spellbook, Scholar's Pack, 5 GP",
+   "B: 55 GP"
+  ],
+  "spellcasting_ability": "Intelligence",
+  "traits_page": 165,
+  "asi_levels": [
+   4,
+   8,
+   12,
+   16,
+   19
+  ],
+  "subclass_level": 3,
+  "features": [
+   {
+    "level": 1,
+    "name": "Arcane Recovery",
+    "summary": "",
+    "page": 166
+   },
+   {
+    "level": 1,
+    "name": "Ritual Adept",
+    "summary": "",
+    "page": 166
+   },
+   {
+    "level": 1,
+    "name": "Spellcasting",
+    "summary": "",
+    "page": 165
+   },
+   {
+    "level": 2,
+    "name": "Scholar",
+    "summary": "",
+    "page": 166
+   },
+   {
+    "level": 5,
+    "name": "Memorize Spell",
+    "summary": "",
+    "page": 167
+   },
+   {
+    "level": 18,
+    "name": "Spell Mastery",
+    "summary": "",
+    "page": 167
+   },
+   {
+    "level": 20,
+    "name": "Signature Spells",
+    "summary": "",
+    "page": 167
+   }
+  ],
+  "subclasses": [
+   "Abjurer",
+   "Diviner",
+   "Evoker",
+   "Illusionist"
+  ]
+ }
 ]

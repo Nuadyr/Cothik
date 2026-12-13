@@ -1,6 +1,6 @@
 [
  {
-  "name": "Acid Sp Lash",
+  "name": "Acid Splash",
   "name_uncertain": false,
   "level": 0,
   "school": "Evocation",
@@ -20,7 +20,7 @@
   "page": 239
  },
  {
-  "name": "Bla De Ward",
+  "name": "Blade Ward",
   "name_uncertain": false,
   "level": 0,
   "school": "Abjuration",
@@ -59,11 +59,11 @@
   "duration": "Instantaneous",
   "spell_attack": "melee",
   "save": null,
-  "damage": null,
+  "damage": "1d10 Necrotic",
   "page": 249
  },
  {
-  "name": "Danci Ng Lights",
+  "name": "Dancing Lights",
   "name_uncertain": false,
   "level": 0,
   "school": "Illusion",
@@ -77,7 +77,7 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -118,7 +118,7 @@
   "duration": "Instantaneous",
   "spell_attack": "ranged",
   "save": null,
-  "damage": null,
+  "damage": "1d10 Force",
   "page": 267
  },
  {
@@ -163,6 +163,28 @@
   "page": 274
  },
  {
+  "name": "Friends",
+  "name_uncertain": false,
+  "level": 0,
+  "school": "Enchantment",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "10 feet",
+  "components": "SM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 minute",
+  "spell_attack": null,
+  "save": "Wisdom",
+  "damage": null,
+  "page": 277
+ },
+ {
   "name": "Guidance",
   "name_uncertain": false,
   "level": 0,
@@ -172,11 +194,11 @@
    "Druid"
   ],
   "casting_time": "Action",
-  "range": "Touch Component: V, S Duration: Concentration , up to 1 minute You touch a willing creature and choose a skill. Until the spell ends, the creature adds ld4 to any ab\u00b7l1 ity check using the chosen skill. GUIDING BOLT Level 1 Evocation (Cleric) Casting Time: Action Range: 120 feet",
+  "range": "Touch",
   "components": "VS",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "1 round",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -272,6 +294,27 @@
   "page": 298
  },
  {
+  "name": "Mind Sliver",
+  "name_uncertain": false,
+  "level": 0,
+  "school": "Enchantment",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "60 feet",
+  "components": "V",
+  "concentration": false,
+  "ritual": false,
+  "duration": "1 round",
+  "spell_attack": null,
+  "save": "Intelligence",
+  "damage": "1d6 Psychic",
+  "page": 298
+ },
+ {
   "name": "Minor Illusion",
   "name_uncertain": false,
   "level": 0,
@@ -316,6 +359,28 @@
   "page": 306
  },
  {
+  "name": "Prestidigitation",
+  "name_uncertain": false,
+  "level": 0,
+  "school": "Transmutation",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "10 feet",
+  "components": "VS",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Up to 1 hour",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 307
+ },
+ {
   "name": "Produce Flame",
   "name_uncertain": false,
   "level": 0,
@@ -335,7 +400,7 @@
   "page": 308
  },
  {
-  "name": "Ray O F Frost",
+  "name": "Ray of Frost",
   "name_uncertain": false,
   "level": 0,
   "school": "Evocation",
@@ -364,34 +429,15 @@
    "Druid"
   ],
   "casting_time": "Action",
-  "range": "Touch Component: V, S Duration: Concentration, up to 1 minute You touch a willing creature and choose a damage type: Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Radiant, Slashing, or Thunder. When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by ld4. A creature can benefit from this spell only once per turn. RESURRECTION Level 7 Necromancy (Bard, Cleric) Casting Time: 1 hour Range:Touch",
-  "components": "VSM",
-  "concentration": false,
+  "range": "Touch",
+  "components": "VS",
+  "concentration": true,
   "ritual": false,
-  "duration": "Instantaneous",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
   "damage": null,
   "page": 312
- },
- {
-  "name": "S H Illelagh",
-  "name_uncertain": false,
-  "level": 0,
-  "school": "Transmutation",
-  "classes": [
-   "Druid"
-  ],
-  "casting_time": "Bonus Action",
-  "range": "Self",
-  "components": "",
-  "concentration": false,
-  "ritual": false,
-  "duration": "1 minute",
-  "spell_attack": null,
-  "save": null,
-  "damage": null,
-  "page": 316
  },
  {
   "name": "Sacred Flame",
@@ -413,7 +459,26 @@
   "page": 313
  },
  {
-  "name": "Sh O Cki Ng Grasp",
+  "name": "Shillelagh",
+  "name_uncertain": false,
+  "level": 0,
+  "school": "Transmutation",
+  "classes": [
+   "Druid"
+  ],
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": false,
+  "duration": "1 minute",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 316
+ },
+ {
+  "name": "Shocking Grasp",
   "name_uncertain": false,
   "level": 0,
   "school": "Evocation",
@@ -431,6 +496,45 @@
   "save": null,
   "damage": "1d8 Lightning",
   "page": 316
+ },
+ {
+  "name": "Sorcerous Burst",
+  "name_uncertain": false,
+  "level": 0,
+  "school": "Evocation",
+  "classes": [
+   "Sorcerer"
+  ],
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "VS",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 318
+ },
+ {
+  "name": "Spare the Dying",
+  "name_uncertain": false,
+  "level": 0,
+  "school": "Necromancy",
+  "classes": [
+   "Cleric",
+   "Druid"
+  ],
+  "casting_time": "Action",
+  "range": "15 feet",
+  "components": "VS",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 318
  },
  {
   "name": "Starry Wisp",
@@ -514,6 +618,27 @@
   "page": 333
  },
  {
+  "name": "Toll the Dead",
+  "name_uncertain": false,
+  "level": 0,
+  "school": "Necromancy",
+  "classes": [
+   "Cleric",
+   "Warlock",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "60 feet",
+  "components": "VS",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": "Wisdom",
+  "damage": "1d12 Necrotic",
+  "page": 334
+ },
+ {
   "name": "True Strike",
   "name_uncertain": false,
   "level": 0,
@@ -555,7 +680,26 @@
   "page": 337
  },
  {
-  "name": "Ala R M",
+  "name": "Word of Radiance",
+  "name_uncertain": false,
+  "level": 0,
+  "school": "Evocation",
+  "classes": [
+   "Cleric"
+  ],
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "VM",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": "Constitution",
+  "damage": "1d6 Radiant",
+  "page": 343
+ },
+ {
+  "name": "Alarm",
   "name_uncertain": false,
   "level": 1,
   "school": "Abjuration",
@@ -575,7 +719,7 @@
   "page": 239
  },
  {
-  "name": "Animal Fri Endship",
+  "name": "Animal Friendship",
   "name_uncertain": false,
   "level": 1,
   "school": "Enchantment",
@@ -596,7 +740,26 @@
   "page": 239
  },
  {
-  "name": "Arm S of H Adar",
+  "name": "Armor of Agathys",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Abjuration",
+  "classes": [
+   "Warlock"
+  ],
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": false,
+  "duration": "1 hour",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 243
+ },
+ {
+  "name": "Arms of Hadar",
   "name_uncertain": false,
   "level": 1,
   "school": "Conjuration",
@@ -625,13 +788,13 @@
    "Warlock"
   ],
   "casting_time": "Action",
-  "range": "30 fe et",
+  "range": "30 feet",
   "components": "VSM",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "Co ncentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
-  "save": null,
+  "save": "Charisma",
   "damage": null,
   "page": 245
  },
@@ -675,27 +838,6 @@
   "page": 248
  },
  {
-  "name": "C Omman D",
-  "name_uncertain": false,
-  "level": 1,
-  "school": "Enchantment",
-  "classes": [
-   "Bard",
-   "Cleric",
-   "Paladin"
-  ],
-  "casting_time": "Action",
-  "range": "60 feet",
-  "components": "V",
-  "concentration": false,
-  "ritual": false,
-  "duration": "Instantaneous",
-  "spell_attack": null,
-  "save": "Wisdom",
-  "damage": null,
-  "page": 251
- },
- {
   "name": "Charm Person",
   "name_uncertain": false,
   "level": 1,
@@ -719,7 +861,7 @@
   "page": 249
  },
  {
-  "name": "Chrom At Ic Orb",
+  "name": "Chromatic Orb",
   "name_uncertain": false,
   "level": 1,
   "school": "Evocation",
@@ -760,6 +902,27 @@
   "page": 251
  },
  {
+  "name": "Command",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Enchantment",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Paladin"
+  ],
+  "casting_time": "Action",
+  "range": "60 feet",
+  "components": "V",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": "Wisdom",
+  "damage": null,
+  "page": 251
+ },
+ {
   "name": "Compelled Duel",
   "name_uncertain": false,
   "level": 1,
@@ -772,7 +935,7 @@
   "components": "V",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
@@ -801,7 +964,7 @@
   "page": 252
  },
  {
-  "name": "Create Or Destroy 'Wat E R",
+  "name": "Create or Destroy Water",
   "name_uncertain": false,
   "level": 1,
   "school": "Transmutation",
@@ -844,6 +1007,26 @@
   "page": 259
  },
  {
+  "name": "Detect Evil and Good",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Divination",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "VS",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 10 minutes",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 261
+ },
+ {
   "name": "Detect Magic",
   "name_uncertain": false,
   "level": 1,
@@ -863,7 +1046,7 @@
   "components": "VS",
   "concentration": true,
   "ritual": true,
-  "duration": "Concentration , up to 10 minutes",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -880,12 +1063,12 @@
    "Paladin",
    "Ranger"
   ],
-  "casting_time": "Action or Ritua 1 Ra nge: Self Components: V, S, M (a yew leaf) Duration: Concentration, up to 10 minutes For the duration, you sense the location of poisons, poisonous or venomous creatures, and magical contagions within 30 feet of yourself. You sense the kind of poison, creature, or contagion in each case. The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead. DETECT THOUGHTS Level 2 Divination (Bard, Sorcerer, Wizard) Casting Time: Action",
+  "casting_time": "Action or Ritual",
   "range": "Self",
   "components": "VSM",
   "concentration": true,
-  "ritual": false,
-  "duration": "Concentration, up to 1 minute",
+  "ritual": true,
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -921,7 +1104,7 @@
    "Bard"
   ],
   "casting_time": "Action",
-  "range": "60 fee t",
+  "range": "60 feet",
   "components": "V",
   "concentration": false,
   "ritual": false,
@@ -932,19 +1115,57 @@
   "page": 264
  },
  {
-  "name": "Ensnaring S T Rik E",
+  "name": "Divine Favor",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Transmutation",
+  "classes": [
+   "Paladin"
+  ],
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "VS",
+  "concentration": false,
+  "ritual": false,
+  "duration": "1 minute",
+  "spell_attack": null,
+  "save": null,
+  "damage": "1d4 Radiant",
+  "page": 265
+ },
+ {
+  "name": "Divine Smite",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Evocation",
+  "classes": [
+   "Paladin"
+  ],
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "V",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": null,
+  "damage": "2d8 Radiant",
+  "page": 265
+ },
+ {
+  "name": "Ensnaring Strike",
   "name_uncertain": false,
   "level": 1,
   "school": "Conjuration",
   "classes": [
    "Ranger"
   ],
-  "casting_time": "Bonus Action, which you take immedi- ately after hitting a creature with a weapon",
+  "casting_time": "Bonus Action",
   "range": "Self",
   "components": "V",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Strength",
   "damage": "1d6 Piercing",
@@ -962,33 +1183,34 @@
   "casting_time": "Action",
   "range": "90 feet",
   "components": "VS",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "?",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
-  "save": null,
+  "save": "Strength",
   "damage": null,
   "page": 268
  },
  {
-  "name": "Fa Lse Li Fe",
+  "name": "Expeditious Retreat",
   "name_uncertain": false,
   "level": 1,
-  "school": "Necromancy",
+  "school": "Transmutation",
   "classes": [
    "Sorcerer",
+   "Warlock",
    "Wizard"
   ],
-  "casting_time": "Action",
+  "casting_time": "Bonus Action",
   "range": "Self",
-  "components": "VSM",
-  "concentration": false,
+  "components": "VS",
+  "concentration": true,
   "ritual": false,
-  "duration": "Instantaneous",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 271
+  "page": 270
  },
  {
   "name": "Faerie Fire",
@@ -1011,6 +1233,26 @@
   "page": 271
  },
  {
+  "name": "False Life",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Necromancy",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 271
+ },
+ {
   "name": "Feather Fall",
   "name_uncertain": false,
   "level": 1,
@@ -1020,7 +1262,7 @@
    "Sorcerer",
    "Wizard"
   ],
-  "casting_time": "Reaction, which you take when you or a creature you can see within 60 feet of you falls",
+  "casting_time": "Reaction",
   "range": "60 feet",
   "components": "VM",
   "concentration": false,
@@ -1073,7 +1315,27 @@
   "page": 276
  },
  {
-  "name": "Gr Ea Se",
+  "name": "Goodberry",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Conjuration",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": false,
+  "duration": "24 hours",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 280
+ },
+ {
+  "name": "Grease",
   "name_uncertain": false,
   "level": 1,
   "school": "Conjuration",
@@ -1086,7 +1348,7 @@
   "components": "VSM",
   "concentration": false,
   "ritual": false,
-  "duration": "1 m inu te",
+  "duration": "1 minute",
   "spell_attack": null,
   "save": "Dexterity",
   "damage": null,
@@ -1112,7 +1374,26 @@
   "page": 282
  },
  {
-  "name": "H E Aling Word",
+  "name": "Hail of Thorns",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Conjuration",
+  "classes": [
+   "Ranger"
+  ],
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "V",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": "Dexterity",
+  "damage": "1d10 Piercing",
+  "page": 283
+ },
+ {
+  "name": "Healing Word",
   "name_uncertain": false,
   "level": 1,
   "school": "Abjuration",
@@ -1133,41 +1414,22 @@
   "page": 284
  },
  {
-  "name": "H U N Ter ' S Mark",
-  "name_uncertain": false,
-  "level": 1,
-  "school": "Divination",
-  "classes": [
-   "Ranger"
-  ],
-  "casting_time": "Action",
-  "range": "120 feet",
-  "components": "SM",
-  "concentration": true,
-  "ritual": false,
-  "duration": "Concentration, up to 1 minute",
-  "spell_attack": null,
-  "save": null,
-  "damage": null,
-  "page": 287
- },
- {
-  "name": "Hellis H R E Buke",
+  "name": "Hellish Rebuke",
   "name_uncertain": false,
   "level": 1,
   "school": "Evocation",
   "classes": [
    "Warlock"
   ],
-  "casting_time": "Re act ion , wh ic h yo u ta ke in res ponse to taki ng damage from a cre at u re that yo u can see withi n 60 fe et of yourself",
-  "range": "60 fe et",
+  "casting_time": "Reaction",
+  "range": "60 feet",
   "components": "VS",
   "concentration": false,
   "ritual": false,
   "duration": "Instantaneous",
   "spell_attack": null,
-  "save": null,
-  "damage": null,
+  "save": "Dexterity",
+  "damage": "2d10 Fire",
   "page": 284
  },
  {
@@ -1184,11 +1446,49 @@
   "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
   "damage": null,
   "page": 285
+ },
+ {
+  "name": "Hex",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Enchantment",
+  "classes": [
+   "Warlock"
+  ],
+  "casting_time": "Bonus Action",
+  "range": "90 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 hour",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 285
+ },
+ {
+  "name": "Hunter's Mark",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Divination",
+  "classes": [
+   "Ranger"
+  ],
+  "casting_time": "Bonus Action",
+  "range": "90 feet",
+  "components": "V",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 hour",
+  "spell_attack": null,
+  "save": null,
+  "damage": "1d6 Force",
+  "page": 287
  },
  {
   "name": "Ice Knife",
@@ -1208,7 +1508,7 @@
   "duration": "Instantaneous",
   "spell_attack": "ranged",
   "save": null,
-  "damage": null,
+  "damage": "1d10 Piercing",
   "page": 287
  },
  {
@@ -1232,7 +1532,28 @@
   "page": 287
  },
  {
-  "name": "In F Lict Wounds",
+  "name": "Illusory Script",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Illusion",
+  "classes": [
+   "Bard",
+   "Warlock",
+   "Wizard"
+  ],
+  "casting_time": "1 minute or Ritual",
+  "range": "Touch",
+  "components": "SM",
+  "concentration": false,
+  "ritual": true,
+  "duration": "10 days",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 288
+ },
+ {
+  "name": "Inflict Wounds",
   "name_uncertain": false,
   "level": 1,
   "school": "Necromancy",
@@ -1246,12 +1567,56 @@
   "ritual": false,
   "duration": "Instantaneous",
   "spell_attack": null,
-  "save": null,
+  "save": "Constitution",
   "damage": "2d10 Necrotic",
   "page": 288
  },
  {
-  "name": "Mag E A R M Or",
+  "name": "Jump",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Transmutation",
+  "classes": [
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "Bonus Action",
+  "range": "Touch",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": false,
+  "duration": "1 minute",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 290
+ },
+ {
+  "name": "Longstrider",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Ranger",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "Touch",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": false,
+  "duration": "1 hour",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 293
+ },
+ {
+  "name": "Mage Armor",
   "name_uncertain": false,
   "level": 1,
   "school": "Abjuration",
@@ -1291,7 +1656,30 @@
   "page": 295
  },
  {
-  "name": "Purify Food and D Rink",
+  "name": "Protection from Evil and Good",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Warlock",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "Touch",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 10 minutes",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 309
+ },
+ {
+  "name": "Purify Food and Drink",
   "name_uncertain": false,
   "level": 1,
   "school": "Transmutation",
@@ -1344,7 +1732,7 @@
   "components": "VSM",
   "concentration": false,
   "ritual": false,
-  "duration": "1 min ute",
+  "duration": "1 minute",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -1358,15 +1746,15 @@
   "classes": [
    "Paladin"
   ],
-  "casting_time": "Bonus Action , which you take immedi- ately after hitting a target with a Melee weapon or an Unarmed Strike",
-  "range": "Self Component: V Duration: 1 minute As you hit the target, it takes an extra ld6 Fire damage from the attack. At the start of each of its turns until the spell ends, the target takes ld6 Fire damage and then makes a Constitution saving throw. On a failed save, the spell continues. On a successful save, the spell ends. Using a Higher-Level Spell Slot. All the damage increases by ld6 for each spell slot level above 1. SEE I NVI SIBILITY Level 2 Divination (Bard, Sorcerer, Wizard) Casting Time: Action Range: Self",
-  "components": "VSM",
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "V",
   "concentration": false,
   "ritual": false,
-  "duration": "1 hour",
+  "duration": "1 minute",
   "spell_attack": null,
-  "save": null,
-  "damage": null,
+  "save": "Constitution",
+  "damage": "1d6 Fire",
   "page": 314
  },
  {
@@ -1378,7 +1766,7 @@
    "Sorcerer",
    "Wizard"
   ],
-  "casting_time": "Reaction , which you take when you are hit by an attack ro ll or targeted by the Magic Missile spell",
+  "casting_time": "Reaction",
   "range": "Self",
   "components": "VS",
   "concentration": false,
@@ -1398,7 +1786,7 @@
    "Cleric",
    "Paladin"
   ],
-  "casting_time": "Bonus Actio n",
+  "casting_time": "Bonus Action",
   "range": "60 feet",
   "components": "VSM",
   "concentration": true,
@@ -1424,7 +1812,7 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 10 minutes",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -1452,7 +1840,7 @@
   "page": 317
  },
  {
-  "name": "Spea K Wit H Anim A Ls",
+  "name": "Speak with Animals",
   "name_uncertain": false,
   "level": 1,
   "school": "Divination",
@@ -1474,7 +1862,28 @@
   "page": 318
  },
  {
-  "name": "Tenser S Floating Disk",
+  "name": "Tasha's Hideous Laughter",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Enchantment",
+  "classes": [
+   "Bard",
+   "Warlock",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "30 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 minute",
+  "spell_attack": null,
+  "save": "Wisdom",
+  "damage": null,
+  "page": 331
+ },
+ {
+  "name": "Tenser's Floating Disk",
   "name_uncertain": false,
   "level": 1,
   "school": "Conjuration",
@@ -1500,15 +1909,15 @@
   "classes": [
    "Paladin"
   ],
-  "casting_time": "Bonus Action , which you take immedi- ately after hitting a target with a Melee weapon or an Unarmed Strike",
-  "range": "Self Component: V Duration: Instantaneous Your strike rings with thunder that is audible within 300 feet of you, and the target takes an extra 2d6 Thunder damage from the attack. Additionally, if the target is a creature, it must succeed on a Strength saving throw or be pushed 10 feet away from you and have the Prone condition. Using a Higher-Level Spell Slot. The damage increases by ld6 for each spell slot level above 1. THUNDERWAVE Level 1 Evocation (Bard, Druid, Sorcerer, Wizard) Casting Time: Action Range: Self",
-  "components": "VS",
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "V",
   "concentration": false,
   "ritual": false,
   "duration": "Instantaneous",
   "spell_attack": null,
-  "save": null,
-  "damage": null,
+  "save": "Strength",
+  "damage": "2d6 Thunder",
   "page": 334
  },
  {
@@ -1555,26 +1964,7 @@
   "page": 336
  },
  {
-  "name": "W R Athful Smite",
-  "name_uncertain": false,
-  "level": 1,
-  "school": "Necromancy",
-  "classes": [
-   "Paladin"
-  ],
-  "casting_time": "Bonus Action, which you take immed i-",
-  "range": "Self",
-  "components": "V",
-  "concentration": false,
-  "ritual": false,
-  "duration": "1 minute",
-  "spell_attack": null,
-  "save": null,
-  "damage": null,
-  "page": 343
- },
- {
-  "name": "Witc H B O Lt",
+  "name": "Witch Bolt",
   "name_uncertain": false,
   "level": 1,
   "school": "Evocation",
@@ -1586,12 +1976,31 @@
   "casting_time": "Action",
   "range": "60 feet",
   "components": "VSM",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "Concen tration, up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": "ranged",
   "save": null,
   "damage": "1d12 Lightning",
+  "page": 343
+ },
+ {
+  "name": "Wrathful Smite",
+  "name_uncertain": false,
+  "level": 1,
+  "school": "Necromancy",
+  "classes": [
+   "Paladin"
+  ],
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "V",
+  "concentration": false,
+  "ritual": false,
+  "duration": "1 minute",
+  "spell_attack": null,
+  "save": "Wisdom",
+  "damage": "1d6 Necrotic",
   "page": 343
  },
  {
@@ -1719,7 +2128,7 @@
   "page": 244
  },
  {
-  "name": "Barksk in",
+  "name": "Barkskin",
   "name_uncertain": false,
   "level": 2,
   "school": "Transmutation",
@@ -1728,11 +2137,11 @@
    "Ranger"
   ],
   "casting_time": "Bonus Action",
-  "range": "Touch Component: V, S, M (a handful of bark) Duration: 1 hour You touch a willing creature. Until the spell ends, the target's skin assumes a bark-like appearance, and the target has an Armor Class of 17 if its AC is lower than that. BEACON OF HOPE Level 3 Abjuration (Cleric) Casting Time: Action Range: 30 feet",
-  "components": "VS",
-  "concentration": true,
+  "range": "Touch",
+  "components": "VSM",
+  "concentration": false,
   "ritual": false,
-  "duration": "Concentration, up to 1 minute",
+  "duration": "1 hour",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -1759,6 +2168,28 @@
   "page": 245
  },
  {
+  "name": "Blindness/Deafness",
+  "name_uncertain": false,
+  "level": 2,
+  "school": "Transmutation",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "V",
+  "concentration": false,
+  "ritual": false,
+  "duration": "1 minute",
+  "spell_attack": null,
+  "save": "Constitution",
+  "damage": null,
+  "page": 248
+ },
+ {
   "name": "Blur",
   "name_uncertain": false,
   "level": 2,
@@ -1772,14 +2203,14 @@
   "components": "V",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
   "damage": null,
   "page": 248
  },
  {
-  "name": "Calm E Mo Ti O Ns",
+  "name": "Calm Emotions",
   "name_uncertain": false,
   "level": 2,
   "school": "Enchantment",
@@ -1792,7 +2223,7 @@
   "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Charisma",
   "damage": null,
@@ -1821,7 +2252,7 @@
   "page": 251
  },
  {
-  "name": "Continual Flam E",
+  "name": "Continual Flame",
   "name_uncertain": false,
   "level": 2,
   "school": "Evocation",
@@ -1830,7 +2261,7 @@
    "Druid",
    "Wizard"
   ],
-  "casting_time": "Ac tion",
+  "casting_time": "Action",
   "range": "Touch",
   "components": "VSM",
   "concentration": false,
@@ -1861,7 +2292,7 @@
   "page": 258
  },
  {
-  "name": "Crown O F Ma Dn Ess",
+  "name": "Crown of Madness",
   "name_uncertain": false,
   "level": 2,
   "school": "Enchantment",
@@ -1872,11 +2303,11 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "120 fe e t",
+  "range": "120 feet",
   "components": "VS",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "Concentra tio n, up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
@@ -1898,6 +2329,28 @@
   "concentration": true,
   "ritual": false,
   "duration": "Concentration, up to 10 minutes",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 260
+ },
+ {
+  "name": "Darkvision",
+  "name_uncertain": false,
+  "level": 2,
+  "school": "Transmutation",
+  "classes": [
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "Touch",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": false,
+  "duration": "8 hours",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -1969,7 +2422,7 @@
   "page": 268
  },
  {
-  "name": "Enlarge/R Educe",
+  "name": "Enlarge/Reduce",
   "name_uncertain": false,
   "level": 2,
   "school": "Transmutation",
@@ -2004,7 +2457,7 @@
   "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
@@ -2092,7 +2545,7 @@
   "page": 275
  },
  {
-  "name": "G Entle R E Pos E",
+  "name": "Gentle Repose",
   "name_uncertain": false,
   "level": 2,
   "school": "Necromancy",
@@ -2123,7 +2576,7 @@
    "Sorcerer",
    "Wizard"
   ],
-  "casting_time": "Act ion",
+  "casting_time": "Action",
   "range": "Self",
   "components": "VSM",
   "concentration": true,
@@ -2148,7 +2601,7 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration, up to 1 mi nute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -2222,7 +2675,7 @@
   "page": 290
  },
  {
-  "name": "Lesser Restoratio N",
+  "name": "Lesser Restoration",
   "name_uncertain": false,
   "level": 2,
   "school": "Abjuration",
@@ -2265,7 +2718,7 @@
   "page": 291
  },
  {
-  "name": "Locate Animals Or Plants",
+  "name": "Locate Animals or Plants",
   "name_uncertain": false,
   "level": 2,
   "school": "Divination",
@@ -2284,6 +2737,30 @@
   "save": null,
   "damage": null,
   "page": 292
+ },
+ {
+  "name": "Locate Object",
+  "name_uncertain": false,
+  "level": 2,
+  "school": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 10 minutes",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 293
  },
  {
   "name": "Magic Mouth",
@@ -2336,7 +2813,7 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "90 fe et",
+  "range": "90 feet",
   "components": "VSM",
   "concentration": false,
   "ritual": false,
@@ -2378,12 +2855,12 @@
    "Warlock",
    "Wizard"
   ],
-  "casting_time": "Acti on",
-  "range": "Sel f",
+  "casting_time": "Action",
+  "range": "Self",
   "components": "S",
   "concentration": false,
   "ritual": false,
-  "duration": "?",
+  "duration": "1 minute",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -2430,7 +2907,7 @@
   "page": 300
  },
  {
-  "name": "Nystul' S Magic Aura",
+  "name": "Nystul's Magic Aura",
   "name_uncertain": false,
   "level": 2,
   "school": "Illusion",
@@ -2449,7 +2926,7 @@
   "page": 302
  },
  {
-  "name": "Pass Without Trace",
+  "name": "Pass without Trace",
   "name_uncertain": false,
   "level": 2,
   "school": "Abjuration",
@@ -2483,11 +2960,31 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Intelligence",
   "damage": "2d8 Psychic",
   "page": 304
+ },
+ {
+  "name": "Prayer of Healing",
+  "name_uncertain": false,
+  "level": 2,
+  "school": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "casting_time": "10 minutes",
+  "range": "30 feet",
+  "components": "V",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 307
  },
  {
   "name": "Protection from Poison",
@@ -2512,7 +3009,7 @@
   "page": 310
  },
  {
-  "name": "R Ay of Enfeeblement",
+  "name": "Ray of Enfeeblement",
   "name_uncertain": false,
   "level": 2,
   "school": "Necromancy",
@@ -2523,11 +3020,11 @@
   "casting_time": "Action",
   "range": "60 feet",
   "components": "VS",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "Instantaneous",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
-  "save": null,
+  "save": "Constitution",
   "damage": null,
   "page": 311
  },
@@ -2571,7 +3068,7 @@
   "page": 313
  },
  {
-  "name": "See I Nvi Sibility",
+  "name": "See Invisibility",
   "name_uncertain": false,
   "level": 2,
   "school": "Divination",
@@ -2613,22 +3110,22 @@
   "page": 316
  },
  {
-  "name": "Shining Smit E",
+  "name": "Shining Smite",
   "name_uncertain": false,
   "level": 2,
   "school": "Transmutation",
   "classes": [
    "Paladin"
   ],
-  "casting_time": "Bonu s Acti on , which you take immed iately afte r hitting a creat ure with a Melee weapon or an Unarmed Strike",
-  "range": "Self Component: V Duration: Concent ration , up to 1 m inute The target hit by th e strike takes an extra 2d6 Radiant damage from the attack. Until the spell ends, the target sheds Bright Light in a 5-foot radius, attack rolls against it have Advantage, and it can't benefit from the Invisible condition. Using a Higher-Level Spell Slot. The damage increases by ld6 for each spell slot level above 2. SH O CKI NG GRASP Evocation Cantrip (Sorcerer, Wizard) Casting Time: Action Range:Touch",
-  "components": "VS",
-  "concentration": false,
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "V",
+  "concentration": true,
   "ritual": false,
-  "duration": "Instantaneous",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
-  "damage": null,
+  "damage": "2d6 Radiant",
   "page": 316
  },
  {
@@ -2644,16 +3141,16 @@
   "casting_time": "Action or Ritual",
   "range": "120 feet",
   "components": "VS",
-  "concentration": false,
+  "concentration": true,
   "ritual": true,
-  "duration": "?",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": null,
   "damage": null,
   "page": 316
  },
  {
-  "name": "Sp Ider C Lim B",
+  "name": "Spider Climb",
   "name_uncertain": false,
   "level": 2,
   "school": "Transmutation",
@@ -2662,12 +3159,12 @@
    "Warlock",
    "Wizard"
   ],
-  "casting_time": "Acti on",
+  "casting_time": "Action",
   "range": "Touch",
   "components": "VSM",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "Conce nt rat ion , up to 1 hour",
+  "duration": "Concentration, up to 1 hour",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -2694,7 +3191,7 @@
   "page": 319
  },
  {
-  "name": "Spiritual W Eapon",
+  "name": "Spiritual Weapon",
   "name_uncertain": false,
   "level": 2,
   "school": "Evocation",
@@ -2748,7 +3245,7 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 hour",
+  "duration": "Concentration, up to 1 hour",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -2764,7 +3261,7 @@
    "Paladin"
   ],
   "casting_time": "Action",
-  "range": "Touch _",
+  "range": "Touch",
   "components": "VSM",
   "concentration": false,
   "ritual": false,
@@ -2850,7 +3347,7 @@
   "components": "V",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -2897,14 +3394,14 @@
   "page": 246
  },
  {
-  "name": "Blinding S Mite",
+  "name": "Blinding Smite",
   "name_uncertain": false,
   "level": 3,
   "school": "Evocation",
   "classes": [
    "Paladin"
   ],
-  "casting_time": "Bonus Action, which you take immedi-",
+  "casting_time": "Bonus Action",
   "range": "Self",
   "components": "V",
   "concentration": false,
@@ -2912,7 +3409,7 @@
   "duration": "1 minute",
   "spell_attack": null,
   "save": null,
-  "damage": null,
+  "damage": "3d8 Radiant",
   "page": 247
  },
  {
@@ -2955,7 +3452,29 @@
   "page": 248
  },
  {
-  "name": "Conju R E Animals",
+  "name": "Clairvoyance",
+  "name_uncertain": false,
+  "level": 3,
+  "school": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "10 minutes",
+  "range": "1 mile",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 10 minutes",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 250
+ },
+ {
+  "name": "Conjure Animals",
   "name_uncertain": false,
   "level": 3,
   "school": "Conjuration",
@@ -2982,7 +3501,7 @@
   "classes": [
    "Ranger"
   ],
-  "casting_time": "Actio n",
+  "casting_time": "Action",
   "range": "Self",
   "components": "VSM",
   "concentration": false,
@@ -3003,14 +3522,14 @@
    "Warlock",
    "Wizard"
   ],
-  "casting_time": "Reaction, which you take when you see a creature within 60 feet of yourself casting a spell with Verbal, Somatic, or Material components",
+  "casting_time": "Reaction",
   "range": "60 feet",
   "components": "S",
   "concentration": false,
   "ritual": false,
   "duration": "Instantaneous",
   "spell_attack": null,
-  "save": null,
+  "save": "Constitution",
   "damage": null,
   "page": 258
  },
@@ -3263,9 +3782,9 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
-  "save": null,
+  "save": "Dexterity",
   "damage": null,
   "page": 284
  },
@@ -3311,6 +3830,26 @@
   "page": 287
  },
  {
+  "name": "Leomund's Tiny Hut",
+  "name_uncertain": false,
+  "level": 3,
+  "school": "Evocation",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "casting_time": "1 minute or Ritual",
+  "range": "Self",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": true,
+  "duration": "8 hours",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 291
+ },
+ {
   "name": "Lightning Arrow",
   "name_uncertain": false,
   "level": 3,
@@ -3318,7 +3857,7 @@
   "classes": [
    "Ranger"
   ],
-  "casting_time": "Bonus Action , which you take immedi- ately after hitting or missing a target with a ranged attack using a weapon",
+  "casting_time": "Bonus Action",
   "range": "Self",
   "components": "VS",
   "concentration": false,
@@ -3346,7 +3885,7 @@
   "duration": "Instantaneous",
   "spell_attack": null,
   "save": "Dexterity",
-  "damage": null,
+  "damage": "8d6 Lightning",
   "page": 292
  },
  {
@@ -3361,7 +3900,7 @@
    "Wizard"
   ],
   "casting_time": "1 minute",
-  "range": "1 Ofeet",
+  "range": "10 feet",
   "components": "VSM",
   "concentration": false,
   "ritual": false,
@@ -3414,7 +3953,7 @@
   "page": 296
  },
  {
-  "name": "Meld Into Stone",
+  "name": "Meld into Stone",
   "name_uncertain": false,
   "level": 3,
   "school": "Transmutation",
@@ -3435,7 +3974,7 @@
   "page": 296
  },
  {
-  "name": "N Ondetectio N",
+  "name": "Nondetection",
   "name_uncertain": false,
   "level": 3,
   "school": "Abjuration",
@@ -3473,6 +4012,27 @@
   "save": null,
   "damage": null,
   "page": 304
+ },
+ {
+  "name": "Plant Growth",
+  "name_uncertain": false,
+  "level": 3,
+  "school": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Ranger"
+  ],
+  "casting_time": "Action (Overgrowth) or 8 hours (Enrichment)",
+  "range": "150 feet",
+  "components": "VS",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 305
  },
  {
   "name": "Protection from Energy",
@@ -3552,7 +4112,7 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "Unl imited",
+  "range": "Unlimited",
   "components": "VSM",
   "concentration": false,
   "ritual": false,
@@ -3573,7 +4133,7 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "1SO feet",
+  "range": "150 feet",
   "components": "VSM",
   "concentration": true,
   "ritual": false,
@@ -3584,7 +4144,28 @@
   "page": 317
  },
  {
-  "name": "Sp Eak with D Ea D",
+  "name": "Slow",
+  "name_uncertain": false,
+  "level": 3,
+  "school": "Transmutation",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 minute",
+  "spell_attack": null,
+  "save": "Wisdom",
+  "damage": null,
+  "page": 318
+ },
+ {
+  "name": "Speak with Dead",
   "name_uncertain": false,
   "level": 3,
   "school": "Necromancy",
@@ -3593,38 +4174,19 @@
    "Cleric",
    "Wizard"
   ],
-  "casting_time": "Actio n",
+  "casting_time": "Action",
   "range": "10 feet",
   "components": "VSM",
   "concentration": false,
   "ritual": false,
-  "duration": "10 min utes",
+  "duration": "10 minutes",
   "spell_attack": null,
   "save": null,
   "damage": null,
   "page": 318
  },
  {
-  "name": "Sp I Rit Guardians",
-  "name_uncertain": false,
-  "level": 3,
-  "school": "Conjuration",
-  "classes": [
-   "Cleric"
-  ],
-  "casting_time": "Action",
-  "range": "Self",
-  "components": "VSM",
-  "concentration": true,
-  "ritual": false,
-  "duration": "Concentration, up to 10 minutes",
-  "spell_attack": null,
-  "save": "Wisdom",
-  "damage": "3d8 Radiant",
-  "page": 319
- },
- {
-  "name": "Spea K Wit H Plants",
+  "name": "Speak with Plants",
   "name_uncertain": false,
   "level": 3,
   "school": "Transmutation",
@@ -3645,7 +4207,26 @@
   "page": 319
  },
  {
-  "name": "Stinking Clou D",
+  "name": "Spirit Guardians",
+  "name_uncertain": false,
+  "level": 3,
+  "school": "Conjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 10 minutes",
+  "spell_attack": null,
+  "save": "Wisdom",
+  "damage": "3d8 Radiant",
+  "page": 319
+ },
+ {
+  "name": "Stinking Cloud",
   "name_uncertain": false,
   "level": 3,
   "school": "Conjuration",
@@ -3655,13 +4236,13 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "Touch",
+  "range": "90 feet",
   "components": "VSM",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "Instantaneous",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
-  "save": null,
+  "save": "Constitution",
   "damage": null,
   "page": 321
  },
@@ -3681,7 +4262,7 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 hour",
+  "duration": "Concentration, up to 1 hour",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -3703,7 +4284,7 @@
   "ritual": false,
   "duration": "Concentration, up to 1 hour",
   "spell_attack": null,
-  "save": null,
+  "save": "Constitution",
   "damage": null,
   "page": 328
  },
@@ -3752,26 +4333,6 @@
   "page": 337
  },
  {
-  "name": "W Ind Wall",
-  "name_uncertain": false,
-  "level": 3,
-  "school": "Evocation",
-  "classes": [
-   "Druid",
-   "Ranger"
-  ],
-  "casting_time": "Action",
-  "range": "120 feet",
-  "components": "VSM",
-  "concentration": true,
-  "ritual": false,
-  "duration": "Concentration, up to 1 minute",
-  "spell_attack": null,
-  "save": null,
-  "damage": null,
-  "page": 341
- },
- {
   "name": "Water Breathing",
   "name_uncertain": false,
   "level": 3,
@@ -3816,6 +4377,26 @@
   "page": 340
  },
  {
+  "name": "Wind Wall",
+  "name_uncertain": false,
+  "level": 3,
+  "school": "Evocation",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 minute",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 341
+ },
+ {
   "name": "Arcane Eye",
   "name_uncertain": false,
   "level": 4,
@@ -3835,7 +4416,7 @@
   "page": 242
  },
  {
-  "name": "Aur A of Life",
+  "name": "Aura of Life",
   "name_uncertain": false,
   "level": 4,
   "school": "Abjuration",
@@ -3868,7 +4449,7 @@
   "components": "V",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 10 minutes",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -3889,9 +4470,9 @@
   "casting_time": "Action",
   "range": "30 feet",
   "components": "VSM",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "Con ce nt ration, up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Charisma",
   "damage": null,
@@ -3920,7 +4501,7 @@
   "page": 247
  },
  {
-  "name": "Charm Monste R",
+  "name": "Charm Monster",
   "name_uncertain": false,
   "level": 4,
   "school": "Enchantment",
@@ -3931,12 +4512,12 @@
    "Warlock",
    "Wizard"
   ],
-  "casting_time": "?",
-  "range": "30 fee t",
+  "casting_time": "Action",
+  "range": "30 feet",
   "components": "VS",
   "concentration": false,
   "ritual": false,
-  "duration": "1 hou r",
+  "duration": "1 hour",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -3955,7 +4536,7 @@
   "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 mi nute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
@@ -3997,7 +4578,7 @@
   "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 10 minutes",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -4045,7 +4626,7 @@
   "page": 256
  },
  {
-  "name": "D Eath Ward",
+  "name": "Death Ward",
   "name_uncertain": false,
   "level": 4,
   "school": "Abjuration",
@@ -4065,7 +4646,7 @@
   "page": 261
  },
  {
-  "name": "Di Men S I on Door",
+  "name": "Dimension Door",
   "name_uncertain": false,
   "level": 4,
   "school": "Conjuration",
@@ -4075,7 +4656,7 @@
    "Warlock",
    "Wizard"
   ],
-  "casting_time": "Ac tion",
+  "casting_time": "Action",
   "range": "500 feet",
   "components": "V",
   "concentration": false,
@@ -4129,7 +4710,7 @@
   "page": 265
  },
  {
-  "name": "Evard 's Black Tentacles",
+  "name": "Evard's Black Tentacles",
   "name_uncertain": false,
   "level": 4,
   "school": "Conjuration",
@@ -4148,7 +4729,7 @@
   "page": 270
  },
  {
-  "name": "Fabric At E",
+  "name": "Fabricate",
   "name_uncertain": false,
   "level": 4,
   "school": "Transmutation",
@@ -4188,6 +4769,26 @@
   "page": 274
  },
  {
+  "name": "Fount of Moonlight",
+  "name_uncertain": false,
+  "level": 4,
+  "school": "Evocation",
+  "classes": [
+   "Bard",
+   "Druid"
+  ],
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "VS",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 10 minutes",
+  "spell_attack": null,
+  "save": "Constitution",
+  "damage": "2d6 Radiant",
+  "page": 277
+ },
+ {
   "name": "Freedom of Movement",
   "name_uncertain": false,
   "level": 4,
@@ -4210,21 +4811,21 @@
   "page": 277
  },
  {
-  "name": "Gi A N T I N Sect",
+  "name": "Giant Insect",
   "name_uncertain": false,
   "level": 4,
   "school": "Conjuration",
   "classes": [
    "Druid"
   ],
-  "casting_time": "Acti on",
+  "casting_time": "Action",
   "range": "60 feet",
   "components": "VS",
   "concentration": true,
   "ritual": false,
   "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
-  "save": null,
+  "save": "Constitution",
   "damage": "1d4 Poison",
   "page": 279
  },
@@ -4242,7 +4843,7 @@
   "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": "melee",
   "save": null,
   "damage": "4d8 Bludgeoning",
@@ -4332,7 +4933,7 @@
   "page": 287
  },
  {
-  "name": "L E Omund ' S Secr Et Ch E St",
+  "name": "Leomund's Secret Chest",
   "name_uncertain": false,
   "level": 4,
   "school": "Conjuration",
@@ -4375,33 +4976,14 @@
   "page": 292
  },
  {
-  "name": "Mo Rde N Ka in En's Pri Vate Sanctum",
-  "name_uncertain": false,
-  "level": 4,
-  "school": "Abjuration",
-  "classes": [
-   "Wizard"
-  ],
-  "casting_time": "10 minutes",
-  "range": "120 feet",
-  "components": "VSM",
-  "concentration": false,
-  "ritual": false,
-  "duration": "24 hou rs",
-  "spell_attack": null,
-  "save": null,
-  "damage": null,
-  "page": 301
- },
- {
-  "name": "Mordenkainen ' S Faith F U L Ho Un D",
+  "name": "Mordenkainen's Faithful Hound",
   "name_uncertain": false,
   "level": 4,
   "school": "Conjuration",
   "classes": [
    "Wizard"
   ],
-  "casting_time": "Acti on",
+  "casting_time": "Action",
   "range": "30 feet",
   "components": "VSM",
   "concentration": false,
@@ -4413,7 +4995,26 @@
   "page": 300
  },
  {
-  "name": "O Tiluke' S Resilien T Sphere",
+  "name": "Mordenkainen's Private Sanctum",
+  "name_uncertain": false,
+  "level": 4,
+  "school": "Abjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "casting_time": "10 minutes",
+  "range": "120 feet",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": false,
+  "duration": "24 hours",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 301
+ },
+ {
+  "name": "Otiluke's Resilient Sphere",
   "name_uncertain": false,
   "level": 4,
   "school": "Abjuration",
@@ -4425,7 +5026,7 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Dexterity",
   "damage": null,
@@ -4445,52 +5046,52 @@
   "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Wisdom",
   "damage": "4d10 Psychic",
   "page": 304
  },
  {
-  "name": "Staggeri Ng Sm Ite",
+  "name": "Polymorph",
+  "name_uncertain": false,
+  "level": 4,
+  "school": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "60 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 hour",
+  "spell_attack": null,
+  "save": "Wisdom",
+  "damage": null,
+  "page": 306
+ },
+ {
+  "name": "Staggering Smite",
   "name_uncertain": false,
   "level": 4,
   "school": "Enchantment",
   "classes": [
    "Paladin"
   ],
-  "casting_time": "Bonus Action , which you take im med i-",
+  "casting_time": "Bonus Action",
   "range": "Self",
   "components": "V",
   "concentration": false,
   "ritual": false,
   "duration": "Instantaneous",
   "spell_attack": null,
-  "save": null,
-  "damage": null,
+  "save": "Wisdom",
+  "damage": "4d6 Psychic",
   "page": 320
- },
- {
-  "name": "Sto Ne Skin",
-  "name_uncertain": false,
-  "level": 4,
-  "school": "Transmutation",
-  "classes": [
-   "Druid",
-   "Ranger",
-   "Sorcerer",
-   "Wizard"
-  ],
-  "casting_time": "Ac t ion",
-  "range": "Touch",
-  "components": "VSM",
-  "concentration": false,
-  "ritual": false,
-  "duration": "Concen t rati on, up to 1 hour",
-  "spell_attack": null,
-  "save": null,
-  "damage": null,
-  "page": 321
  },
  {
   "name": "Stone Shape",
@@ -4508,6 +5109,28 @@
   "concentration": false,
   "ritual": false,
   "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 321
+ },
+ {
+  "name": "Stoneskin",
+  "name_uncertain": false,
+  "level": 4,
+  "school": "Transmutation",
+  "classes": [
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "Touch",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 hour",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -4682,16 +5305,36 @@
   "classes": [
    "Paladin"
   ],
-  "casting_time": "Bonus Action, which you take immedi- ately after hitting a creature with a Melee weapon or an Unarmed Strike",
-  "range": "Self Component: V Duration: Concentration, up to 1 minute The target hit by the attack roll takes an extra SdlO Force dam age from the attack. If the attack reduces the target to 50 Hit Points or fewer, the target must succeed on a Charisma saving throw or be transported to a harmless demiplane for the duration. While ther e, the target has the Incapacitated condition. When the spell ends, the target reappears in the space it left or in the nearest unoccupied space if that space is occupied. BANISHMENT Level 4 Abjuration (Cleric, Paladin, Sorcerer, Warlock, Wizard) Casting Time: Action Range: 30 feet",
-  "components": "VSM",
-  "concentration": false,
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "V",
+  "concentration": true,
   "ritual": false,
-  "duration": "Con ce nt ration, up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
+  "spell_attack": null,
+  "save": "Charisma",
+  "damage": null,
+  "page": 245
+ },
+ {
+  "name": "Bigby's Hand",
+  "name_uncertain": false,
+  "level": 5,
+  "school": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 245
+  "page": 246
  },
  {
   "name": "Circle of Power",
@@ -4715,7 +5358,7 @@
   "page": 250
  },
  {
-  "name": "Clo U D Kil L",
+  "name": "Cloudkill",
   "name_uncertain": false,
   "level": 5,
   "school": "Conjuration",
@@ -4724,13 +5367,13 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "120 fee t",
+  "range": "120 feet",
   "components": "VS",
   "concentration": true,
   "ritual": false,
   "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
-  "save": null,
+  "save": "Constitution",
   "damage": null,
   "page": 251
  },
@@ -4803,12 +5446,12 @@
    "Druid",
    "Wizard"
   ],
-  "casting_time": "?",
+  "casting_time": "Action",
   "range": "60 feet",
   "components": "VS",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "Concentrati on , up to 10 min utes",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": "Dexterity",
   "damage": null,
@@ -4823,7 +5466,7 @@
    "Ranger"
   ],
   "casting_time": "Action",
-  "range": "1 SO feet",
+  "range": "150 feet",
   "components": "VSM",
   "concentration": false,
   "ritual": false,
@@ -4887,14 +5530,14 @@
   "components": "VSM",
   "concentration": false,
   "ritual": false,
-  "duration": "Specia 1",
+  "duration": "Special",
   "spell_attack": null,
   "save": null,
   "damage": null,
   "page": 259
  },
  {
-  "name": "D Estructive Wave",
+  "name": "Destructive Wave",
   "name_uncertain": false,
   "level": 5,
   "school": "Evocation",
@@ -4911,6 +5554,26 @@
   "save": "Constitution",
   "damage": null,
   "page": 261
+ },
+ {
+  "name": "Dispel Evil and Good",
+  "name_uncertain": false,
+  "level": 5,
+  "school": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 minute",
+  "spell_attack": null,
+  "save": "Charisma",
+  "damage": null,
+  "page": 263
  },
  {
   "name": "Dominate Person",
@@ -4984,7 +5647,7 @@
    "Paladin",
    "Wizard"
   ],
-  "casting_time": "1 minu te",
+  "casting_time": "1 minute",
   "range": "60 feet",
   "components": "V",
   "concentration": false,
@@ -5081,6 +5744,26 @@
   "page": 289
  },
  {
+  "name": "Jallarzi's Storm of Radiance",
+  "name_uncertain": false,
+  "level": 5,
+  "school": "Evocation",
+  "classes": [
+   "Warlock",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 minute",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 289
+ },
+ {
   "name": "Legend Lore",
   "name_uncertain": false,
   "level": 5,
@@ -5144,7 +5827,7 @@
   "page": 299
  },
  {
-  "name": "Modi Fy Memory",
+  "name": "Modify Memory",
   "name_uncertain": false,
   "level": 5,
   "school": "Enchantment",
@@ -5199,7 +5882,7 @@
   "components": "VSM",
   "concentration": false,
   "ritual": false,
-  "duration": "24 hou rs",
+  "duration": "24 hours",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -5227,6 +5910,26 @@
   "page": 310
  },
  {
+  "name": "Rary's Telepathic Bond",
+  "name_uncertain": false,
+  "level": 5,
+  "school": "Divination",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "casting_time": "Action or Ritual",
+  "range": "30 feet",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": true,
+  "duration": "1 hour",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 311
+ },
+ {
   "name": "Reincarnate",
   "name_uncertain": false,
   "level": 5,
@@ -5244,25 +5947,6 @@
   "save": null,
   "damage": null,
   "page": 311
- },
- {
-  "name": "S Wift Q Uiver",
-  "name_uncertain": false,
-  "level": 5,
-  "school": "Transmutation",
-  "classes": [
-   "Ranger"
-  ],
-  "casting_time": "Bonu s Action",
-  "range": "Self",
-  "components": "VSM",
-  "concentration": false,
-  "ritual": false,
-  "duration": "Co nce ntrati on, up to 1 minute",
-  "spell_attack": null,
-  "save": null,
-  "damage": null,
-  "page": 329
  },
  {
   "name": "Scrying",
@@ -5309,7 +5993,7 @@
   "page": 314
  },
  {
-  "name": "Stee L W I Nd Strike",
+  "name": "Steel Wind Strike",
   "name_uncertain": false,
   "level": 5,
   "school": "Conjuration",
@@ -5329,7 +6013,27 @@
   "page": 320
  },
  {
-  "name": "Summon Drago N",
+  "name": "Summon Celestial",
+  "name_uncertain": false,
+  "level": 5,
+  "school": "Conjuration",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "casting_time": "Action",
+  "range": "90 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 hour",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 323
+ },
+ {
+  "name": "Summon Dragon",
   "name_uncertain": false,
   "level": 5,
   "school": "Conjuration",
@@ -5346,6 +6050,25 @@
   "save": null,
   "damage": null,
   "page": 324
+ },
+ {
+  "name": "Swift Quiver",
+  "name_uncertain": false,
+  "level": 5,
+  "school": "Transmutation",
+  "classes": [
+   "Ranger"
+  ],
+  "casting_time": "Bonus Action",
+  "range": "Self",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 minute",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 329
  },
  {
   "name": "Synaptic Static",
@@ -5370,7 +6093,7 @@
   "page": 330
  },
  {
-  "name": "Te Le Kinesis",
+  "name": "Telekinesis",
   "name_uncertain": false,
   "level": 5,
   "school": "Transmutation",
@@ -5390,7 +6113,7 @@
   "page": 331
  },
  {
-  "name": "Teleportat Ion Circle",
+  "name": "Teleportation Circle",
   "name_uncertain": false,
   "level": 5,
   "school": "Conjuration",
@@ -5432,27 +6155,6 @@
   "page": 335
  },
  {
-  "name": "Wal L O F Sto Ne",
-  "name_uncertain": false,
-  "level": 5,
-  "school": "Evocation",
-  "classes": [
-   "Druid",
-   "Sorcerer",
-   "Wizard"
-  ],
-  "casting_time": "Ac tion",
-  "range": "120 fe et",
-  "components": "VSM",
-  "concentration": false,
-  "ritual": false,
-  "duration": "Co ncentration, up to 10 minutes",
-  "spell_attack": null,
-  "save": null,
-  "damage": null,
-  "page": 339
- },
- {
   "name": "Wall of Force",
   "name_uncertain": false,
   "level": 5,
@@ -5472,6 +6174,27 @@
   "page": 338
  },
  {
+  "name": "Wall of Stone",
+  "name_uncertain": false,
+  "level": 5,
+  "school": "Evocation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 10 minutes",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 339
+ },
+ {
   "name": "Yolande's Regal Presence",
   "name_uncertain": false,
   "level": 5,
@@ -5481,14 +6204,14 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "Self Component: V, S, M (a miniature tiara) Duration: Concentration, up to 1 minute You surround yourself with unearthly majesty in a 10-foot Emanation. Whenever the Emanation enters the space of a creature you can see and whenever a creature you can see enters the Emanation or ends its turn there, you can force that creature to make a Wisdom saving throw. On a failed save, the target takes 4d6 Psychic damage and has the Prone condition, and you can push it up to 10 feet away. On a successful save, the target takes half as much damage only. A creature makes this save only once per turn. ZONE OF TRUTH Level 2 Enchantment (Bard, Cleric, Paladin) Casting Time: Action Range: 60 feet",
-  "components": "VS",
-  "concentration": false,
+  "range": "Self",
+  "components": "VSM",
+  "concentration": true,
   "ritual": false,
-  "duration": "10 minutes",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
-  "save": null,
-  "damage": null,
+  "save": "Wisdom",
+  "damage": "4d6 Psychic",
   "page": 343
  },
  {
@@ -5506,14 +6229,14 @@
   "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 10 minutes",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": null,
   "damage": null,
   "page": 242
  },
  {
-  "name": "Bla De B A Rr Ie R",
+  "name": "Blade Barrier",
   "name_uncertain": false,
   "level": 6,
   "school": "Evocation",
@@ -5525,14 +6248,14 @@
   "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 10 minutes",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
-  "save": null,
+  "save": "Dexterity",
   "damage": "6d10 Force",
   "page": 247
  },
  {
-  "name": "C H Ai N Lightning",
+  "name": "Chain Lightning",
   "name_uncertain": false,
   "level": 6,
   "school": "Evocation",
@@ -5573,20 +6296,20 @@
   "page": 250
  },
  {
-  "name": "Conjur E 1:\u00b7Ey",
-  "name_uncertain": true,
+  "name": "Conjure Fey",
+  "name_uncertain": false,
   "level": 6,
   "school": "Conjuration",
   "classes": [
    "Druid"
   ],
   "casting_time": "Action",
-  "range": "60 fe et",
+  "range": "60 feet",
   "components": "VS",
   "concentration": true,
   "ritual": false,
   "duration": "Concentration, up to 10 minutes",
-  "spell_attack": null,
+  "spell_attack": "melee",
   "save": null,
   "damage": null,
   "page": 255
@@ -5611,7 +6334,7 @@
   "page": 256
  },
  {
-  "name": "Create U Ndea D",
+  "name": "Create Undead",
   "name_uncertain": false,
   "level": 6,
   "school": "Necromancy",
@@ -5632,7 +6355,7 @@
   "page": 258
  },
  {
-  "name": "D Isint Egrate",
+  "name": "Disintegrate",
   "name_uncertain": false,
   "level": 6,
   "school": "Transmutation",
@@ -5647,9 +6370,28 @@
   "ritual": false,
   "duration": "Instantaneous",
   "spell_attack": null,
-  "save": null,
+  "save": "Dexterity",
   "damage": "10d6+40 Force",
   "page": 263
+ },
+ {
+  "name": "Drawmij's Instant Summons",
+  "name_uncertain": false,
+  "level": 6,
+  "school": "Conjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "casting_time": "1 minute or Ritual",
+  "range": "Touch",
+  "components": "VSM",
+  "concentration": false,
+  "ritual": true,
+  "duration": "Until dispelled",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 266
  },
  {
   "name": "Eyebite",
@@ -5814,7 +6556,7 @@
   "page": 284
  },
  {
-  "name": "Hero E S ' F E Ast",
+  "name": "Heroes' Feast",
   "name_uncertain": false,
   "level": 6,
   "school": "Conjuration",
@@ -5854,7 +6596,7 @@
   "page": 294
  },
  {
-  "name": "Mass Suggestio N",
+  "name": "Mass Suggestion",
   "name_uncertain": false,
   "level": 6,
   "school": "Enchantment",
@@ -5896,7 +6638,7 @@
   "page": 302
  },
  {
-  "name": "Otiluke S Freezing Sph Ere",
+  "name": "Otiluke's Freezing Sphere",
   "name_uncertain": false,
   "level": 6,
   "school": "Evocation",
@@ -5955,7 +6697,7 @@
   "page": 304
  },
  {
-  "name": "Program Med I L Lusion",
+  "name": "Programmed Illusion",
   "name_uncertain": false,
   "level": 6,
   "school": "Illusion",
@@ -5995,7 +6737,28 @@
   "page": 326
  },
  {
-  "name": "Tasha' S Bubbling Cauldron",
+  "name": "Sunbeam",
+  "name_uncertain": false,
+  "level": 6,
+  "school": "Evocation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "Self",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 minute",
+  "spell_attack": null,
+  "save": null,
+  "damage": null,
+  "page": 329
+ },
+ {
+  "name": "Tasha's Bubbling Cauldron",
   "name_uncertain": false,
   "level": 6,
   "school": "Conjuration",
@@ -6015,7 +6778,7 @@
   "page": 330
  },
  {
-  "name": "Transport Via Plants",
+  "name": "Transport via Plants",
   "name_uncertain": false,
   "level": 6,
   "school": "Conjuration",
@@ -6057,26 +6820,7 @@
   "page": 336
  },
  {
-  "name": "W A Ll of T H O Rns",
-  "name_uncertain": false,
-  "level": 6,
-  "school": "Conjuration",
-  "classes": [
-   "Druid"
-  ],
-  "casting_time": "Action",
-  "range": "120 feet",
-  "components": "VSM",
-  "concentration": false,
-  "ritual": false,
-  "duration": "Concentrati on, up to 10 minutes",
-  "spell_attack": null,
-  "save": "Dexterity",
-  "damage": "7d8 Piercing",
-  "page": 339
- },
- {
-  "name": "Wall O F I C E",
+  "name": "Wall of Ice",
   "name_uncertain": false,
   "level": 6,
   "school": "Evocation",
@@ -6088,10 +6832,29 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 10 minutes",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "10d6 Cold",
+  "page": 339
+ },
+ {
+  "name": "Wall of Thorns",
+  "name_uncertain": false,
+  "level": 6,
+  "school": "Conjuration",
+  "classes": [
+   "Druid"
+  ],
+  "casting_time": "Action",
+  "range": "120 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 10 minutes",
+  "spell_attack": null,
+  "save": "Dexterity",
+  "damage": "7d8 Piercing",
   "page": 339
  },
  {
@@ -6114,7 +6877,7 @@
   "page": 341
  },
  {
-  "name": "Word O F Recall",
+  "name": "Word of Recall",
   "name_uncertain": false,
   "level": 6,
   "school": "Conjuration",
@@ -6143,16 +6906,16 @@
   "casting_time": "Action",
   "range": "90 feet",
   "components": "VS",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "Concentrati on , up to 10 m inutes",
+  "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "6d12 Radiant",
   "page": 254
  },
  {
-  "name": "D E Laye D B La St F Ir E Bal L",
+  "name": "Delayed Blast Fireball",
   "name_uncertain": false,
   "level": 7,
   "school": "Evocation",
@@ -6172,7 +6935,7 @@
   "page": 261
  },
  {
-  "name": "D I Vi Ne Word",
+  "name": "Divine Word",
   "name_uncertain": false,
   "level": 7,
   "school": "Evocation",
@@ -6191,7 +6954,7 @@
   "page": 265
  },
  {
-  "name": "E Ther E A L N E Ss",
+  "name": "Etherealness",
   "name_uncertain": false,
   "level": 7,
   "school": "Conjuration",
@@ -6202,7 +6965,7 @@
    "Warlock",
    "Wizard"
   ],
-  "casting_time": "Act ion",
+  "casting_time": "Action",
   "range": "Self",
   "components": "VS",
   "concentration": false,
@@ -6214,7 +6977,7 @@
   "page": 269
  },
  {
-  "name": "F Inger of Death",
+  "name": "Finger of Death",
   "name_uncertain": false,
   "level": 7,
   "school": "Necromancy",
@@ -6235,6 +6998,27 @@
   "page": 273
  },
  {
+  "name": "Fire Storm",
+  "name_uncertain": false,
+  "level": 7,
+  "school": "Evocation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Sorcerer"
+  ],
+  "casting_time": "Action",
+  "range": "150 feet",
+  "components": "VS",
+  "concentration": false,
+  "ritual": false,
+  "duration": "Instantaneous",
+  "spell_attack": null,
+  "save": "Dexterity",
+  "damage": null,
+  "page": 275
+ },
+ {
   "name": "Forcecage",
   "name_uncertain": false,
   "level": 7,
@@ -6245,13 +7029,13 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "1 00 feet",
+  "range": "100 feet",
   "components": "VSM",
   "concentration": true,
   "ritual": false,
   "duration": "Concentration, up to 1 hour",
   "spell_attack": null,
-  "save": null,
+  "save": "Charisma",
   "damage": null,
   "page": 276
  },
@@ -6277,26 +7061,6 @@
   "page": 299
  },
  {
-  "name": "Mordenkai Nen's Sword",
-  "name_uncertain": false,
-  "level": 7,
-  "school": "Evocation",
-  "classes": [
-   "Bard",
-   "Wizard"
-  ],
-  "casting_time": "Action",
-  "range": "90 feet",
-  "components": "VSM",
-  "concentration": true,
-  "ritual": false,
-  "duration": "Concentration, up to 1 minute",
-  "spell_attack": "melee",
-  "save": null,
-  "damage": null,
-  "page": 302
- },
- {
   "name": "Mordenkainen's Magnificent Mansion",
   "name_uncertain": false,
   "level": 7,
@@ -6315,6 +7079,26 @@
   "save": null,
   "damage": null,
   "page": 300
+ },
+ {
+  "name": "Mordenkainen's Sword",
+  "name_uncertain": false,
+  "level": 7,
+  "school": "Evocation",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "casting_time": "Action",
+  "range": "90 feet",
+  "components": "VSM",
+  "concentration": true,
+  "ritual": false,
+  "duration": "Concentration, up to 1 minute",
+  "spell_attack": "melee",
+  "save": null,
+  "damage": null,
+  "page": 302
  },
  {
   "name": "Plane Shift",
@@ -6456,7 +7240,7 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Dexterity",
   "damage": null,
@@ -6482,7 +7266,7 @@
   "page": 315
  },
  {
-  "name": "Si Mulacru M",
+  "name": "Simulacrum",
   "name_uncertain": false,
   "level": 7,
   "school": "Illusion",
@@ -6563,7 +7347,7 @@
   "page": 240
  },
  {
-  "name": "Antimagic F Ield",
+  "name": "Antimagic Field",
   "name_uncertain": false,
   "level": 8,
   "school": "Abjuration",
@@ -6615,7 +7399,7 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "1 SO feet",
+  "range": "150 feet",
   "components": "VSM",
   "concentration": false,
   "ritual": false,
@@ -6626,7 +7410,7 @@
   "page": 245
  },
  {
-  "name": "Clon E",
+  "name": "Clone",
   "name_uncertain": false,
   "level": 8,
   "school": "Necromancy",
@@ -6645,7 +7429,7 @@
   "page": 251
  },
  {
-  "name": "Contro L We Ath Er",
+  "name": "Control Weather",
   "name_uncertain": false,
   "level": 8,
   "school": "Transmutation",
@@ -6654,12 +7438,12 @@
    "Druid",
    "Wizard"
   ],
-  "casting_time": "10 m inutes",
+  "casting_time": "10 minutes",
   "range": "Self",
   "components": "VSM",
-  "concentration": false,
+  "concentration": true,
   "ritual": false,
-  "duration": "Concen tra tion , up to 8 hours",
+  "duration": "Concentration, up to 8 hours",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -6723,7 +7507,7 @@
   "components": "VSM",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Dexterity",
   "damage": null,
@@ -6750,7 +7534,7 @@
   "page": 279
  },
  {
-  "name": "H O Ly Aura",
+  "name": "Holy Aura",
   "name_uncertain": false,
   "level": 8,
   "school": "Abjuration",
@@ -6783,7 +7567,7 @@
   "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "10d8 Fire",
@@ -6851,7 +7635,7 @@
   "page": 306
  },
  {
-  "name": "Su N Burst",
+  "name": "Sunburst",
   "name_uncertain": false,
   "level": 8,
   "school": "Evocation",
@@ -6881,11 +7665,11 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "Unlimited Comp_onents: V, S, M (a pair of linked silver rings) Duration: 24 hours Y~u_create a telepathic link between yourself and a w1llmg creature with which you are familiar. The ~reature can be anywhere on the same plane of existence as you. The spell ends if you or the target are no longer on the same plane. Until th e spell ends, you and the target can instantly share words, images, sounds, and other sensory messages with each other through the link, and the target recognizes you as the creature it is communicating with. The spell enables a creature to understand the meaning of your words and any sensory messages you send to it. TELEPORT Level 7 Conjuration (Bard, Sorcerer, Wizard) Casting Time: Action Range: 10 feet",
-  "components": "V",
+  "range": "Unlimited",
+  "components": "VSM",
   "concentration": false,
   "ritual": false,
-  "duration": "Instantaneous",
+  "duration": "24 hours",
   "spell_attack": null,
   "save": null,
   "damage": null,
@@ -6932,7 +7716,7 @@
   "page": 243
  },
  {
-  "name": "F Oresight",
+  "name": "Foresight",
   "name_uncertain": false,
   "level": 9,
   "school": "Divination",
@@ -7044,7 +7828,7 @@
    "Cleric"
   ],
   "casting_time": "Action",
-  "range": "60 feet Component: V Duration: Instantaneous A wave of healing energy washes over one creature you can see within range. The target regains all its Hit Points. If the creature has the Charmed, Frightened, Paralyzed, Poisoned, or Stunned condition, the condition ends. If the creature has the Prone condition, it can use its Reaction to stand up. POWER WORD KILL Level 9 Enchantment (Bard, Sorcerer, Warlock, Wizard) Casting Time: Action Range: 60 feet Component: V Duration: Instantaneous You compel one creature you can see within range to die. If the target has 100 Hit Points or fewer, it dies. Otherwise, it takes 12d12 Psychic damage. POWER WORD STUN Level 8 Enchantment (Bard, Sorcerer, Warlock, Wizard) Casting Time: Action Range: 60 feet",
+  "range": "60 feet",
   "components": "V",
   "concentration": false,
   "ritual": false,
@@ -7066,18 +7850,18 @@
    "Wizard"
   ],
   "casting_time": "Action",
-  "range": "60 feet Component: V Duration: Instantaneous You compel one creature you can see within range to die. If the target has 100 Hit Points or fewer, it dies. Otherwise, it takes 12d12 Psychic damage. POWER WORD STUN Level 8 Enchantment (Bard, Sorcerer, Warlock, Wizard) Casting Time: Action Range: 60 feet",
+  "range": "60 feet",
   "components": "V",
   "concentration": false,
   "ritual": false,
   "duration": "Instantaneous",
   "spell_attack": null,
   "save": null,
-  "damage": null,
+  "damage": "12d12 Psychic",
   "page": 306
  },
  {
-  "name": "Pr I Smatic Wal L",
+  "name": "Prismatic Wall",
   "name_uncertain": false,
   "level": 9,
   "school": "Abjuration",
@@ -7117,7 +7901,7 @@
   "page": 315
  },
  {
-  "name": "Storm of Vengeanc E",
+  "name": "Storm of Vengeance",
   "name_uncertain": false,
   "level": 9,
   "school": "Conjuration",
@@ -7126,10 +7910,10 @@
   ],
   "casting_time": "Action",
   "range": "1 mile",
-  "components": "V",
+  "components": "VS",
   "concentration": true,
   "ritual": false,
-  "duration": "Concentration , up to 1 minute",
+  "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "2d6 Thunder",
@@ -7156,7 +7940,7 @@
   "page": 334
  },
  {
-  "name": "Tru E P O Lymorph",
+  "name": "True Polymorph",
   "name_uncertain": false,
   "level": 9,
   "school": "Transmutation",
@@ -7197,7 +7981,7 @@
   "page": 336
  },
  {
-  "name": "W Eir D",
+  "name": "Weird",
   "name_uncertain": false,
   "level": 9,
   "school": "Illusion",

@@ -17,14 +17,14 @@ It never rolls dice. It looks at your character and says things like *"Roll one 
 - Detail is collapsed by default ("How this is worked out", "More about <class>", "Show all skills"). The only exception is anything safety-critical to a beginner (death save rules), flagged with `RollPrompt.ExpandDetails`.
 - Tapping the tab you are already on returns it to its start (Play: closes the result).
 
-**Not built yet:** species and background features, class features by level (the guide is ready for the data), spells step in the level-up guide, spell slots, inventory.
+**Not built yet:** species and background features, one-line summaries for class features (names and levels are in the data), spells step in the level-up guide, spell slots, inventory.
 
 ## Layout
 - `core/` - C# rules and advice engine (`Cothik.Core`, no UI, unit tested)
 - `app/` - C# Android app (.NET 10 for Android, native views)
 - `tests/` - xUnit tests for the engine
-- `data/` - structured mechanics built from the book (see `data/PROVENANCE.md`)
-- `tools/` - Python: `validate_data.py` checks the data files, `extract_spells.py` rebuilds `spells.json` from *your own* PDF
+- `data/` - structured mechanics: classes, spells, backgrounds, feats, species (see `data/PROVENANCE.md`)
+- `tools/` - Python: `validate_data.py` checks the data files
 
 ## Build
 - CI: push to GitHub; the **Build APK** workflow tests, builds and uploads one signed `Cothik.apk`. Tag `v0.1.0` to attach it to a release.
@@ -34,6 +34,6 @@ It never rolls dice. It looks at your character and says things like *"Roll one 
 - Android package id: `com.nuadyr.cothik`
 
 ## Rights
-The Player's Handbook is copyrighted by Wizards of the Coast. This repo contains **no book text and no PDF**
-(`*.pdf` is git-ignored) - only numbers and short field values, plus page references so you can read the rules in your own copy.
+The Player's Handbook is copyrighted by Wizards of the Coast. This repo contains **no book text** -
+only numbers and short field values, plus page references so you can read the rules in your own copy of the book.
 Not affiliated with or endorsed by Wizards of the Coast.

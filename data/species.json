@@ -1,0 +1,195 @@
+[
+ {
+  "name": "Aasimar",
+  "size": "Medium or Small",
+  "speed": 30,
+  "darkvision": 60,
+  "traits": [
+   "Celestial Resistance",
+   "Darkvision",
+   "Healing Hands",
+   "Light Bearer",
+   "Celestial Revelation"
+  ],
+  "options": {
+   "celestial_revelation": [
+    "Heavenly Wings",
+    "Inner Radiance",
+    "Necrotic Shroud"
+   ]
+  },
+  "page": 186,
+  "creature_type": "Humanoid"
+ },
+ {
+  "name": "Dragonborn",
+  "size": "Medium",
+  "speed": 30,
+  "darkvision": 60,
+  "traits": [
+   "Draconic Ancestry",
+   "Breath Weapon",
+   "Damage Resistance",
+   "Darkvision",
+   "Draconic Flight"
+  ],
+  "options": {
+   "draconic_ancestry": {
+    "Black": "Acid",
+    "Blue": "Lightning",
+    "Brass": "Fire",
+    "Bronze": "Lightning",
+    "Copper": "Acid",
+    "Gold": "Fire",
+    "Green": "Poison",
+    "Red": "Fire",
+    "Silver": "Cold",
+    "White": "Cold"
+   }
+  },
+  "page": 187,
+  "creature_type": "Humanoid"
+ },
+ {
+  "name": "Dwarf",
+  "size": "Medium",
+  "speed": 30,
+  "darkvision": 120,
+  "traits": [
+   "Darkvision",
+   "Dwarven Resilience",
+   "Dwarven Toughness",
+   "Stonecunning"
+  ],
+  "options": {},
+  "page": 188,
+  "creature_type": "Humanoid"
+ },
+ {
+  "name": "Elf",
+  "size": "Medium",
+  "speed": 30,
+  "darkvision": 60,
+  "traits": [
+   "Darkvision",
+   "Elven Lineage",
+   "Fey Ancestry",
+   "Keen Senses",
+   "Trance"
+  ],
+  "options": {
+   "elven_lineage": [
+    "Drow",
+    "High Elf",
+    "Wood Elf"
+   ]
+  },
+  "page": 190,
+  "creature_type": "Humanoid"
+ },
+ {
+  "name": "Gnome",
+  "size": "Small",
+  "speed": 30,
+  "darkvision": 60,
+  "traits": [
+   "Darkvision",
+   "Gnomish Cunning",
+   "Gnomish Lineage"
+  ],
+  "options": {
+   "gnomish_lineage": [
+    "Forest Gnome",
+    "Rock Gnome"
+   ]
+  },
+  "page": 191,
+  "creature_type": "Humanoid"
+ },
+ {
+  "name": "Goliath",
+  "size": "Medium",
+  "speed": 35,
+  "darkvision": null,
+  "traits": [
+   "Giant Ancestry",
+   "Large Form",
+   "Powerful Build"
+  ],
+  "options": {
+   "giant_ancestry": [
+    "Cloud's Jaunt (Cloud Giant)",
+    "Fire's Burn (Fire Giant)",
+    "Frost's Chill (Frost Giant)",
+    "Hill's Tumble (Hill Giant)",
+    "Stone's Endurance (Stone Giant)",
+    "Storm's Thunder (Storm Giant)"
+   ]
+  },
+  "page": 192,
+  "creature_type": "Humanoid"
+ },
+ {
+  "name": "Halfling",
+  "size": "Small",
+  "speed": 30,
+  "darkvision": null,
+  "traits": [
+   "Brave",
+   "Halfling Nimbleness",
+   "Luck",
+   "Naturally Stealthy"
+  ],
+  "options": {},
+  "page": 193,
+  "creature_type": "Humanoid"
+ },
+ {
+  "name": "Human",
+  "size": "Medium or Small",
+  "speed": 30,
+  "darkvision": null,
+  "traits": [
+   "Resourceful",
+   "Skillful",
+   "Versatile"
+  ],
+  "options": {},
+  "page": 194,
+  "creature_type": "Humanoid"
+ },
+ {
+  "name": "Orc",
+  "size": "Medium",
+  "speed": 30,
+  "darkvision": 120,
+  "traits": [
+   "Adrenaline Rush",
+   "Darkvision",
+   "Relentless Endurance"
+  ],
+  "options": {},
+  "page": 195,
+  "creature_type": "Humanoid"
+ },
+ {
+  "name": "Tiefling",
+  "size": "Medium or Small",
+  "speed": 30,
+  "darkvision": 60,
+  "traits": [
+   "Darkvision",
+   "Fiendish Legacy",
+   "Otherworldly Presence"
+  ],
+  "options": {
+   "fiendish_legacy": [
+    "Abyssal",
+    "Chthonic",
+    "Infernal"
+   ]
+  },
+  "page": 197,
+  "creature_type": "Humanoid"
+ }
+]
