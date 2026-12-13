@@ -76,6 +76,8 @@ public sealed class Character
     /// <summary>Standard array assignment and background bonus. Null = not built with them.</summary>
     public int[]? BaseScores { get; set; }
     public int[]? BonusScores { get; set; }
+    /// <summary>Every other character sheet field, by key.</summary>
+    public Dictionary<string, string> Sheet { get; set; } = new();
     /// <summary>Feats taken instead of an Ability Score Improvement, as typed by the player.</summary>
     public List<string> Feats { get; set; } = new();
     public string Notes { get; set; } = "";
@@ -183,6 +185,7 @@ public static class CharacterStore
         c.Weapons ??= new List<Weapon>();
         c.StartingKit ??= "";
         c.Subclass ??= "";
+        c.Sheet ??= new();
         c.Feats ??= new List<string>();
         c.Xp = Math.Max(0, c.Xp);
         // A level set directly (older saves, the level stepper) never leaves XP below that level's threshold.

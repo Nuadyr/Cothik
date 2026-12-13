@@ -450,7 +450,7 @@ public partial class MainActivity : Activity
         return string.IsNullOrWhiteSpace(_c.Background) ? who : $"{who} · {_c.Background}";
     }
 
-    int SkillsWanted() => (GameData.FindClass(_c.ClassName)?.SkillChoices ?? 0) + BackgroundSkills;
+    int SkillsWanted() => (GameData.FindClass(_c.ClassName)?.SkillChoices ?? 0) + BackgroundSkills + (SpeciesData.SkillOptions(_c).Length > 0 ? 1 : 0);
 
     int SkillsPicked() => Rules.Skills.Count(x => Rules.HasSkill(_c, x.Name));
 
@@ -490,7 +490,9 @@ public partial class MainActivity : Activity
             int step = i;
             Nav(col, StepTitles[i], StepStatus(i), () => Go(() => _charStep = step), i == 0 ? Tokens.SpaceM : Tokens.SpaceS);
         }
-        Nav(col, "Notes", StepStatus(NotesPage), () => Go(() => _charStep = NotesPage), Tokens.SpaceL);
+        Nav(col, "About you", "Alignment, deity, languages, story", () => Go(() => _charStep = AboutPage), Tokens.SpaceL);
+        Nav(col, "Sheet details", "Armour Class, inspiration, death saves, training", () => Go(() => _charStep = DetailsPage));
+        Nav(col, "Equipment and coins", "Gear, money, magic items", () => Go(() => _charStep = BagPage));
         Nav(col, "All my numbers", StepStatus(NumbersPage), () => Go(() => _charStep = NumbersPage));
     }
 
@@ -500,7 +502,7 @@ public partial class MainActivity : Activity
         bool wizard = _setup && step < StepCount;
         if (!wizard) BackButton(col, () => Go(() => _charStep = OverviewPage), "Back to your character");
 
-        string title = step < StepCount ? StepTitles[step] : step == NotesPage ? "Notes" : "All my numbers";
+        string title = step < StepCount ? StepTitles[step] : step >= DetailsPage ? SheetTitle(step) : "All my numbers";
         Heading(col, title, Tokens.TextHeadline);
         if (wizard) AddTo(col, Tx($"Step {step + 1} of {StepCount}. Everything saves as you go.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
 
@@ -512,6 +514,7 @@ public partial class MainActivity : Activity
             case StepSkills: BuildSkillsPage(col); break;
             case StepGear: BuildWeapons(col); break;
             case NotesPage: AddTo(Card(col), Edit(_c.Notes, "Backstory, bonds, reminders", v => { _c.Notes = v; Save(); }, multiline: true), 0); break;
+            case >= DetailsPage: BuildSheetPage(col, step); break;
             default: BuildNumbersPage(col); break;
         }
 
@@ -542,7 +545,8 @@ public partial class MainActivity : Activity
     void BuildWhoPage(LinearLayout g)
     {
         Field(g, "Name", Edit(_c.Name, "Character name", v => { _c.Name = v; Save(); }));
-        Field(g, "Species (what you are)", DropOptional(Rules.Species, _c.Species, "Choose a species", v => { _c.Species = v; Save(); }));
+        Field(g, "Species (what you are)", DropOptional(Rules.Species, _c.Species, "Choose a species", v => { if (v == _c.Species) return; ClearSpeciesChoices(); _c.Species = v; NormalizeHp(); Save(); Later(Refresh); }));
+        BuildSpeciesOptions(g);
         Field(g, "Background (your life before adventuring)", DropOptional(Rules.Backgrounds, _c.Background, "Choose a background", v => { _c.Background = v; Save(); }));
     }
 
@@ -1071,6 +1075,7 @@ public partial class MainActivity : Activity
         {
             Battle.StartTurn(f);
             f.Active = true;
+            f.BaseSpeed = SpeciesData.Speed(_c);
             _fightPrompt = Advisor.Initiative(_c);
         }), true), Tokens.SpaceM);
         if (LevelUp.Pending(_c))
