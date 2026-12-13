@@ -6,6 +6,7 @@ It never rolls dice. It looks at your character and says things like *"Roll one 
 **What works now**
 - Character tab: a short list (Who are you, What can you do, How good are you, What are you trained in, What do you carry, Notes, All my numbers). A new character is walked through the five steps one page at a time with Back / Next; afterwards each row opens its page. Name, species, background, class (dropdowns), level, ability scores, skill proficiencies, weapons (picked from the Player's Handbook weapon list, with damage dice and Dexterity filled in for you), class guide. Saved automatically on the device.
 - Play tab: one flat screen for use mid-session, no menus. Hit Points on top, then one-tap buttons that already show your number: weapon attacks, initiative, death save, short-rest Hit Die, the six saving throws, a concentration check, your trained skills ("Show all skills" for the rest) and passive Perception. The answer pins above the tab bar, so the buttons never move; tapping another button replaces it.
+- Level up: the Character tab has an XP counter (Add XP) and a **Level up** button for milestone tables; the Play tab shows a banner when XP is enough. The guide is one short screen per decision, each opening on a suggestion worked out from your own class, scores and Hit Die: Hit Points (average pre-selected, or enter your own roll), new features (once the data is filled), Ability Score Improvement (suggested scores, or choose your own, or record a feat), subclass. Undo is offered afterwards.
 - Spells tab: search by name (class and level filters under "Show all spells"); tap a spell to see your spell save DC / attack bonus and which dice to roll.
 - If the app ever crashes, the next launch shows the error text on screen so it can be reported.
 
@@ -16,7 +17,7 @@ It never rolls dice. It looks at your character and says things like *"Roll one 
 - Detail is collapsed by default ("How this is worked out", "More about <class>", "Show all skills"). The only exception is anything safety-critical to a beginner (death save rules), flagged with `RollPrompt.ExpandDetails`.
 - Tapping the tab you are already on returns it to its start (Play: closes the result).
 
-**Not built yet:** species and background features, class features by level, level-up wizard, spell slots, inventory, subclass choices.
+**Not built yet:** species and background features, class features by level (the guide is ready for the data), spells step in the level-up guide, spell slots, inventory.
 
 ## Layout
 - `core/` - C# rules and advice engine (`Cothik.Core`, no UI, unit tested)

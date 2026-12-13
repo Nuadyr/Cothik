@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Sanity-check data/classes.json and data/spells.json before they are embedded in the app.
+
+Run: python3 tools/validate_data.py        (exit code 1 if anything is wrong)
+"""
+import json
+import pathlib
+import sys
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
+ABILITIES = {"Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"}
+SCHOOLS = {"Abjuration", "Conjuration", "Divination", "Enchantment", "Evocation", "Illusion", "Necromancy", "Transmutation"}
+SPELL_CLASSES = {"Bard", "Cleric", "Druid", "Paladin", "Ranger", "Sorcerer", "Warlock", "Wizard"}
+SKILLS = {"Acrobatics", "Animal Handling", "Arcana", "Athletics", "Deception", "History", "Insight", "Intimidation",
+          "Investigation", "Medicine", "Nature", "Perception", "Performance", "Persuasion", "Religion",
+          "Sleight of Hand", "Stealth", "Survival"}
+CLASS_KEYS = {"name": str, "hit_die": int, "primary_ability": str, "saving_throws": list, "skill_choices": int,
+              "weapon_proficiencies": str, "armor_training": str, "tool_proficiencies": str,
+              "starting_equipment": list, "traits_page": int}
+SPELL_KEYS = {"name": str, "name_uncertain": bool, "level": int, "school": str, "classes": list, "casting_time": str,
+              "range": str, "components": str, "concentration": bool, "ritual": bool, "duration": str, "page": int}
+
+errors = []
+
+
+def err(msg):
+    errors.append(msg)
+
+
+def check_types(kind, row, keys):
+    label = row.get("name", "?")
+    for k, t in keys.items():
+        if k not in row:
+            err(f"{kind} {label}: missing '{k}'")
+        elif not isinstance(row[k], t) or (t is int and isinstance(row[k], bool)):
+            err(f"{kind} {label}: '{k}' should be {t.__name__}, got {type(row[k]).__name__}")
+
+
+def main():
+    classes = json.loads((DATA / "classes.json").read_text(encoding="utf-8"))
+    spells = json.loads((DATA / "spells.json").read_text(encoding="utf-8"))
+
+    if len(classes) != 12:
+        err(f"expected 12 classes, found {len(classes)}")
+    names = set()
+    for k in classes:
+        check_types("class", k, CLASS_KEYS)
+        if k.get("name") in names:
+            err(f"duplicate class {k.get('name')}")
+        names.add(k.get("name"))
+        if k.get("hit_die") not in (6, 8, 10, 12):
+            err(f"class {k.get('name')}: odd hit die {k.get('hit_die')}")
+        for a in k.get("saving_throws", []):
+            if a not in ABILITIES:
+                err(f"class {k.get('name')}: bad saving throw '{a}'")
+        if len(k.get("saving_throws", [])) != 2:
+            err(f"class {k.get('name')}: needs exactly 2 saving throws")
+        opts = k.get("skill_options")
+        if opts is not None:
+            for s in opts:
+                if s not in SKILLS:
+                    err(f"class {k.get('name')}: unknown skill '{s}'")
+        sc = k.get("spellcasting_ability")
+        if sc is not None and sc not in ABILITIES:
+            err(f"class {k.get('name')}: bad spellcasting ability '{sc}'")
+        asi = k.get("asi_levels")
+        if asi is not None and (asi != sorted(set(asi)) or not all(isinstance(x, int) and 1 <= x <= 20 for x in asi)):
+            err(f"class {k.get('name')}: asi_levels must be ascending levels 1-20")
+        for f in k.get("features", []):
+            if not (isinstance(f.get("level"), int) and 1 <= f["level"] <= 20 and f.get("name")):
+                err(f"class {k.get('name')}: bad feature {f}")
+        if k.get("primary_ability") == "":
+            err(f"class {k.get('name')}: empty primary ability")
+
+    if len(spells) < 300:
+        err(f"only {len(spells)} spells; expected 300+")
+    seen = {}
+    for sp in spells:
+        check_types("spell", sp, SPELL_KEYS)
+        label = sp.get("name", "?")
+        if not 0 <= sp.get("level", -1) <= 9:
+            err(f"spell {label}: level out of range")
+        if sp.get("school") not in SCHOOLS:
+            err(f"spell {label}: unknown school '{sp.get('school')}'")
+        bad = [c for c in sp.get("classes", []) if c not in SPELL_CLASSES]
+        if bad:
+            err(f"spell {label}: unknown classes {bad}")
+        for k in ("spell_attack", "save", "damage"):
+            if sp.get(k) is not None and not isinstance(sp[k], str):
+                err(f"spell {label}: '{k}' must be string or null")
+        if sp.get("save") is not None and sp["save"] not in ABILITIES:
+            err(f"spell {label}: save '{sp['save']}' is not an ability")
+        key = label.lower()
+        if key in seen:
+            err(f"duplicate spell name '{label}'")
+        seen[key] = True
+
+    if errors:
+        print(f"{len(errors)} problem(s):")
+        for e in errors[:100]:
+            print(" -", e)
+        return 1
+    print(f"OK: {len(classes)} classes, {len(spells)} spells")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
