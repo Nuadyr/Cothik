@@ -32,6 +32,7 @@
    16,
    19
   ],
+  "subclasses": ["Path of the Berserker", "Path of the Wild Heart", "Path of the World Tree", "Path of the Zealot"],
   "subclass_level": 3,
   "features": [
    {
@@ -170,6 +171,7 @@
    16,
    19
   ],
+  "subclasses": ["College of Dance", "College of Glamour", "College of Lore", "College of Valor"],
   "subclass_level": 3,
   "features": [
    {
@@ -266,6 +268,7 @@
    16,
    19
   ],
+  "subclasses": ["Life Domain", "Light Domain", "Trickery Domain", "War Domain"],
   "subclass_level": 3,
   "features": [
    {
@@ -359,6 +362,7 @@
    16,
    19
   ],
+  "subclasses": ["Circle of the Land", "Circle of the Moon", "Circle of the Sea", "Circle of the Stars"],
   "subclass_level": 3,
   "features": [
    {
@@ -468,6 +472,7 @@
    16,
    19
   ],
+  "subclasses": ["Battle Master", "Champion", "Eldritch Knight", "Psi Warrior"],
   "subclass_level": 3,
   "features": [
    {
@@ -583,6 +588,7 @@
    16,
    19
   ],
+  "subclasses": ["Warrior of Mercy", "Warrior of Shadow", "Warrior of the Elements", "Warrior of the Open Hand"],
   "subclass_level": 3,
   "features": [
    {
@@ -740,6 +746,7 @@
    16,
    19
   ],
+  "subclasses": ["Oath of Devotion", "Oath of Glory", "Oath of the Ancients", "Oath of Vengeance"],
   "subclass_level": 3,
   "features": [
    {
@@ -869,6 +876,7 @@
    16,
    19
   ],
+  "subclasses": ["Beast Master", "Fey Wanderer", "Gloom Stalker", "Hunter"],
   "subclass_level": 3,
   "features": [
    {
@@ -1001,6 +1009,7 @@
    16,
    19
   ],
+  "subclasses": ["Arcane Trickster", "Assassin", "Soulknife", "Thief"],
   "subclass_level": 3,
   "features": [
    {
@@ -1134,6 +1143,7 @@
    16,
    19
   ],
+  "subclasses": ["Aberrant Sorcery", "Clockwork Sorcery", "Draconic Sorcery", "Wild Magic Sorcery"],
   "subclass_level": 3,
   "features": [
    {
@@ -1220,6 +1230,7 @@
    16,
    19
   ],
+  "subclasses": ["Archfey Patron", "Celestial Patron", "Fiend Patron", "Great Old One Patron"],
   "subclass_level": 3,
   "features": [
    {
@@ -1300,6 +1311,7 @@
    16,
    19
   ],
+  "subclasses": ["Abjurer", "Diviner", "Evoker", "Illusionist"],
   "subclass_level": 3,
   "features": [
    {

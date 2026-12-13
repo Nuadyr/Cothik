@@ -114,7 +114,8 @@ public static class Advisor
         {
             Title = $"Attack with {w.Name}",
             Roll = $"Roll d20 {S(m + pb)} to hit\nHit: roll {dice} {S(m)}",
-            Then = "Roll the damage only if the attack hits. Natural 20: roll the damage dice twice.",
+            Then = "Roll the damage only if the attack hits. " +
+                (CharacterBuild.CritFrom(c) < 20 ? $"Natural {CharacterBuild.CritFrom(c)} to 20" : "Natural 20") + ": roll the damage dice twice.",
             Breakdown = $"{a.Short()} {S(m)}{how}",
             Tips = { AdvTip, "A natural 20 is a Critical Hit: roll the damage dice twice (p.27)." },
             Reference = "Attack Rolls, p.12; Damage Rolls, p.27",

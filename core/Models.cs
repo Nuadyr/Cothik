@@ -73,6 +73,9 @@ public sealed class Character
     /// <summary>Experience points. Level follows from them, or the player levels up by milestone.</summary>
     public int Xp { get; set; }
     public string Subclass { get; set; } = "";
+    /// <summary>Standard array assignment and background bonus. Null = not built with them.</summary>
+    public int[]? BaseScores { get; set; }
+    public int[]? BonusScores { get; set; }
     /// <summary>Feats taken instead of an Ability Score Improvement, as typed by the player.</summary>
     public List<string> Feats { get; set; } = new();
     public string Notes { get; set; } = "";

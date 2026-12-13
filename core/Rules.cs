@@ -57,7 +57,7 @@ public static class Rules
             int gain = idx < c.HpRolls.Count ? c.HpRolls[idx] : FixedHpPerLevel(die);
             hp += gain + con;
         }
-        return Math.Max(hp, 1);
+        return Math.Max(hp, 1) + CharacterBuild.BonusHp(c);
     }
 
     /// <summary>Current HP kept within 0..max. A character that has never been set starts at full.</summary>
@@ -97,7 +97,8 @@ public static class Rules
     public static int PassivePerception(Character c) => 10 + SkillBonus(c, "Perception");
 
     public static Ability? SpellcastingAbility(Character c) =>
-        Abilities.FromName(GameData.FindClass(c.ClassName)?.SpellcastingAbility);
+        CharacterBuild.IsThirdCaster(c) ? Ability.Int
+        : Abilities.FromName(GameData.FindClass(c.ClassName)?.SpellcastingAbility);
 
     /// <summary>Highest spell level a class can use at a character level (class only, no subclasses).</summary>
     public static int MaxSpellLevel(string className, int level)

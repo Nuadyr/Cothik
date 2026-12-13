@@ -176,6 +176,7 @@ public class MainActivity : Activity
 
     void Save()
     {
+        CharacterBuild.Sync(_c);
         try { File.WriteAllText(_savePath, CharacterStore.ToJson(_c)); }
         catch (IOException) { }
     }
@@ -552,9 +553,11 @@ public class MainActivity : Activity
             string oldClass = _c.ClassName;
             int? oldHp = _c.CurrentHp;
             string oldKit = _c.StartingKit;
-            Offer($"Class is now {v}. HP reset to full.", () => { _c.ClassName = oldClass; _c.CurrentHp = oldHp; _c.StartingKit = oldKit; });
+            string oldSubclass = _c.Subclass;
+            Offer($"Class is now {v}. HP reset to full.", () => { _c.ClassName = oldClass; _c.CurrentHp = oldHp; _c.StartingKit = oldKit; _c.Subclass = oldSubclass; });
             _c.ClassName = v;
             _c.StartingKit = ""; // each class has its own equipment options
+            _c.Subclass = "";
             _c.CurrentHp = null; // new class starts at full HP
             NormalizeHp();
             Save();
@@ -562,7 +565,11 @@ public class MainActivity : Activity
         }));
         AddTo(g, Tx("Starting a new character above level 1? Set the level here. To level up during play, use Level up on the Character tab: it guides you.", Tokens.TextLabel, Dim), Tokens.SpaceM);
         AddTo(g, Stepper("Level", () => _c.Level, MinLevel, MaxLevel, v => { _c.Level = v; _c.Xp = Rules.XpForLevel[v - 1]; NormalizeHp(); Save(); }), Tokens.SpaceS);
-        Field(g, "Subclass (chosen at level 3)", Edit(_c.Subclass, "Leave blank until you choose", v => { _c.Subclass = v; Save(); }));
+        var subclasses = GameData.FindClass(_c.ClassName)?.Subclasses;
+        if (_c.Level < CharacterBuild.SubclassMinLevel || subclasses == null)
+            AddTo(g, Tx($"You choose a subclass at level {CharacterBuild.SubclassMinLevel}.", Tokens.TextLabel, Dim), Tokens.SpaceM);
+        else
+            Field(g, "Subclass", DropOptional(subclasses, _c.Subclass, "Choose a subclass", v => { _c.Subclass = v; NormalizeHp(); Save(); }));
         AddTo(Card(g), Tx(ClassSummary()), 0);
         LeftChip(g, _classMore ? "Hide class details" : $"More about {_c.ClassName}", () => { _classMore = !_classMore; Later(Refresh); }, null, Tokens.SpaceS);
         if (_classMore) AddTo(Card(g), Tx(ClassDetails()), 0);
@@ -570,12 +577,56 @@ public class MainActivity : Activity
 
     void BuildScoresPage(LinearLayout g)
     {
-        AddTo(g, Tx("Not sure? Use 15, 14, 13, 12, 10, 8, with the highest in your class's primary ability. Then your background adds +2 and +1, or +1 to three scores.", Tokens.TextLabel, Dim), Tokens.SpaceS);
+        if (_c.BaseScores == null && _c.Scores.All(x => x == DefaultScore))
+        {
+            var bonus = CharacterBuild.BonusOptions(_c);
+            CharacterBuild.Apply(_c, CharacterBuild.Suggested(_c), bonus.Count > 0 ? bonus[0].Bonus : new int[CharacterBuild.StandardArray.Length]);
+            NormalizeHp();
+            Save();
+        }
+        if (_c.BaseScores == null)
+        {
+            AddTo(g, Tx("These scores weren't built with the standard set. Rebuilding replaces them, including any level-up increases.", Tokens.TextBody, Dim), Tokens.SpaceS);
+            foreach (var a in Abilities.All) AddTo(g, KeyVal(a.Name(), _c.Get(a).ToString()), Tokens.SpaceXs);
+            AddTo(g, Chip("Rebuild with the standard set", () =>
+            {
+                var old = (int[])_c.Scores.Clone();
+                Offer("Scores rebuilt.", () => { _c.Scores = old; _c.BaseScores = null; _c.BonusScores = null; });
+                Array.Fill(_c.Scores, DefaultScore);
+                Later(Refresh);
+            }), Tokens.SpaceM);
+            return;
+        }
+
+        AddTo(g, Tx("We've placed the standard numbers to suit your class. To move one, pick it on another ability and the two swap.", Tokens.TextLabel, Dim), Tokens.SpaceS);
+        var options = CharacterBuild.BonusOptions(_c);
+        if (options.Count == 0)
+            AddTo(g, Tx("Choose a background in step 1 to add your bonus.", Tokens.TextBody), Tokens.SpaceM);
+        else
+        {
+            var current = options.FirstOrDefault(o => o.Bonus.SequenceEqual(_c.BonusScores ?? Array.Empty<int>())).Label ?? options[0].Label;
+            Field(g, $"{_c.Background} bonus", Drop(options.Select(o => o.Label).ToList(), current, v =>
+            {
+                CharacterBuild.Apply(_c, _c.BaseScores!, options.First(o => o.Label == v).Bonus);
+                NormalizeHp();
+                Save();
+                Later(Refresh);
+            }));
+        }
+
+        var numbers = CharacterBuild.StandardArray.Select(n => n.ToString()).ToList();
         foreach (var a in Abilities.All)
         {
             var ab = a;
-            string label = $"{ab.Name()} {_c.Get(ab)} gives {Rules.Signed(Rules.AbilityMod(_c.Get(ab)))}\n{AbilityHints[ab]}";
-            AddTo(g, Stepper(label, () => _c.Get(ab), MinScore, MaxScore, v => { _c.Set(ab, v); NormalizeHp(); Save(); }), Tokens.SpaceS);
+            int total = _c.Get(ab);
+            string label = $"{ab.Name()}: {total} gives {Rules.Signed(Rules.AbilityMod(total))}\n{AbilityHints[ab]}";
+            Field(g, label, Drop(numbers, _c.BaseScores[(int)ab].ToString(), v =>
+            {
+                CharacterBuild.Assign(_c, ab, int.Parse(v));
+                NormalizeHp();
+                Save();
+                Later(Refresh);
+            }));
         }
     }
 
@@ -1153,7 +1204,7 @@ public class MainActivity : Activity
         Heading(col, "Spells", Tokens.TextHeadline);
         bool caster = Rules.SpellSaveDc(_c) != null;
         string intro = _allSpells ? "Showing every spell."
-            : caster ? $"Spells a level {_c.Level} {_c.ClassName} can use. Tap one to see what to roll."
+            : caster ? $"Spells a level {_c.Level} {_c.ClassName} can use{(CharacterBuild.IsThirdCaster(_c) ? " (from the Wizard list)" : "")}. Tap one to see what to roll."
             : $"The {_c.ClassName} class has no spellcasting of its own. A species, feat or subclass may still give you spells.";
         AddTo(col, Tx(intro, Tokens.TextBody, Dim), Tokens.SpaceXs);
 
@@ -1190,10 +1241,10 @@ public class MainActivity : Activity
     void RefreshSpells()
     {
         if (_spellRows == null || _spellCount == null) return;
-        int max = Rules.MaxSpellLevel(_c.ClassName, _c.Level);
+        int max = CharacterBuild.MaxSpellLevel(_c);
         var found = _allSpells
             ? GameData.SearchSpells(_spellClass, _spellLevel < 0 ? null : _spellLevel, _spellQuery)
-            : GameData.SearchSpells(_c.ClassName, null, _spellQuery).Where(x => x.Level <= max);
+            : GameData.SearchSpells(CharacterBuild.SpellList(_c), null, _spellQuery).Where(x => x.Level <= max);
         var hits = found.OrderBy(x => x.Level).ThenBy(x => x.Name).ToList();
         _spellCount.Text = hits.Count == 0 ? "No spells match. Clear the search or change the filter."
             : hits.Count > SpellRowLimit ? $"{hits.Count} spells, showing {SpellRowLimit}. Search to narrow."
