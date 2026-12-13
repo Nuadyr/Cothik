@@ -131,10 +131,11 @@ public class RulesTests
     [Fact]
     public void WeaponAttackText()
     {
-        var p = Advisor.WeaponAttack(Fighter(), 0);
-        Assert.Contains("+5 to hit", p.Then);
-        Assert.Contains("1d8", p.Then);
-        Assert.Contains("+3", p.Then);
+        var f = Fighter();
+        var p = Advisor.WeaponAttack(f, f.Weapons[0]);
+        Assert.Contains("+5 to hit", p.Roll);
+        Assert.Contains("1d8", p.Roll);
+        Assert.Contains("+3", p.Roll);
     }
 
     [Fact]
@@ -148,10 +149,11 @@ public class RulesTests
     }
 
     [Fact]
-    public void WeaponAttackWithNoWeaponDoesNotThrow()
+    public void WeaponAttackWithBlankWeaponDoesNotThrow()
     {
-        var p = Advisor.WeaponAttack(new Character(), 3);
-        Assert.Contains("Add a weapon", p.Roll);
+        // A weapon with no name or dice typed in yet must still produce a usable prompt.
+        var p = Advisor.WeaponAttack(new Character(), new Weapon());
+        Assert.Contains("weapon dice", p.Roll);
     }
 
     [Fact]
