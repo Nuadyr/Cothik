@@ -31,7 +31,7 @@ public class LevelUpTests
     public void StepsDependOnClassLevelAndWhatIsAlreadyChosen()
     {
         var f = Make("Fighter");
-        Assert.Equal(new[] { LevelStep.HitPoints }, LevelUp.Steps(f, 2));
+        Assert.Equal(new[] { LevelStep.HitPoints, LevelStep.Features }, LevelUp.Steps(f, 2)); // Action Surge, Tactical Mind
         Assert.Equal(new[] { LevelStep.HitPoints, LevelStep.Subclass }, LevelUp.Steps(f, 3));
         Assert.Equal(new[] { LevelStep.HitPoints, LevelStep.Asi, LevelStep.Subclass }, LevelUp.Steps(f, 4)); // still no subclass
 
