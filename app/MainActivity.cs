@@ -603,29 +603,27 @@ public partial class MainActivity : Activity
             return;
         }
 
-        AddTo(g, Tx("We've placed the standard numbers to suit your class. To move one, pick it on another ability and the two swap.", Tokens.TextLabel, Dim), Tokens.SpaceS);
-        var options = CharacterBuild.BonusOptions(_c);
-        if (options.Count == 0)
-            AddTo(g, Tx("Choose a background in step 1 to add your bonus.", Tokens.TextBody), Tokens.SpaceM);
-        else
+        var labels = new Dictionary<Ability, TextView>();
+        string ScoreLabel(Ability a)
         {
-            var current = options.FirstOrDefault(o => o.Bonus.SequenceEqual(_c.BonusScores ?? Array.Empty<int>())).Label ?? options[0].Label;
-            Field(g, $"{_c.Background} bonus", Drop(options.Select(o => o.Label).ToList(), current, v =>
-            {
-                CharacterBuild.Apply(_c, _c.BaseScores!, options.First(o => o.Label == v).Bonus);
-                NormalizeHp();
-                Save();
-                Later(Refresh);
-            }));
+            int total = _c.Get(a), start = _c.BaseScores![(int)a], bonus = _c.BonusScores?[(int)a] ?? 0;
+            int levels = total - start - bonus;
+            string sum = bonus == 0 && levels == 0 ? $"{total}"
+                : $"{start}{(bonus > 0 ? $" + {bonus} background" : "")}{(levels > 0 ? $" + {levels} from levels" : "")} = {total}";
+            return $"{a.Name()}: {sum}, gives {Rules.Signed(Rules.AbilityMod(total))}\n{AbilityHints[a]}";
         }
 
+        BuildBonusPicker(g, () =>
+        {
+            foreach (var (a, label) in labels) label.Text = ScoreLabel(a);
+        });
+
+        AddTo(g, Tx("We've placed the standard numbers to suit your class. To move one, pick it on another ability and the two swap.", Tokens.TextLabel, Dim), Tokens.SpaceL);
         var numbers = CharacterBuild.StandardArray.Select(n => n.ToString()).ToList();
         foreach (var a in Abilities.All)
         {
             var ab = a;
-            int total = _c.Get(ab);
-            string label = $"{ab.Name()}: {total} gives {Rules.Signed(Rules.AbilityMod(total))}\n{AbilityHints[ab]}";
-            Field(g, label, Drop(numbers, _c.BaseScores[(int)ab].ToString(), v =>
+            labels[ab] = Field(g, ScoreLabel(ab), Drop(numbers, _c.BaseScores[(int)ab].ToString(), v =>
             {
                 CharacterBuild.Assign(_c, ab, int.Parse(v));
                 NormalizeHp();
@@ -633,6 +631,86 @@ public partial class MainActivity : Activity
                 Later(Refresh);
             }));
         }
+    }
+
+    /// <summary>
+    /// The background bonus as visible choices: how to split it, then who gets each part.
+    /// Updates in place, so keyboard and screen reader focus stays on the button just chosen.
+    /// </summary>
+    void BuildBonusPicker(LinearLayout g, Action changed)
+    {
+        var three = CharacterBuild.BonusAbilities(_c);
+        if (three.Length == 0)
+        {
+            AddTo(g, Tx("Choose a background in step 1 to add your bonus.", Tokens.TextBody), Tokens.SpaceM);
+            return;
+        }
+
+        const int SplitChoice = 0, SpreadChoice = 1, Plus2 = 2, Plus1 = 1;
+        int[] Bonus() => _c.BonusScores ?? new int[CharacterBuild.StandardArray.Length];
+        int Holder(int amount) => Array.FindIndex(three, a => Bonus()[(int)a] == amount);
+        bool spread = Holder(Plus2) < 0;
+        bool syncing = false;
+
+        Heading(g, $"{_c.Background} bonus");
+        var mode = RadioChoices(g, "How to split it", new[] { "+2 to one, +1 to another", "+1 to all three" }, spread ? SpreadChoice : SplitChoice);
+
+        var split = Col();
+        AddTo(g, split, 0);
+        var names = three.Select(a => a.Name()).ToArray();
+        var two = RadioChoices(split, "+2 goes to", names, Holder(Plus2), "gets +2");
+        var one = RadioChoices(split, "+1 goes to", names, spread ? -1 : Holder(Plus1), "gets +1");
+        split.Visibility = spread ? ViewStates.Gone : ViewStates.Visible;
+
+        void Use(int[] bonus)
+        {
+            CharacterBuild.Apply(_c, _c.BaseScores!, bonus);
+            NormalizeHp();
+            Save();
+
+            bool nowSpread = Holder(Plus2) < 0;
+            split.Visibility = nowSpread ? ViewStates.Gone : ViewStates.Visible;
+            if (!nowSpread)
+            {
+                syncing = true; // moving the dots ourselves must not count as another choice
+                two.Group.Check(two.Ids[Holder(Plus2)]);
+                one.Group.Check(one.Ids[Holder(Plus1)]);
+                syncing = false;
+            }
+            changed();
+        }
+
+        void Watch((RadioGroup Group, int[] Ids) choice, Action<int> picked) => choice.Group.CheckedChange += (_, e) =>
+        {
+            int i = Array.IndexOf(choice.Ids, e.CheckedId);
+            if (!syncing && i >= 0) picked(i);
+        };
+
+        // Going back to a split starts from the suggested one (the class's main ability gets +2).
+        Watch(mode, i => Use(i == SpreadChoice ? CharacterBuild.SpreadBonus(three) : CharacterBuild.BonusOptions(_c)[0].Bonus));
+        Watch(two, i => Use(CharacterBuild.MoveBonus(Bonus(), three[i], Plus2)));
+        Watch(one, i => Use(CharacterBuild.MoveBonus(Bonus(), three[i], Plus1)));
+    }
+
+    /// <summary>A labelled, stacked set of radio buttons. "spoken" is added to each name for screen readers.</summary>
+    (RadioGroup Group, int[] Ids) RadioChoices(LinearLayout parent, string label, string[] options, int selected, string spoken = "")
+    {
+        AddTo(parent, Tx(label, Tokens.TextLabel, Dim), Tokens.SpaceM);
+        var group = new RadioGroup(this) { Orientation = Orientation.Vertical };
+        var ids = new int[options.Length];
+        for (int i = 0; i < options.Length; i++)
+        {
+            var button = new RadioButton(this) { Text = options[i], Id = View.GenerateViewId() };
+            button.SetTextColor(TextC);
+            button.SetTextSize(ComplexUnitType.Sp, Tokens.TextBody);
+            button.SetMinHeight(Dp(Tokens.TouchTarget));
+            if (spoken.Length > 0) button.ContentDescription = $"{options[i]}, {spoken}";
+            ids[i] = button.Id;
+            group.AddView(button, new RadioGroup.LayoutParams(Match, Wrap));
+        }
+        if (selected >= 0) group.Check(ids[selected]); // before anyone listens
+        AddTo(parent, group, Tokens.SpaceXs);
+        return (group, ids);
     }
 
     CheckBox SkillTick(string skill, Ability ability)
@@ -687,13 +765,14 @@ public partial class MainActivity : Activity
         foreach (var a in Abilities.All) Line(a.Name() + " save", Rules.Signed(Rules.SaveBonus(_c, a)));
     }
 
-    void Field(LinearLayout parent, string label, View input)
+    TextView Field(LinearLayout parent, string label, View input)
     {
         var t = Tx(label, Tokens.TextLabel, Dim);
         input.Id = View.GenerateViewId();
         t.LabelFor = input.Id;
         AddTo(parent, t, Tokens.SpaceM);
         AddTo(parent, input, Tokens.SpaceXs);
+        return t;
     }
 
     CheckBox Tick(string text, bool on, Action<bool> changed)

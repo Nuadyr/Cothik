@@ -63,16 +63,41 @@ public static class CharacterBuild
         var primary = Priority(c)[0];
         foreach (var two in three.OrderByDescending(a => a == primary))
             foreach (var one in three.Where(a => a != two))
-            {
-                var b = new int[StandardArray.Length];
-                b[(int)two] = 2;
-                b[(int)one] = 1;
-                list.Add(($"+2 {two.Name()}, +1 {one.Name()}", b));
-            }
-        var all = new int[StandardArray.Length];
-        foreach (var a in three) all[(int)a] = 1;
-        list.Add(($"+1 {three[0].Name()}, {three[1].Name()} and {three[2].Name()}", all));
+                list.Add(($"+2 {two.Name()}, +1 {one.Name()}", SplitBonus(two, one)));
+        list.Add(($"+1 {three[0].Name()}, {three[1].Name()} and {three[2].Name()}", SpreadBonus(three)));
         return list;
+    }
+
+    /// <summary>The three abilities the background can raise, in sheet order. Empty if no background is chosen.</summary>
+    public static Ability[] BonusAbilities(Character c) =>
+        Backgrounds.TryGetValue(c.Background.Trim(), out var three) ? (Ability[])three.Clone() : Array.Empty<Ability>();
+
+    /// <summary>+2 to one ability and +1 to another.</summary>
+    public static int[] SplitBonus(Ability two, Ability one)
+    {
+        var bonus = new int[StandardArray.Length];
+        bonus[(int)two] = 2;
+        bonus[(int)one] = 1;
+        return bonus;
+    }
+
+    /// <summary>+1 to each of the three background abilities.</summary>
+    public static int[] SpreadBonus(Ability[] three)
+    {
+        var bonus = new int[StandardArray.Length];
+        foreach (var a in three) bonus[(int)a] = 1;
+        return bonus;
+    }
+
+    /// <summary>Gives the +2 or +1 of a split to an ability. If it holds the other one, the two swap.</summary>
+    public static int[] MoveBonus(int[] bonus, Ability to, int amount)
+    {
+        var next = (int[])bonus.Clone();
+        int from = Array.IndexOf(next, amount);
+        if (from < 0) return next;
+        next[from] = next[(int)to];
+        next[(int)to] = amount;
+        return next;
     }
 
     /// <summary>Abilities in suggested order: the class's primary ability, then Constitution, then the rest.</summary>
