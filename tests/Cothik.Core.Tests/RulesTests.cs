@@ -38,6 +38,28 @@ public class RulesTests
     }
 
     [Fact]
+    public void PlayWeaponsComeFromTheChosenKit()
+    {
+        var f = new Character { ClassName = "Fighter" }; // no choice yet = option A
+        var a = Rules.PlayWeapons(f).Select(w => w.Name).ToList();
+        Assert.Equal(new[] { "Greatsword", "Flail", "Javelin" }, a);
+
+        f.StartingKit = "B";
+        var b = Rules.PlayWeapons(f).Select(w => w.Name).ToList();
+        Assert.Equal(new[] { "Scimitar", "Shortsword", "Longbow" }, b);
+
+        f.StartingKit = "C"; // gold instead of gear
+        Assert.Equal(new[] { "Unarmed Strike" }, Rules.PlayWeapons(f).Select(w => w.Name).ToArray());
+
+        var rogue = Rules.PlayWeapons(new Character { ClassName = "Rogue" });
+        Assert.Contains(rogue, w => w.Name == "Dagger" && w.UsesDex);
+        Assert.Equal(rogue.Count, rogue.Select(w => w.Name).Distinct().Count());
+
+        var own = Fighter(); // a hand-added Longsword replaces the kit
+        Assert.Single(Rules.PlayWeapons(own));
+    }
+
+    [Fact]
     public void ProficiencyAndXp()
     {
         int[] levels = { 1, 4, 5, 8, 9, 12, 13, 16, 17, 20 };

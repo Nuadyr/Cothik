@@ -70,7 +70,6 @@ public class MainActivity : Activity
     // (so the buttons never move under the player's thumb) until it is closed or replaced by the next roll.
     RollPrompt? _lastPrompt;
     LinearLayout _resultHost = null!;
-    int _concDamage = 10;
     bool _allSkills;
 
     // "How this is worked out" is collapsed until asked for, and stays open once opened (this session only).
@@ -468,7 +467,7 @@ public class MainActivity : Activity
             case StepSkills:
                 return Status(SkillsPicked() >= SkillsWanted(), $"{SkillsPicked()} of {SkillsWanted()} chosen");
             case StepGear:
-                return Status(_c.Weapons.Count > 0, "Weapons");
+                return Status(_c.Weapons.Count > 0 || _c.StartingKit.Length > 0, "Starting kit and weapons");
             case NotesPage:
                 return "Backstory and reminders";
             default:
@@ -549,8 +548,10 @@ public class MainActivity : Activity
         {
             string oldClass = _c.ClassName;
             int? oldHp = _c.CurrentHp;
-            Offer($"Class is now {v}. HP reset to full.", () => { _c.ClassName = oldClass; _c.CurrentHp = oldHp; });
+            string oldKit = _c.StartingKit;
+            Offer($"Class is now {v}. HP reset to full.", () => { _c.ClassName = oldClass; _c.CurrentHp = oldHp; _c.StartingKit = oldKit; });
             _c.ClassName = v;
+            _c.StartingKit = ""; // each class has its own equipment options
             _c.CurrentHp = null; // new class starts at full HP
             NormalizeHp();
             Save();
@@ -659,8 +660,31 @@ public class MainActivity : Activity
         AddTo(nums, hpRow, Tokens.SpaceS);
     }
 
+    /// <summary>Pick which starting equipment option you took. The Play tab's attack buttons come from it.</summary>
+    void BuildKitChoice(LinearLayout g)
+    {
+        var kits = Rules.StarterKits(_c);
+        if (kits.Count == 0) return;
+        string chosen = Rules.EffectiveKit(_c);
+        AddTo(g, Tx("Which starting equipment did you take?", Tokens.TextTitle, null, true), Tokens.SpaceS);
+        AddTo(g, Tx("Your attack buttons on the Play tab come from this.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+        foreach (var kit in kits)
+        {
+            string letter = kit.Substring(0, 1);
+            var b = Chip(kit, () => { _c.StartingKit = letter; Save(); Later(Refresh); }, chosen == letter);
+            b.Gravity = GravityFlags.Start | GravityFlags.CenterVertical;
+            b.SetPadding(Dp(Tokens.SpaceL), Dp(Tokens.SpaceS), Dp(Tokens.SpaceL), Dp(Tokens.SpaceS));
+            b.ContentDescription = $"Option {letter}" + (chosen == letter ? ", chosen" : "");
+            AddTo(g, b, Tokens.SpaceS);
+        }
+        if (_c.Weapons.Count == 0)
+            AddTo(g, Tx("Bought or found other weapons? Add them below and they replace the ones above.", Tokens.TextLabel, Dim), Tokens.SpaceM);
+        AddTo(g, Tx("Weapons", Tokens.TextTitle, null, true), Tokens.SpaceL);
+    }
+
     void BuildWeapons(LinearLayout g)
     {
+        BuildKitChoice(g);
         for (int i = 0; i < _c.Weapons.Count; i++)
         {
             int idx = i;
@@ -762,20 +786,15 @@ public class MainActivity : Activity
     {
         BuildHp(col);
 
-        // Attack: one button per weapon, to-hit on the button. Spells live on their own tab, one tap away on the bar.
+        // Attack: one button per weapon, to-hit on the button. Works with no setup: until the player adds weapons by hand
+        // it offers the class's starting weapons. Spells live on their own tab, one tap away on the bar.
         SectionLabel(col, "Attack");
-        var attacks = new List<QuickRoll>();
-        for (int i = 0; i < _c.Weapons.Count; i++)
+        Grid(col, Rules.PlayWeapons(_c).Select(w =>
         {
-            int idx = i;
-            var w = _c.Weapons[i];
             int hit = Rules.WeaponAttackBonus(_c, w);
-            attacks.Add(new QuickRoll($"{w.Name} {Rules.Signed(hit)}", $"Attack with {w.Name}, {Rules.Signed(hit)} to hit",
-                () => Show(Advisor.WeaponAttack(_c, idx))));
-        }
-        if (attacks.Count == 0)
-            attacks.Add(new QuickRoll("Add a weapon", "Add a weapon in the Character tab", () => Go(() => { _tab = CharacterTab; _charStep = StepGear; })));
-        Grid(col, attacks, 2);
+            return new QuickRoll($"{w.Name} {Rules.Signed(hit)}", $"Attack with {w.Name}, {Rules.Signed(hit)} to hit",
+                () => Show(Advisor.WeaponAttack(_c, w)));
+        }).ToList(), 2);
 
         SectionLabel(col, "Quick");
         Grid(col, new List<QuickRoll>
@@ -783,15 +802,14 @@ public class MainActivity : Activity
             new($"Initiative {Rules.Signed(Rules.InitiativeBonus(_c))}", "Roll initiative", () => Show(Advisor.Initiative(_c))),
             new("Death save", "Death saving throw", () => Show(Advisor.DeathSave())),
             new("Short rest", "Short rest, spend a Hit Point Die", () => Show(Advisor.ShortRestHitDie(_c))),
-        }, 3);
+            new($"Concentration {Rules.Signed(Rules.SaveBonus(_c, Ability.Con))}", "Concentration check, hurt while concentrating on a spell", () => Show(Advisor.Concentration(_c))),
+        }, 2);
 
         SectionLabel(col, "Saving throws");
         Grid(col, Abilities.All.Select(a => new QuickRoll(
             $"{a.Short()} {Rules.Signed(Rules.SaveBonus(_c, a))}",
             $"{a.Name()} saving throw",
             () => Show(Advisor.SavingThrow(_c, a)))).ToList(), 3);
-
-        BuildConcentrationRow(col);
 
         // Skills: trained ones first (that is what gets rolled); the rest are one tap away.
         var trained = Rules.Skills.Where(s => Rules.HasSkill(_c, s.Name)).Select(s => s.Name).ToList();
@@ -804,25 +822,6 @@ public class MainActivity : Activity
         if (trained.Count > 0)
             LeftChip(col, _allSkills ? "Show only my trained skills" : "Show all skills", () => { _allSkills = !_allSkills; Later(Refresh); }, null, Tokens.SpaceS);
         AddTo(col, Chip($"Passive Perception {Rules.PassivePerception(_c)}", () => Show(Advisor.PassivePerception(_c))), Tokens.SpaceS);
-    }
-
-    /// <summary>The one roll that needs a number from the player: type the damage, tap Check.</summary>
-    void BuildConcentrationRow(LinearLayout col)
-    {
-        SectionLabel(col, "Concentrating on a spell and hurt?");
-        var row = Row();
-        row.SetGravity(GravityFlags.CenterVertical);
-        row.AddView(Tx("Damage taken"), new LinearLayout.LayoutParams(0, Wrap, 1f));
-        var dmg = Edit(_concDamage.ToString(), "Damage", v => { if (int.TryParse(v, out var n)) _concDamage = Math.Clamp(n, 0, 1000); }, number: true);
-        dmg.Gravity = GravityFlags.Center;
-        dmg.SetSelectAllOnFocus(true);
-        var lp = new LinearLayout.LayoutParams(Dp(80), Wrap);
-        lp.SetMargins(Dp(Tokens.SpaceS), 0, Dp(Tokens.SpaceS), 0);
-        row.AddView(dmg, lp);
-        var check = Chip("Check", () => Show(Advisor.Concentration(_c, _concDamage)));
-        check.ContentDescription = "Check concentration";
-        row.AddView(check);
-        AddTo(col, row, Tokens.SpaceXs);
     }
 
     sealed record QuickRoll(string Text, string Description, Action Click);
