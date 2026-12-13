@@ -124,8 +124,7 @@ public class RulesTests
     public void AthleticsCheckText()
     {
         var p = Advisor.SkillCheck(Fighter(), "Athletics");
-        Assert.Contains("+5", p.Then);
-        Assert.Equal("Roll one d20", p.Roll);
+        Assert.Equal("Roll d20 +5", p.Roll);
     }
 
     [Fact]
