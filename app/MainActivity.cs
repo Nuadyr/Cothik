@@ -66,12 +66,10 @@ public class MainActivity : Activity
     bool _classMore;
     bool _otherSkills;
 
-    // Play tab: PageHome is the list of situations; the others are one-level-down pages. A roll result replaces the page.
-    const string PageHome = "", PageAttack = "attack", PageTry = "try", PageHappening = "happening",
-        PageSaves = "saves", PageConcentration = "concentration";
-    string _playPage = PageHome;
+    // Play tab: one flat screen, every roll is one tap. The latest result is pinned above the tab bar
+    // (so the buttons never move under the player's thumb) until it is closed or replaced by the next roll.
     RollPrompt? _lastPrompt;
-    int _concDamage = 10;
+    LinearLayout _resultHost = null!;
     bool _allSkills;
 
     // "How this is worked out" is collapsed until asked for, and stays open once opened (this session only).
@@ -215,6 +213,12 @@ public class MainActivity : Activity
         _content = new FrameLayout(this);
         root.AddView(_content, new LinearLayout.LayoutParams(Match, 0, 1f));
 
+        _resultHost = Col();
+        _resultHost.SetBackgroundColor(Bg);
+        _resultHost.SetPadding(Dp(14), Dp(Tokens.SpaceS), Dp(14), Dp(Tokens.SpaceS));
+        _resultHost.Visibility = ViewStates.Gone;
+        root.AddView(_resultHost, new LinearLayout.LayoutParams(Match, Wrap));
+
         _undoHost = Row();
         _undoHost.SetBackgroundColor(TextC);
         _undoHost.SetGravity(GravityFlags.CenterVertical);
@@ -253,7 +257,41 @@ public class MainActivity : Activity
         }
         _content.AddView(scroll, new FrameLayout.LayoutParams(Match, Match));
         RenderBar();
+        RenderResult();
         RenderUndo();
+    }
+
+    /// <summary>The Play tab's latest roll, pinned above the tab bar. Hidden on every other tab.</summary>
+    void RenderResult()
+    {
+        _resultHost.RemoveAllViews();
+        var p = _tab == PlayTab ? _lastPrompt : null;
+        _resultHost.Visibility = p == null ? ViewStates.Gone : ViewStates.Visible;
+        if (p == null) return;
+
+        var card = RollCardView(p, () => { _lastPrompt = null; Later(Refresh); });
+        if (OperatingSystem.IsAndroidVersionAtLeast(28)) card.AccessibilityPaneTitle = p.Title;
+        // Long answers (death save rules, spell text) scroll inside the panel instead of pushing the buttons off screen.
+        int max = (int)((Resources?.DisplayMetrics?.HeightPixels ?? Dp(800)) * 0.45f);
+        var sv = new MaxHeightScrollView(this, max);
+        sv.AddView(card, new ViewGroup.LayoutParams(Match, Wrap));
+        _resultHost.AddView(sv, new LinearLayout.LayoutParams(Match, Wrap));
+    }
+
+    /// <summary>A ScrollView that grows with its content up to a maximum height.</summary>
+    sealed class MaxHeightScrollView : ScrollView
+    {
+        readonly int _maxHeight;
+
+        public MaxHeightScrollView(Android.Content.Context context, int maxHeight) : base(context) => _maxHeight = maxHeight;
+
+        public MaxHeightScrollView(IntPtr handle, JniHandleOwnership ownership) : base(handle, ownership) { }
+
+        protected override void OnMeasure(int widthMeasureSpec, int heightMeasureSpec)
+        {
+            int limit = Math.Min(_maxHeight, MeasureSpec.GetSize(heightMeasureSpec));
+            base.OnMeasure(widthMeasureSpec, MeasureSpec.MakeMeasureSpec(limit > 0 ? limit : _maxHeight, MeasureSpecMode.AtMost));
+        }
     }
 
     /// <summary>Redraws the current tab and keeps the scroll position.</summary>
@@ -297,7 +335,6 @@ public class MainActivity : Activity
                     break;
                 case PlayTab:
                     _lastPrompt = null;
-                    _playPage = PageHome;
                     break;
                 default:
                     _selectedSpell = null;
@@ -430,7 +467,7 @@ public class MainActivity : Activity
             case StepSkills:
                 return Status(SkillsPicked() >= SkillsWanted(), $"{SkillsPicked()} of {SkillsWanted()} chosen");
             case StepGear:
-                return Status(_c.Weapons.Count > 0, "Weapons");
+                return Status(_c.Weapons.Count > 0 || _c.StartingKit.Length > 0, "Starting kit and weapons");
             case NotesPage:
                 return "Backstory and reminders";
             default:
@@ -511,8 +548,10 @@ public class MainActivity : Activity
         {
             string oldClass = _c.ClassName;
             int? oldHp = _c.CurrentHp;
-            Offer($"Class is now {v}. HP reset to full.", () => { _c.ClassName = oldClass; _c.CurrentHp = oldHp; });
+            string oldKit = _c.StartingKit;
+            Offer($"Class is now {v}. HP reset to full.", () => { _c.ClassName = oldClass; _c.CurrentHp = oldHp; _c.StartingKit = oldKit; });
             _c.ClassName = v;
+            _c.StartingKit = ""; // each class has its own equipment options
             _c.CurrentHp = null; // new class starts at full HP
             NormalizeHp();
             Save();
@@ -603,11 +642,11 @@ public class MainActivity : Activity
         return cb;
     }
 
-    /// <summary>Hit Points live on the Play tab: that is where they change.</summary>
+    /// <summary>Hit Points lead the Play tab: that is where they change.</summary>
     void BuildHp(LinearLayout col)
     {
         var nums = NewCard();
-        AddTo(col, nums, Tokens.SpaceL);
+        AddTo(col, nums, 0);
         AddTo(nums, Tx($"Hit Points {Rules.CurrentHp(_c)} / {Rules.MaxHp(_c)}", Tokens.TextTitle, null, true), 0);
         var hpRow = Row();
         foreach (int delta in new[] { -HpBigStep, -HpSmallStep, HpSmallStep, HpBigStep })
@@ -621,8 +660,31 @@ public class MainActivity : Activity
         AddTo(nums, hpRow, Tokens.SpaceS);
     }
 
+    /// <summary>Pick which starting equipment option you took. The Play tab's attack buttons come from it.</summary>
+    void BuildKitChoice(LinearLayout g)
+    {
+        var kits = Rules.StarterKits(_c);
+        if (kits.Count == 0) return;
+        string chosen = Rules.EffectiveKit(_c);
+        AddTo(g, Tx("Which starting equipment did you take?", Tokens.TextTitle, null, true), Tokens.SpaceS);
+        AddTo(g, Tx("Your attack buttons on the Play tab come from this.", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+        foreach (var kit in kits)
+        {
+            string letter = kit.Substring(0, 1);
+            var b = Chip(kit, () => { _c.StartingKit = letter; Save(); Later(Refresh); }, chosen == letter);
+            b.Gravity = GravityFlags.Start | GravityFlags.CenterVertical;
+            b.SetPadding(Dp(Tokens.SpaceL), Dp(Tokens.SpaceS), Dp(Tokens.SpaceL), Dp(Tokens.SpaceS));
+            b.ContentDescription = $"Option {letter}" + (chosen == letter ? ", chosen" : "");
+            AddTo(g, b, Tokens.SpaceS);
+        }
+        if (_c.Weapons.Count == 0)
+            AddTo(g, Tx("Bought or found other weapons? Add them below and they replace the ones above.", Tokens.TextLabel, Dim), Tokens.SpaceM);
+        AddTo(g, Tx("Weapons", Tokens.TextTitle, null, true), Tokens.SpaceL);
+    }
+
     void BuildWeapons(LinearLayout g)
     {
+        BuildKitChoice(g);
         for (int i = 0; i < _c.Weapons.Count; i++)
         {
             int idx = i;
@@ -716,113 +778,83 @@ public class MainActivity : Activity
     }
 
     // ------------------------------------------------------------------ Play tab
+    //
+    // Used mid-session, with a table waiting. So: one flat screen, no menus. Every roll is ONE tap, the buttons already
+    // show the number, and the answer pins above the tab bar without moving anything.
 
     void BuildPlay(LinearLayout col)
     {
-        if (_lastPrompt != null)
-        {
-            bool fromHome = _playPage == PageHome;
-            BackButton(col, () => Go(() => _lastPrompt = null), fromHome ? "Back to what's happening" : "Back to the choices");
-            AddResult(col, _lastPrompt);
-            if (!fromHome)
-            {
-                var done = Chip("Done", () => Go(() => { _lastPrompt = null; _playPage = PageHome; }));
-                done.ContentDescription = "Done, back to what's happening";
-                AddTo(col, done, Tokens.SpaceM);
-            }
-            return;
-        }
-
-        switch (_playPage)
-        {
-            case PageAttack: BuildAttackPage(col); break;
-            case PageTry: BuildTryPage(col); break;
-            case PageHappening: BuildHappeningPage(col); break;
-            case PageSaves: BuildSavesPage(col); break;
-            case PageConcentration: BuildConcentrationPage(col); break;
-            default: BuildPlayHome(col); break;
-        }
-    }
-
-    void BuildPlayHome(LinearLayout col)
-    {
-        Heading(col, "What's happening?", Tokens.TextHeadline);
-        AddTo(col, Tx("Pick one. Cothik tells you which dice to roll.", Tokens.TextBody, Dim), Tokens.SpaceXs);
-        Nav(col, "I'm attacking", "Weapon or spell", () => Go(() => _playPage = PageAttack), Tokens.SpaceM);
-        Nav(col, "I'm trying something", "Sneak, search, persuade", () => Go(() => _playPage = PageTry));
-        Nav(col, "Something is happening to me", "Traps, spells, damage", () => Go(() => _playPage = PageHappening));
-        Nav(col, "A fight is starting", "Roll initiative", () => Show(Advisor.Initiative(_c)), Tokens.SpaceS, false);
-        Nav(col, "We're taking a short rest", "Spend a Hit Die", () => Show(Advisor.ShortRestHitDie(_c)), Tokens.SpaceS, false);
         BuildHp(col);
-    }
 
-    void PlayPageTop(LinearLayout col, string title, string back, string? subtitle = null)
-    {
-        BackButton(col, () => Go(() => _playPage = back), back == PageHome ? "Back to what's happening" : "Back to something is happening to me");
-        Heading(col, title, Tokens.TextHeadline);
-        if (subtitle != null) AddTo(col, Tx(subtitle, Tokens.TextBody, Dim), Tokens.SpaceXs);
-    }
-
-    void BuildAttackPage(LinearLayout col)
-    {
-        PlayPageTop(col, "I'm attacking", PageHome);
-        for (int i = 0; i < _c.Weapons.Count; i++)
+        // Attack: one button per weapon, to-hit on the button. Works with no setup: until the player adds weapons by hand
+        // it offers the class's starting weapons. Spells live on their own tab, one tap away on the bar.
+        SectionLabel(col, "Attack");
+        Grid(col, Rules.PlayWeapons(_c).Select(w =>
         {
-            int idx = i;
-            Option(col, _c.Weapons[i].Name, () => Show(Advisor.WeaponAttack(_c, idx)));
-        }
-        if (_c.Weapons.Count == 0) Option(col, "Add a weapon first", () => Go(() => { _tab = CharacterTab; _charStep = StepGear; }));
-        Option(col, "Cast a spell", () => Go(() => _tab = SpellsTab));
-    }
+            int hit = Rules.WeaponAttackBonus(_c, w);
+            return new QuickRoll($"{w.Name} {Rules.Signed(hit)}", $"Attack with {w.Name}, {Rules.Signed(hit)} to hit",
+                () => Show(Advisor.WeaponAttack(_c, w)));
+        }).ToList(), 2);
 
-    /// <summary>Trained skills first (a few buttons); the full list is one tap away.</summary>
-    void BuildTryPage(LinearLayout col)
-    {
-        var trained = Rules.Skills.Where(s => Rules.HasSkill(_c, s.Name)).ToList();
+        SectionLabel(col, "Quick");
+        Grid(col, new List<QuickRoll>
+        {
+            new($"Initiative {Rules.Signed(Rules.InitiativeBonus(_c))}", "Roll initiative", () => Show(Advisor.Initiative(_c))),
+            new("Death save", "Death saving throw", () => Show(Advisor.DeathSave())),
+            new("Short rest", "Short rest, spend a Hit Point Die", () => Show(Advisor.ShortRestHitDie(_c))),
+            new($"Concentration {Rules.Signed(Rules.SaveBonus(_c, Ability.Con))}", "Concentration check, hurt while concentrating on a spell", () => Show(Advisor.Concentration(_c))),
+        }, 2);
+
+        SectionLabel(col, "Saving throws");
+        Grid(col, Abilities.All.Select(a => new QuickRoll(
+            $"{a.Short()} {Rules.Signed(Rules.SaveBonus(_c, a))}",
+            $"{a.Name()} saving throw",
+            () => Show(Advisor.SavingThrow(_c, a)))).ToList(), 3);
+
+        // Skills: trained ones first (that is what gets rolled); the rest are one tap away.
+        var trained = Rules.Skills.Where(s => Rules.HasSkill(_c, s.Name)).Select(s => s.Name).ToList();
         bool all = _allSkills || trained.Count == 0;
-        PlayPageTop(col, "I'm trying something", PageHome, all ? "Pick what you're trying to do." : "Your trained skills first.");
-        foreach (var (name, _) in all ? Rules.Skills.ToList() : trained)
-        {
-            string skill = name;
-            string hint = SkillHints.GetValueOrDefault(skill, skill);
-            Option(col, $"{hint} ({skill}) {Rules.Signed(Rules.SkillBonus(_c, skill))}", () => Show(Advisor.SkillCheck(_c, skill)));
-        }
+        SectionLabel(col, all ? "All skills" : "Your trained skills");
+        Grid(col, (all ? Rules.Skills.Select(s => s.Name).ToList() : trained).Select(skill => new QuickRoll(
+            $"{skill} {Rules.Signed(Rules.SkillBonus(_c, skill))}",
+            $"{skill} check, {SkillHints.GetValueOrDefault(skill, skill)}",
+            () => Show(Advisor.SkillCheck(_c, skill)))).ToList(), 2);
         if (trained.Count > 0)
             LeftChip(col, _allSkills ? "Show only my trained skills" : "Show all skills", () => { _allSkills = !_allSkills; Later(Refresh); }, null, Tokens.SpaceS);
-        Option(col, "Notice without looking (Passive Perception)", () => Show(Advisor.PassivePerception(_c)));
+        AddTo(col, Chip($"Passive Perception {Rules.PassivePerception(_c)}", () => Show(Advisor.PassivePerception(_c))), Tokens.SpaceS);
     }
 
-    void BuildHappeningPage(LinearLayout col)
+    sealed record QuickRoll(string Text, string Description, Action Click);
+
+    void SectionLabel(LinearLayout parent, string text)
     {
-        PlayPageTop(col, "Something is happening to me", PageHome);
-        Nav(col, "I have to make a saving throw", "The DM tells you which one", () => Go(() => _playPage = PageSaves), Tokens.SpaceM);
-        Nav(col, "I'm hurt while concentrating", "Does your spell hold?", () => Go(() => _playPage = PageConcentration));
-        Nav(col, "I'm at 0 Hit Points", "Death saving throw", () => Show(Advisor.DeathSave()), Tokens.SpaceS, false);
+        var t = Tx(text, Tokens.TextLabel, Dim, true);
+        if (OperatingSystem.IsAndroidVersionAtLeast(28)) t.AccessibilityHeading = true;
+        AddTo(parent, t, Tokens.SpaceL);
     }
 
-    void BuildSavesPage(LinearLayout col)
+    /// <summary>Equal-width buttons, <paramref name="cols"/> per row. Short rows are padded so widths stay the same.</summary>
+    void Grid(LinearLayout parent, List<QuickRoll> items, int cols)
     {
-        PlayPageTop(col, "Which saving throw?", PageHappening, "The DM asks for a saving throw.");
-        foreach (var a in Abilities.All)
+        for (int i = 0; i < items.Count; i += cols)
         {
-            var ab = a;
-            Option(col, ab.Name() + " save", () => Show(Advisor.SavingThrow(_c, ab)));
+            var row = Row();
+            for (int j = 0; j < cols; j++)
+            {
+                if (i + j >= items.Count) { AddW(row, new View(this)); continue; }
+                var item = items[i + j];
+                var b = Chip(item.Text, item.Click);
+                b.ContentDescription = item.Description;
+                AddW(row, b);
+            }
+            AddTo(parent, row, Tokens.SpaceS);
         }
     }
-
-    void BuildConcentrationPage(LinearLayout col)
-    {
-        PlayPageTop(col, "Concentration", PageHappening, "Hurt while concentrating on a spell? Enter the damage you took.");
-        Field(col, "Damage taken", Edit(_concDamage.ToString(), "Damage", v => { if (int.TryParse(v, out var n)) _concDamage = Math.Clamp(n, 0, 1000); }, number: true));
-        Option(col, "Check concentration", () => Show(Advisor.Concentration(_c, _concDamage)));
-    }
-
-    void Option(LinearLayout parent, string text, Action onClick) => AddTo(parent, Chip(text, onClick), Tokens.SpaceS);
 
     void Show(RollPrompt p)
     {
         _lastPrompt = p;
-        Later(Render);
+        Later(Refresh);
     }
 
     /// <summary>The answer on its own: the dice, the sum, and an optional "how this is worked out".</summary>
@@ -834,11 +866,24 @@ public class MainActivity : Activity
         AddTo(col, card, Tokens.SpaceM);
     }
 
-    LinearLayout RollCardView(RollPrompt p)
+    LinearLayout RollCardView(RollPrompt p, Action? onClose = null)
     {
         var card = NewCard();
-        AddTo(card, Tx(p.Title, Tokens.TextTitle, Accent, true), 0);
-        AddTo(card, Tx(p.Roll, Tokens.TextRoll, null, true), 8);
+        if (onClose == null)
+        {
+            AddTo(card, Tx(p.Title, Tokens.TextTitle, Accent, true), 0);
+        }
+        else
+        {
+            var head = Row();
+            head.SetGravity(GravityFlags.CenterVertical);
+            head.AddView(Tx(p.Title, Tokens.TextTitle, Accent, true), new LinearLayout.LayoutParams(0, Wrap, 1f));
+            var close = Chip("Close", onClose);
+            close.ContentDescription = "Close this result";
+            head.AddView(close);
+            AddTo(card, head, 0);
+        }
+        AddTo(card, Tx(p.Roll, Tokens.TextRoll, null, true), onClose == null ? 8 : 0);
         AddTo(card, Tx(p.Then, Tokens.TextBody), 8);
         bool hasMore = p.Breakdown.Length > 0 || p.Tips.Count > 0 || p.Reference.Length > 0;
         if (!hasMore) return card;
