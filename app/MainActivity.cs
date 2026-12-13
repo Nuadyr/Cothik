@@ -25,7 +25,7 @@ namespace Cothik.App;
     Exported = true,
     Theme = "@style/Theme.Cothik",
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.KeyboardHidden | ConfigChanges.ScreenLayout)]
-public class MainActivity : Activity
+public partial class MainActivity : Activity
 {
     const int Match = -1;
     const int Wrap = -2;
@@ -254,7 +254,7 @@ public class MainActivity : Activity
         {
             case 0: BuildCharacter(col); break;
             case 1: BuildPlay(col); break;
-            default: BuildSpells(col); break;
+            default: BuildSpellbook(col); break;
         }
         _content.AddView(scroll, new FrameLayout.LayoutParams(Match, Match));
         RenderBar();
@@ -1066,6 +1066,13 @@ public class MainActivity : Activity
     void BuildPlay(LinearLayout col)
     {
         BuildHp(col);
+        if (Fight.Active) { BuildBattle(col); return; }
+        AddTo(col, Chip("Start a battle", () => Event("Roll initiative, then tap It's my turn when you're up.", f =>
+        {
+            Battle.StartTurn(f);
+            f.Active = true;
+            _fightPrompt = Advisor.Initiative(_c);
+        }), true), Tokens.SpaceM);
         if (LevelUp.Pending(_c))
         {
             var up = Chip($"Level up available: level {_c.Level + 1}", StartLevelUp, true);
@@ -1189,104 +1196,6 @@ public class MainActivity : Activity
 
     // ------------------------------------------------------------------ Spells tab
 
-    const int SpellRowLimit = 100;
-    bool _allSpells;
-
-    void BuildSpells(LinearLayout col)
-    {
-        if (_selectedSpell != null)
-        {
-            BackButton(col, () => Later(CloseSpell), "Back to the spell list");
-            AddResult(col, Advisor.SpellPrompt(_c, _selectedSpell));
-            return;
-        }
-
-        Heading(col, "Spells", Tokens.TextHeadline);
-        bool caster = Rules.SpellSaveDc(_c) != null;
-        string intro = _allSpells ? "Showing every spell."
-            : caster ? $"Spells a level {_c.Level} {_c.ClassName} can use{(CharacterBuild.IsThirdCaster(_c) ? " (from the Wizard list)" : "")}. Tap one to see what to roll."
-            : $"The {_c.ClassName} class has no spellcasting of its own. A species, feat or subclass may still give you spells.";
-        AddTo(col, Tx(intro, Tokens.TextBody, Dim), Tokens.SpaceXs);
-
-        LeftChip(col, _allSpells ? "Show my class only" : "Show all spells", () => { _allSpells = !_allSpells; Later(Refresh); }, null, Tokens.SpaceM);
-        if (!caster && !_allSpells) return;
-
-        if (_allSpells)
-        {
-            var classes = new List<string> { "All", "Bard", "Cleric", "Druid", "Paladin", "Ranger", "Sorcerer", "Warlock", "Wizard" };
-            var levels = new List<string> { "Any level", "Cantrip", "1", "2", "3", "4", "5", "6", "7", "8", "9" };
-            string current = _spellLevel < 0 ? levels[0] : _spellLevel == 0 ? levels[1] : _spellLevel.ToString();
-            var left = Col();
-            Field(left, "Class", Drop(classes, _spellClass, v => { _spellClass = v; RefreshSpells(); }));
-            var right = Col();
-            Field(right, "Spell level", Drop(levels, current, v =>
-            {
-                _spellLevel = v == "Any level" ? -1 : v == "Cantrip" ? 0 : int.Parse(v);
-                RefreshSpells();
-            }));
-            var filters = Row();
-            AddW(filters, left);
-            AddW(filters, right);
-            AddTo(col, filters, 0);
-        }
-
-        Field(col, "Search by name", Edit(_spellQuery, "For example, light", v => { _spellQuery = v; RefreshSpells(); }));
-        _spellCount = Tx("", Tokens.TextLabel, Dim);
-        AddTo(col, _spellCount, Tokens.SpaceS);
-        _spellRows = Col();
-        AddTo(col, _spellRows, 0);
-        RefreshSpells();
-    }
-
-    void RefreshSpells()
-    {
-        if (_spellRows == null || _spellCount == null) return;
-        int max = CharacterBuild.MaxSpellLevel(_c);
-        var found = _allSpells
-            ? GameData.SearchSpells(_spellClass, _spellLevel < 0 ? null : _spellLevel, _spellQuery)
-            : GameData.SearchSpells(CharacterBuild.SpellList(_c), null, _spellQuery).Where(x => x.Level <= max);
-        var hits = found.OrderBy(x => x.Level).ThenBy(x => x.Name).ToList();
-        _spellCount.Text = hits.Count == 0 ? "No spells match. Clear the search or change the filter."
-            : hits.Count > SpellRowLimit ? $"{hits.Count} spells, showing {SpellRowLimit}. Search to narrow."
-            : $"{hits.Count} spells";
-        _spellRows.RemoveAllViews();
-        int shown = -1;
-        foreach (var sp in hits.Take(SpellRowLimit))
-        {
-            var spell = sp;
-            if (spell.Level != shown)
-            {
-                shown = spell.Level;
-                Heading(_spellRows, shown == 0 ? "Cantrips: cast as often as you like" : $"Level {shown}: usually uses a spell slot");
-            }
-            var card = NewCard();
-            // The list only needs enough to choose by; school, range and page are on the spell's own page.
-            string detail = $"{spell.CastingTime}{(spell.Concentration ? ", needs concentration" : "")}";
-            AddTo(card, Tx(spell.Name + (spell.NameUncertain ? " (name unverified)" : ""), Tokens.TextBody, null, true), 0);
-            AddTo(card, Tx(detail, Tokens.TextLabel, Dim), Tokens.SpaceXs);
-            card.Clickable = true;
-            card.Focusable = true;
-            card.Click += (_, _) => ShowSpell(spell);
-            AddTo(_spellRows, card, Tokens.SpaceS);
-        }
-    }
-
-    void ShowSpell(SpellInfo sp)
-    {
-        _spellListY = _scroll?.ScrollY ?? 0;
-        _selectedSpell = sp;
-        Later(Render);
-    }
-
-    /// <summary>Back to the list exactly where the player left it.</summary>
-    void CloseSpell()
-    {
-        _selectedSpell = null;
-        Render();
-        int y = _spellListY;
-        var s = _scroll;
-        s?.Post(() => s.ScrollTo(0, y));
-    }
 
     // ------------------------------------------------------------------ view helpers
 
