@@ -1,0 +1,3 @@
+Delete these from the repo (duplicates and leftovers):
+Cothik.Core.Tests/RulesTests.cs      (identical copy of tests/Cothik.Core.Tests/RulesTests.cs)
+Cothik.Core.Tests/                   (the folder, once it is empty)

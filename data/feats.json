@@ -3,456 +3,670 @@
   "name": "Alert",
   "category": "Origin",
   "prerequisite": null,
-  "page": 200
+  "page": 200,
+  "effects": {
+   "initiative_pb": true
+  }
  },
  {
   "name": "Crafter",
   "category": "Origin",
   "prerequisite": null,
-  "page": 200
+  "page": 200,
+  "effects": {}
  },
  {
   "name": "Healer",
   "category": "Origin",
   "prerequisite": null,
-  "page": 201
+  "page": 201,
+  "effects": {}
  },
  {
   "name": "Lucky",
   "category": "Origin",
   "prerequisite": null,
-  "page": 201
+  "page": 201,
+  "effects": {
+   "resources": [
+    {
+     "name": "Luck Points",
+     "uses": "pb",
+     "refresh": "long"
+    }
+   ]
+  }
  },
  {
   "name": "Magic Initiate",
   "category": "Origin",
   "prerequisite": null,
-  "page": 201
+  "page": 201,
+  "effects": {}
  },
  {
   "name": "Musician",
   "category": "Origin",
   "prerequisite": null,
-  "page": 201
+  "page": 201,
+  "effects": {}
  },
  {
   "name": "Savage Attacker",
   "category": "Origin",
   "prerequisite": null,
-  "page": 201
+  "page": 201,
+  "effects": {
+   "tip": "Once per turn, roll a weapon's damage dice twice and use either result."
+  }
  },
  {
   "name": "Skilled",
   "category": "Origin",
   "prerequisite": null,
-  "page": 201
+  "page": 201,
+  "effects": {
+   "extra_skills": 3
+  }
  },
  {
   "name": "Tavern Brawler",
   "category": "Origin",
   "prerequisite": null,
-  "page": 202
+  "page": 202,
+  "effects": {}
  },
  {
   "name": "Tough",
   "category": "Origin",
   "prerequisite": null,
-  "page": 202
+  "page": 202,
+  "effects": {
+   "hp_per_level": 2
+  }
  },
  {
   "name": "Ability Score Improvement",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 202
+  "page": 202,
+  "effects": {
+   "asi_points": 2
+  }
  },
  {
   "name": "Actor",
   "category": "General",
   "prerequisite": "Level 4+, Charisma 13+",
-  "page": 202
+  "page": 202,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Athlete",
   "category": "General",
   "prerequisite": "Level 4+, Strength or Dexterity 13+",
-  "page": 202
+  "page": 202,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Charger",
   "category": "General",
   "prerequisite": "Level 4+, Strength or Dexterity 13+",
-  "page": 202
+  "page": 202,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Chef",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 202
+  "page": 202,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Crossbow Expert",
   "category": "General",
   "prerequisite": "Level 4+, Dexterity 13+",
-  "page": 203
+  "page": 203,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Crusher",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 203
+  "page": 203,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Defensive Duelist",
   "category": "General",
   "prerequisite": "Level 4+, Dexterity 13+",
-  "page": 203
+  "page": 203,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Dual Wielder",
   "category": "General",
   "prerequisite": "Level 4+, Strength or Dexterity 13+",
-  "page": 203
+  "page": 203,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Durable",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 203
+  "page": 203,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Elemental Adept",
   "category": "General",
   "prerequisite": "Level 4+, Spellcasting or Pact Magic Feature",
-  "page": 203
+  "page": 203,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Fey-Touched",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 204
+  "page": 204,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Grappler",
   "category": "General",
   "prerequisite": "Level 4+, Strength or Dexterity 13+",
-  "page": 204
+  "page": 204,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Great Weapon Master",
   "category": "General",
   "prerequisite": "Level 4+, Strength 13+",
-  "page": 204
+  "page": 204,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Heavily Armored",
   "category": "General",
   "prerequisite": "Level 4+, Medium Armor Training",
-  "page": 204
+  "page": 204,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Heavy Armor Master",
   "category": "General",
   "prerequisite": "Level 4+, Heavy Armor Training",
-  "page": 204
+  "page": 204,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Inspiring Leader",
   "category": "General",
   "prerequisite": "Level 4+, Wisdom or Charisma 13+",
-  "page": 204
+  "page": 204,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Keen Mind",
   "category": "General",
   "prerequisite": "Level 4+, Intelligence 13+",
-  "page": 205
+  "page": 205,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Lightly Armored",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 205
+  "page": 205,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Mage Slayer",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 205
+  "page": 205,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Martial Weapon Training",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 205
+  "page": 205,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Medium Armor Master",
   "category": "General",
   "prerequisite": "Level 4+, Medium Armor Training",
-  "page": 205
+  "page": 205,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Moderately Armored",
   "category": "General",
   "prerequisite": "Level 4+, Light Armor Training",
-  "page": 205
+  "page": 205,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Mounted Combatant",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 205
+  "page": 205,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Observant",
   "category": "General",
   "prerequisite": "Level 4+, Intelligence or Wisdom 13+",
-  "page": 205
+  "page": 205,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Piercer",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 206
+  "page": 206,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Poisoner",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 206
+  "page": 206,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Polearm Master",
   "category": "General",
   "prerequisite": "Level 4+, Strength or Dexterity 13+",
-  "page": 206
+  "page": 206,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Resilient",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 206
+  "page": 206,
+  "effects": {
+   "save_choice": true,
+   "asi_any": true
+  }
  },
  {
   "name": "Ritual Caster",
   "category": "General",
   "prerequisite": "Level 4+, Intelligence, Wisdom, or Charisma 13+",
-  "page": 206
+  "page": 206,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Sentinel",
   "category": "General",
   "prerequisite": "Level 4+, Strength or Dexterity 13+",
-  "page": 207
+  "page": 207,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Shadow-Touched",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 207
+  "page": 207,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Sharpshooter",
   "category": "General",
   "prerequisite": "Level 4+, Dexterity 13+",
-  "page": 207
+  "page": 207,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Shield Master",
   "category": "General",
   "prerequisite": "Level 4+, Shield Training",
-  "page": 207
+  "page": 207,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Skill Expert",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 207
+  "page": 207,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Skulker",
   "category": "General",
   "prerequisite": "Level 4+, Dexterity 13+",
-  "page": 208
+  "page": 208,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Slasher",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 208
+  "page": 208,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Speedy",
   "category": "General",
   "prerequisite": "Level 4+, Dexterity or Constitution 13+",
-  "page": 208
+  "page": 208,
+  "effects": {
+   "speed": 10,
+   "asi_any": true
+  }
  },
  {
   "name": "Spell Sniper",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 208
+  "page": 208,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Telekinetic",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 208
+  "page": 208,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Telepathic",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 208
+  "page": 208,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Weapon Master",
   "category": "General",
   "prerequisite": "Level 4+",
-  "page": 209
+  "page": 209,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Archery",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 209
+  "page": 209,
+  "effects": {
+   "ranged_attack": 2
+  }
  },
  {
   "name": "Blessed Warrior",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 209
+  "page": 209,
+  "effects": {}
  },
  {
   "name": "Blind Fighting",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 209
+  "page": 209,
+  "effects": {}
  },
  {
   "name": "Defense",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 209
+  "page": 209,
+  "effects": {
+   "ac_with_armor": 1
+  }
  },
  {
   "name": "Druidic Warrior",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 209
+  "page": 209,
+  "effects": {}
  },
  {
   "name": "Dueling",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 209
+  "page": 209,
+  "effects": {
+   "one_hand_damage": 2
+  }
  },
  {
   "name": "Great Weapon Fighting",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 209
+  "page": 209,
+  "effects": {
+   "tip": "Two-handed melee damage dice that show a 1 or 2 count as 3."
+  }
  },
  {
   "name": "Interception",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 209
+  "page": 209,
+  "effects": {}
  },
  {
   "name": "Protection",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 209
+  "page": 209,
+  "effects": {}
  },
  {
   "name": "Thrown Weapon Fighting",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 210
+  "page": 210,
+  "effects": {
+   "thrown_damage": 2
+  }
  },
  {
   "name": "Two-Weapon Fighting",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 210
+  "page": 210,
+  "effects": {
+   "tip": "Add your ability modifier to the damage of the extra Light weapon attack."
+  }
  },
  {
   "name": "Unarmed Fighting",
   "category": "Fighting Style",
   "prerequisite": "Fighting Style Feature",
-  "page": 210
+  "page": 210,
+  "effects": {}
  },
  {
   "name": "Boon of Combat Prowess",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 210
+  "page": 210,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of Dimensional Travel",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 210
+  "page": 210,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of Energy Resistance",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 210
+  "page": 210,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of Fate",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 210
+  "page": 210,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of Fortitude",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 210
+  "page": 210,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of Irresistible Offense",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 211
+  "page": 211,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of Recovery",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 211
+  "page": 211,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of Skill",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 211
+  "page": 211,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of Speed",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 211
+  "page": 211,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of Spell Recall",
   "category": "Epic Boon",
   "prerequisite": "Level 19+, Spellcasting Feature",
-  "page": 211
+  "page": 211,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of the Night Spirit",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 211
+  "page": 211,
+  "effects": {
+   "asi_any": true
+  }
  },
  {
   "name": "Boon of Truesight",
   "category": "Epic Boon",
   "prerequisite": "Level 19+",
-  "page": 211
+  "page": 211,
+  "effects": {
+   "asi_any": true
+  }
  }
 ]

@@ -36,6 +36,55 @@ def check_types(kind, row, keys):
             err(f"{kind} {label}: '{k}' should be {t.__name__}, got {type(row[k]).__name__}")
 
 
+def check_play_data(classes, spells):
+    """progression.json, equipment.json, feature summaries, species and feat effects, spell hints."""
+    prog = json.loads((DATA / "progression.json").read_text(encoding="utf-8"))
+    equip = json.loads((DATA / "equipment.json").read_text(encoding="utf-8"))
+    species = json.loads((DATA / "species.json").read_text(encoding="utf-8"))
+    feats = json.loads((DATA / "feats.json").read_text(encoding="utf-8"))
+    for k in classes:
+        rows = prog.get(k["name"])
+        if not rows or len(rows) != 20:
+            err(f"progression: {k['name']} needs 20 level rows")
+            continue
+        for i, r in enumerate(rows, start=1):
+            if len(r.get("slots", [])) != 9:
+                err(f"progression: {k['name']} level {i} needs 9 slot counts")
+        for f in k.get("features", []):
+            if not f.get("summary"):
+                err(f"class {k['name']}: feature '{f['name']}' has no summary")
+        for sub, feats_ in (k.get("subclass_features") or {}).items():
+            if sub not in k.get("subclasses", []):
+                err(f"class {k['name']}: subclass features for unknown subclass '{sub}'")
+            for f in feats_:
+                if not (1 <= f.get("level", 0) <= 20 and f.get("name") and f.get("summary")):
+                    err(f"class {k['name']} {sub}: bad subclass feature {f}")
+    for t in ("Eldritch Knight", "Arcane Trickster"):
+        if t not in prog or len(prog[t]) != 20:
+            err(f"progression: {t} needs 20 level rows")
+    if len(equip.get("weapons", [])) != 36:
+        err(f"equipment: expected 36 weapons, found {len(equip.get('weapons', []))}")
+    if len(equip.get("armor", [])) != 13:
+        err(f"equipment: expected 13 armour entries, found {len(equip.get('armor', []))}")
+    for w in equip.get("weapons", []):
+        if not (w.get("dice") and w.get("mastery") and w.get("damage_type")):
+            err(f"equipment: weapon {w.get('name')} is missing dice, mastery or damage type")
+    for sp in species:
+        if "effects" not in sp or "resources" not in sp:
+            err(f"species {sp.get('name')}: missing effects or resources")
+        for r in sp.get("resources", []):
+            if r.get("refresh") not in ("long", "short", "short1") or not isinstance(r.get("uses"), str):
+                err(f"species {sp.get('name')}: bad resource {r}")
+    for f in feats:
+        if "effects" not in f:
+            err(f"feat {f.get('name')}: missing effects")
+    for sp in spells:
+        if sp.get("healing") is not None and not isinstance(sp["healing"], str):
+            err(f"spell {sp.get('name')}: healing must be a string")
+        if sp.get("level") == 0 and sp.get("damage") and not (sp.get("cantrip_scaling") or sp.get("beams")):
+            err(f"spell {sp.get('name')}: damaging cantrip without scaling")
+
+
 def check_extra():
     """Backgrounds, feats, species and the optional class features/subclasses."""
     bgs = json.loads((DATA / "backgrounds.json").read_text(encoding="utf-8"))
@@ -139,6 +188,7 @@ def main():
         seen[key] = True
 
     extra = check_extra()
+    check_play_data(classes, spells)
 
     if errors:
         print(f"{len(errors)} problem(s):")

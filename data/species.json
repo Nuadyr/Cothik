@@ -11,15 +11,34 @@
    "Light Bearer",
    "Celestial Revelation"
   ],
-  "options": {
-   "celestial_revelation": [
+  "page": 186,
+  "creature_type": "Humanoid",
+  "effects": {
+   "resistances": [
+    "Necrotic",
+    "Radiant"
+   ]
+  },
+  "choice": {
+   "label": "Celestial Revelation (level 3)",
+   "options": [
     "Heavenly Wings",
     "Inner Radiance",
     "Necrotic Shroud"
    ]
   },
-  "page": 186,
-  "creature_type": "Humanoid"
+  "resources": [
+   {
+    "name": "Healing Hands",
+    "uses": "1",
+    "refresh": "long"
+   },
+   {
+    "name": "Celestial Revelation",
+    "uses": "1",
+    "refresh": "long"
+   }
+  ]
  },
  {
   "name": "Dragonborn",
@@ -33,8 +52,24 @@
    "Darkvision",
    "Draconic Flight"
   ],
-  "options": {
-   "draconic_ancestry": {
+  "page": 187,
+  "creature_type": "Humanoid",
+  "effects": {},
+  "choice": {
+   "label": "Draconic ancestry",
+   "options": [
+    "Black",
+    "Blue",
+    "Brass",
+    "Bronze",
+    "Copper",
+    "Gold",
+    "Green",
+    "Red",
+    "Silver",
+    "White"
+   ],
+   "resistance": {
     "Black": "Acid",
     "Blue": "Lightning",
     "Brass": "Fire",
@@ -47,8 +82,13 @@
     "White": "Cold"
    }
   },
-  "page": 187,
-  "creature_type": "Humanoid"
+  "resources": [
+   {
+    "name": "Breath Weapon",
+    "uses": "pb",
+    "refresh": "long"
+   }
+  ]
  },
  {
   "name": "Dwarf",
@@ -61,9 +101,15 @@
    "Dwarven Toughness",
    "Stonecunning"
   ],
-  "options": {},
   "page": 188,
-  "creature_type": "Humanoid"
+  "creature_type": "Humanoid",
+  "effects": {
+   "hp_per_level": 1,
+   "resistances": [
+    "Poison"
+   ]
+  },
+  "resources": []
  },
  {
   "name": "Elf",
@@ -77,15 +123,30 @@
    "Keen Senses",
    "Trance"
   ],
-  "options": {
-   "elven_lineage": [
+  "page": 190,
+  "creature_type": "Humanoid",
+  "effects": {
+   "skill_options": [
+    "Insight",
+    "Perception",
+    "Survival"
+   ]
+  },
+  "choice": {
+   "label": "Elven lineage",
+   "options": [
     "Drow",
     "High Elf",
     "Wood Elf"
-   ]
+   ],
+   "speed": {
+    "Wood Elf": 35
+   },
+   "darkvision": {
+    "Drow": 120
+   }
   },
-  "page": 190,
-  "creature_type": "Humanoid"
+  "resources": []
  },
  {
   "name": "Gnome",
@@ -97,14 +158,17 @@
    "Gnomish Cunning",
    "Gnomish Lineage"
   ],
-  "options": {
-   "gnomish_lineage": [
+  "page": 191,
+  "creature_type": "Humanoid",
+  "effects": {},
+  "choice": {
+   "label": "Gnomish lineage",
+   "options": [
     "Forest Gnome",
     "Rock Gnome"
    ]
   },
-  "page": 191,
-  "creature_type": "Humanoid"
+  "resources": []
  },
  {
   "name": "Goliath",
@@ -116,8 +180,12 @@
    "Large Form",
    "Powerful Build"
   ],
-  "options": {
-   "giant_ancestry": [
+  "page": 192,
+  "creature_type": "Humanoid",
+  "effects": {},
+  "choice": {
+   "label": "Giant ancestry",
+   "options": [
     "Cloud's Jaunt (Cloud Giant)",
     "Fire's Burn (Fire Giant)",
     "Frost's Chill (Frost Giant)",
@@ -126,8 +194,13 @@
     "Storm's Thunder (Storm Giant)"
    ]
   },
-  "page": 192,
-  "creature_type": "Humanoid"
+  "resources": [
+   {
+    "name": "Giant Ancestry power",
+    "uses": "pb",
+    "refresh": "long"
+   }
+  ]
  },
  {
   "name": "Halfling",
@@ -140,9 +213,10 @@
    "Luck",
    "Naturally Stealthy"
   ],
-  "options": {},
   "page": 193,
-  "creature_type": "Humanoid"
+  "creature_type": "Humanoid",
+  "effects": {},
+  "resources": []
  },
  {
   "name": "Human",
@@ -154,9 +228,14 @@
    "Skillful",
    "Versatile"
   ],
-  "options": {},
   "page": 194,
-  "creature_type": "Humanoid"
+  "creature_type": "Humanoid",
+  "effects": {
+   "any_skills": 1,
+   "origin_feat": true,
+   "heroic_inspiration_on_long_rest": true
+  },
+  "resources": []
  },
  {
   "name": "Orc",
@@ -168,9 +247,21 @@
    "Darkvision",
    "Relentless Endurance"
   ],
-  "options": {},
   "page": 195,
-  "creature_type": "Humanoid"
+  "creature_type": "Humanoid",
+  "effects": {},
+  "resources": [
+   {
+    "name": "Adrenaline Rush",
+    "uses": "pb",
+    "refresh": "short"
+   },
+   {
+    "name": "Relentless Endurance",
+    "uses": "1",
+    "refresh": "long"
+   }
+  ]
  },
  {
   "name": "Tiefling",
@@ -182,14 +273,22 @@
    "Fiendish Legacy",
    "Otherworldly Presence"
   ],
-  "options": {
-   "fiendish_legacy": [
+  "page": 197,
+  "creature_type": "Humanoid",
+  "effects": {},
+  "choice": {
+   "label": "Fiendish legacy",
+   "options": [
     "Abyssal",
     "Chthonic",
     "Infernal"
-   ]
+   ],
+   "resistance": {
+    "Abyssal": "Poison",
+    "Chthonic": "Necrotic",
+    "Infernal": "Fire"
+   }
   },
-  "page": 197,
-  "creature_type": "Humanoid"
+  "resources": []
  }
 ]

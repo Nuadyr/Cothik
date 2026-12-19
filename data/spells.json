@@ -17,7 +17,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "1d6 Acid",
-  "page": 239
+  "page": 239,
+  "cantrip_scaling": true
  },
  {
   "name": "Blade Ward",
@@ -60,7 +61,8 @@
   "spell_attack": "melee",
   "save": null,
   "damage": "1d10 Necrotic",
-  "page": 249
+  "page": 249,
+  "cantrip_scaling": true
  },
  {
   "name": "Dancing Lights",
@@ -119,7 +121,8 @@
   "spell_attack": "ranged",
   "save": null,
   "damage": "1d10 Force",
-  "page": 267
+  "page": 267,
+  "beams": true
  },
  {
   "name": "Elementalism",
@@ -159,8 +162,9 @@
   "duration": "Instantaneous",
   "spell_attack": "ranged",
   "save": null,
-  "damage": null,
-  "page": 274
+  "damage": "1d10 Fire",
+  "page": 274,
+  "cantrip_scaling": true
  },
  {
   "name": "Friends",
@@ -312,7 +316,8 @@
   "spell_attack": null,
   "save": "Intelligence",
   "damage": "1d6 Psychic",
-  "page": 298
+  "page": 298,
+  "cantrip_scaling": true
  },
  {
   "name": "Minor Illusion",
@@ -356,7 +361,8 @@
   "spell_attack": "ranged",
   "save": null,
   "damage": "1d12 Poison",
-  "page": 306
+  "page": 306,
+  "cantrip_scaling": true
  },
  {
   "name": "Prestidigitation",
@@ -397,7 +403,8 @@
   "spell_attack": "ranged",
   "save": null,
   "damage": "1d8 Fire",
-  "page": 308
+  "page": 308,
+  "cantrip_scaling": true
  },
  {
   "name": "Ray of Frost",
@@ -417,7 +424,8 @@
   "spell_attack": "ranged",
   "save": null,
   "damage": "1d8 Cold",
-  "page": 311
+  "page": 311,
+  "cantrip_scaling": true
  },
  {
   "name": "Resistance",
@@ -456,7 +464,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "1d8 Radiant",
-  "page": 313
+  "page": 313,
+  "cantrip_scaling": true
  },
  {
   "name": "Shillelagh",
@@ -495,7 +504,8 @@
   "spell_attack": "melee",
   "save": null,
   "damage": "1d8 Lightning",
-  "page": 316
+  "page": 316,
+  "cantrip_scaling": true
  },
  {
   "name": "Sorcerous Burst",
@@ -514,7 +524,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 318
+  "page": 318,
+  "cantrip_scaling": true
  },
  {
   "name": "Spare the Dying",
@@ -554,7 +565,8 @@
   "spell_attack": "ranged",
   "save": null,
   "damage": "1d8 Radiant",
-  "page": 320
+  "page": 320,
+  "cantrip_scaling": true
  },
  {
   "name": "Thaumaturgy",
@@ -592,7 +604,8 @@
   "spell_attack": "melee",
   "save": null,
   "damage": "1d6 Piercing",
-  "page": 333
+  "page": 333,
+  "cantrip_scaling": true
  },
  {
   "name": "Thunderclap",
@@ -615,7 +628,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "1d6 Thunder",
-  "page": 333
+  "page": 333,
+  "cantrip_scaling": true
  },
  {
   "name": "Toll the Dead",
@@ -636,7 +650,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": "1d12 Necrotic",
-  "page": 334
+  "page": 334,
+  "cantrip_scaling": true
  },
  {
   "name": "True Strike",
@@ -677,7 +692,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": "1d6 Psychic",
-  "page": 337
+  "page": 337,
+  "cantrip_scaling": true
  },
  {
   "name": "Word of Radiance",
@@ -696,7 +712,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "1d6 Radiant",
-  "page": 343
+  "page": 343,
+  "cantrip_scaling": true
  },
  {
   "name": "Alarm",
@@ -737,7 +754,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 239
+  "page": 239,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Armor of Agathys",
@@ -796,7 +814,8 @@
   "spell_attack": null,
   "save": "Charisma",
   "damage": null,
-  "page": 245
+  "page": 245,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Bless",
@@ -816,7 +835,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 247
+  "page": 247,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Burning Hands",
@@ -835,7 +855,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "3d6 Fire",
-  "page": 248
+  "page": 248,
+  "upcast": "+1d6 for each slot level above 1"
  },
  {
   "name": "Charm Person",
@@ -858,7 +879,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 249
+  "page": 249,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Chromatic Orb",
@@ -878,7 +900,8 @@
   "spell_attack": "ranged",
   "save": null,
   "damage": null,
-  "page": 249
+  "page": 249,
+  "upcast": "+1d8 for each slot level above 1"
  },
  {
   "name": "Color Spray",
@@ -920,7 +943,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 251
+  "page": 251,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Compelled Duel",
@@ -981,7 +1005,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 258
+  "page": 258,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Cure Wounds",
@@ -1004,7 +1029,9 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 259
+  "page": 259,
+  "healing": "2d8 + spellcasting modifier",
+  "upcast": "+2d8 for each slot level above 1"
  },
  {
   "name": "Detect Evil and Good",
@@ -1111,8 +1138,9 @@
   "duration": "Instantaneous",
   "spell_attack": null,
   "save": null,
-  "damage": null,
-  "page": 264
+  "damage": "3d6 Psychic",
+  "page": 264,
+  "upcast": "+1d6 for each slot level above 1"
  },
  {
   "name": "Divine Favor",
@@ -1150,7 +1178,8 @@
   "spell_attack": null,
   "save": null,
   "damage": "2d8 Radiant",
-  "page": 265
+  "page": 265,
+  "upcast": "+1d8 for each slot level above 1"
  },
  {
   "name": "Ensnaring Strike",
@@ -1169,7 +1198,8 @@
   "spell_attack": null,
   "save": "Strength",
   "damage": "1d6 Piercing",
-  "page": 268
+  "page": 268,
+  "upcast": "+1d6 for each slot level above 1"
  },
  {
   "name": "Entangle",
@@ -1250,7 +1280,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 271
+  "page": 271,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Feather Fall",
@@ -1312,7 +1343,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 276
+  "page": 276,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Goodberry",
@@ -1371,7 +1403,8 @@
   "spell_attack": "ranged",
   "save": null,
   "damage": "4d6 Radiant",
-  "page": 282
+  "page": 282,
+  "upcast": "+1d6 for each slot level above 1"
  },
  {
   "name": "Hail of Thorns",
@@ -1411,7 +1444,9 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 284
+  "page": 284,
+  "healing": "2d4 + spellcasting modifier",
+  "upcast": "+2d4 for each slot level above 1"
  },
  {
   "name": "Hellish Rebuke",
@@ -1430,7 +1465,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "2d10 Fire",
-  "page": 284
+  "page": 284,
+  "upcast": "+1d10 for each slot level above 1"
  },
  {
   "name": "Heroism",
@@ -1450,7 +1486,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 285
+  "page": 285,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Hex",
@@ -1468,8 +1505,9 @@
   "duration": "Concentration, up to 1 hour",
   "spell_attack": null,
   "save": null,
-  "damage": null,
-  "page": 285
+  "damage": "1d6 Necrotic",
+  "page": 285,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Hunter's Mark",
@@ -1488,7 +1526,8 @@
   "spell_attack": null,
   "save": null,
   "damage": "1d6 Force",
-  "page": 287
+  "page": 287,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Ice Knife",
@@ -1509,7 +1548,8 @@
   "spell_attack": "ranged",
   "save": null,
   "damage": "1d10 Piercing",
-  "page": 287
+  "page": 287,
+  "upcast": "+1d6 for each slot level above 1"
  },
  {
   "name": "Identify",
@@ -1569,7 +1609,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "2d10 Necrotic",
-  "page": 288
+  "page": 288,
+  "upcast": "+1d10 for each slot level above 1"
  },
  {
   "name": "Jump",
@@ -1591,7 +1632,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 290
+  "page": 290,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Longstrider",
@@ -1613,7 +1655,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 293
+  "page": 293,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Mage Armor",
@@ -1653,7 +1696,8 @@
   "spell_attack": null,
   "save": null,
   "damage": "1d4+1 Force",
-  "page": 295
+  "page": 295,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Protection from Evil and Good",
@@ -1717,7 +1761,8 @@
   "spell_attack": "ranged",
   "save": null,
   "damage": "2d8 Poison",
-  "page": 311
+  "page": 311,
+  "upcast": "+1d8 for each slot level above 1"
  },
  {
   "name": "Sanctuary",
@@ -1755,7 +1800,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "1d6 Fire",
-  "page": 314
+  "page": 314,
+  "upcast": "+1d6 for each slot level above 1"
  },
  {
   "name": "Shield",
@@ -1940,7 +1986,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "2d8 Thunder",
-  "page": 334
+  "page": 334,
+  "upcast": "+1d8 for each slot level above 1"
  },
  {
   "name": "Unseen Servant",
@@ -2024,7 +2071,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 239
+  "page": 239,
+  "upcast": "+5 for each slot level above 2"
  },
  {
   "name": "Alter Self",
@@ -2065,7 +2113,8 @@
   "spell_attack": null,
   "save": "Charisma",
   "damage": null,
-  "page": 240
+  "page": 240,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Arcane Lock",
@@ -2187,7 +2236,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": null,
-  "page": 248
+  "page": 248,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Blur",
@@ -2395,7 +2445,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": null,
-  "page": 266
+  "page": 266,
+  "upcast": "+1d6 for each slot level above 2"
  },
  {
   "name": "Enhance Ability",
@@ -2419,7 +2470,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 268
+  "page": 268,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Enlarge/Reduce",
@@ -2480,7 +2532,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 272
+  "page": 272,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Find Traps",
@@ -2521,7 +2574,8 @@
   "spell_attack": "melee",
   "save": null,
   "damage": null,
-  "page": 275
+  "page": 275,
+  "upcast": "+1d6 for each slot level above 2"
  },
  {
   "name": "Flaming Sphere",
@@ -2542,7 +2596,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "2d6 Fire",
-  "page": 275
+  "page": 275,
+  "upcast": "+1d6 for each slot level above 2"
  },
  {
   "name": "Gentle Repose",
@@ -2604,8 +2659,9 @@
   "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
-  "damage": null,
-  "page": 284
+  "damage": "2d8 Fire",
+  "page": 284,
+  "upcast": "+1d8 for each slot level above 2"
  },
  {
   "name": "Hold Person",
@@ -2629,7 +2685,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 286
+  "page": 286,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Invisibility",
@@ -2651,7 +2708,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 289
+  "page": 289,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Knock",
@@ -2802,7 +2860,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 295
+  "page": 295,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Melf's Acid Arrow",
@@ -2842,7 +2901,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": "3d8 Psychic",
-  "page": 298
+  "page": 298,
+  "upcast": "+1d8 for each slot level above 2"
  },
  {
   "name": "Mirror Image",
@@ -2904,7 +2964,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "2d10 Radiant",
-  "page": 300
+  "page": 300,
+  "upcast": "+1d10 for each slot level above 2"
  },
  {
   "name": "Nystul's Magic Aura",
@@ -2984,7 +3045,9 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 307
+  "page": 307,
+  "healing": "2d8",
+  "upcast": "+1d8 for each slot level above 2"
  },
  {
   "name": "Protection from Poison",
@@ -3065,7 +3128,8 @@
   "spell_attack": "ranged",
   "save": null,
   "damage": "2d6 Fire",
-  "page": 313
+  "page": 313,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "See Invisibility",
@@ -3107,7 +3171,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "3d8 Thunder",
-  "page": 316
+  "page": 316,
+  "upcast": "+1d8 for each slot level above 2"
  },
  {
   "name": "Shining Smite",
@@ -3126,7 +3191,8 @@
   "spell_attack": null,
   "save": null,
   "damage": "2d6 Radiant",
-  "page": 316
+  "page": 316,
+  "upcast": "+1d6 for each slot level above 2"
  },
  {
   "name": "Silence",
@@ -3168,7 +3234,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 319
+  "page": 319,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Spike Growth",
@@ -3207,7 +3274,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 319
+  "page": 319,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Suggestion",
@@ -3330,7 +3398,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 240
+  "page": 240,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Aura of Vitality",
@@ -3390,8 +3459,9 @@
   "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Wisdom",
-  "damage": null,
-  "page": 246
+  "damage": "1d8 Necrotic",
+  "page": 246,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Blinding Smite",
@@ -3449,7 +3519,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "3d10 Lightning",
-  "page": 248
+  "page": 248,
+  "upcast": "+1d10 for each slot level above 3"
  },
  {
   "name": "Clairvoyance",
@@ -3491,7 +3562,8 @@
   "spell_attack": null,
   "save": "Strength",
   "damage": "3d10 Slashing",
-  "page": 254
+  "page": 254,
+  "upcast": "+1d10 for each slot level above 3"
  },
  {
   "name": "Conjure Barrage",
@@ -3619,7 +3691,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 264
+  "page": 264,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Elemental Weapon",
@@ -3704,7 +3777,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "8d6 Fire",
-  "page": 274
+  "page": 274,
+  "upcast": "+1d6 for each slot level above 3"
  },
  {
   "name": "Fly",
@@ -3725,7 +3799,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 276
+  "page": 276,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Gaseous Form",
@@ -3746,7 +3821,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": null,
-  "page": 277
+  "page": 277,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Glyph of Warding",
@@ -3767,7 +3843,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 279
+  "page": 279,
+  "upcast": "+1d8 for each slot level above 3"
  },
  {
   "name": "Haste",
@@ -3886,7 +3963,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "8d6 Lightning",
-  "page": 292
+  "page": 292,
+  "upcast": "+1d6 for each slot level above 3"
  },
  {
   "name": "Magic Circle",
@@ -3908,7 +3986,8 @@
   "spell_attack": null,
   "save": "Charisma",
   "damage": null,
-  "page": 293
+  "page": 293,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Major Image",
@@ -3930,7 +4009,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 295
+  "page": 295,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Mass Healing Word",
@@ -3950,7 +4030,9 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 296
+  "page": 296,
+  "healing": "2d4 + spellcasting modifier",
+  "upcast": "+1d4 for each slot level above 3"
  },
  {
   "name": "Meld into Stone",
@@ -4223,7 +4305,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": "3d8 Radiant",
-  "page": 319
+  "page": 319,
+  "upcast": "+1d8 for each slot level above 3"
  },
  {
   "name": "Stinking Cloud",
@@ -4330,7 +4413,8 @@
   "spell_attack": "melee",
   "save": null,
   "damage": "3d6 Necrotic",
-  "page": 337
+  "page": 337,
+  "upcast": "+1d6 for each slot level above 3"
  },
  {
   "name": "Water Breathing",
@@ -4476,7 +4560,8 @@
   "spell_attack": null,
   "save": "Charisma",
   "damage": null,
-  "page": 245
+  "page": 245,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Blight",
@@ -4498,7 +4583,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "8d8 Necrotic",
-  "page": 247
+  "page": 247,
+  "upcast": "+1d8 for each slot level above 4"
  },
  {
   "name": "Charm Monster",
@@ -4521,7 +4607,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 249
+  "page": 249,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Compulsion",
@@ -4562,7 +4649,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 253
+  "page": 253,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Conjure Minor Elementals",
@@ -4582,7 +4670,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 255
+  "page": 255,
+  "upcast": "+1d8 for each slot level above 4"
  },
  {
   "name": "Conjure Woodland Beings",
@@ -4602,7 +4691,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 255
+  "page": 255,
+  "upcast": "+1d8 for each slot level above 4"
  },
  {
   "name": "Control Water",
@@ -4707,7 +4797,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 265
+  "page": 265,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Evard's Black Tentacles",
@@ -4808,7 +4899,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 277
+  "page": 277,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Giant Insect",
@@ -4827,7 +4919,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "1d4 Poison",
-  "page": 279
+  "page": 279,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Grasping Vine",
@@ -4930,7 +5023,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "2d10 Bludgeoning",
-  "page": 287
+  "page": 287,
+  "upcast": "+1d10 for each slot level above 4"
  },
  {
   "name": "Leomund's Secret Chest",
@@ -5050,7 +5144,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": "4d10 Psychic",
-  "page": 304
+  "page": 304,
+  "upcast": "+1d10 for each slot level above 4"
  },
  {
   "name": "Polymorph",
@@ -5213,8 +5308,9 @@
   "duration": "Instantaneous",
   "spell_attack": null,
   "save": null,
-  "damage": null,
-  "page": 337
+  "damage": "10d4 Acid",
+  "page": 337,
+  "upcast": "+2d4 for each slot level above 4"
  },
  {
   "name": "Wall of Fire",
@@ -5234,8 +5330,9 @@
   "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Dexterity",
-  "damage": null,
-  "page": 338
+  "damage": "5d8 Fire",
+  "page": 338,
+  "upcast": "+1d8 for each slot level above 4"
  },
  {
   "name": "Animate Objects",
@@ -5256,7 +5353,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 240
+  "page": 240,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Antilife Shell",
@@ -5374,8 +5472,9 @@
   "duration": "Concentration, up to 10 minutes",
   "spell_attack": null,
   "save": "Constitution",
-  "damage": null,
-  "page": 251
+  "damage": "5d8 Poison",
+  "page": 251,
+  "upcast": "+1d8 for each slot level above 5"
  },
  {
   "name": "Commune",
@@ -5435,7 +5534,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "8d8 Cold",
-  "page": 253
+  "page": 253,
+  "upcast": "+1d8 for each slot level above 5"
  },
  {
   "name": "Conjure Elemental",
@@ -5455,7 +5555,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": null,
-  "page": 254
+  "page": 254,
+  "upcast": "+1d8 for each slot level above 5"
  },
  {
   "name": "Conjure Volley",
@@ -5513,7 +5614,7 @@
   "duration": "7 days",
   "spell_attack": null,
   "save": "Constitution",
-  "damage": null,
+  "damage": "11d8 Necrotic",
   "page": 256
  },
  {
@@ -5534,7 +5635,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 259
+  "page": 259,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Destructive Wave",
@@ -5593,7 +5695,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 266
+  "page": 266,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Dream",
@@ -5632,8 +5735,9 @@
   "duration": "Instantaneous",
   "spell_attack": null,
   "save": "Dexterity",
-  "damage": null,
-  "page": 275
+  "damage": "5d6 Fire",
+  "page": 275,
+  "upcast": "+1d6 for each slot level above 5"
  },
  {
   "name": "Geas",
@@ -5656,7 +5760,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 278
+  "page": 278,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Greater Restoration",
@@ -5720,7 +5825,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 285
+  "page": 285,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Insect Plague",
@@ -5741,7 +5847,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "4d10 Piercing",
-  "page": 289
+  "page": 289,
+  "upcast": "+1d10 for each slot level above 5"
  },
  {
   "name": "Jallarzi's Storm of Radiance",
@@ -5803,7 +5910,9 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 296
+  "page": 296,
+  "healing": "5d8 + spellcasting modifier",
+  "upcast": "+1d8 for each slot level above 5"
  },
  {
   "name": "Mislead",
@@ -5844,7 +5953,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 299
+  "page": 299,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Passwall",
@@ -5886,7 +5996,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 305
+  "page": 305,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Raise Dead",
@@ -6049,7 +6160,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 324
+  "page": 324,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Swift Quiver",
@@ -6272,7 +6384,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "10d8 Lightning",
-  "page": 249
+  "page": 249,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Circle of Death",
@@ -6293,7 +6406,8 @@
   "spell_attack": null,
   "save": "Constitution",
   "damage": "8d8 Necrotic",
-  "page": 250
+  "page": 250,
+  "upcast": "+2d8 for each slot level above 6"
  },
  {
   "name": "Conjure Fey",
@@ -6312,7 +6426,8 @@
   "spell_attack": "melee",
   "save": null,
   "damage": null,
-  "page": 255
+  "page": 255,
+  "upcast": "+1d12 for each slot level above 6"
  },
  {
   "name": "Contingency",
@@ -6352,7 +6467,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 258
+  "page": 258,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Disintegrate",
@@ -6372,7 +6488,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "10d6+40 Force",
-  "page": 263
+  "page": 263,
+  "upcast": "+3d6 for each slot level above 6"
  },
  {
   "name": "Drawmij's Instant Summons",
@@ -6494,7 +6611,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 279
+  "page": 279,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Guards and Wards",
@@ -6532,7 +6650,7 @@
   "duration": "Instantaneous",
   "spell_attack": null,
   "save": "Constitution",
-  "damage": null,
+  "damage": "14d6 Necrotic",
   "page": 283
  },
  {
@@ -6553,7 +6671,9 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 284
+  "page": 284,
+  "healing": "70",
+  "upcast": "+10 for each slot level above 6"
  },
  {
   "name": "Heroes' Feast",
@@ -6614,7 +6734,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 296
+  "page": 296,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Move Earth",
@@ -6754,7 +6875,7 @@
   "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": null,
-  "damage": null,
+  "damage": "6d8 Radiant",
   "page": 329
  },
  {
@@ -6836,7 +6957,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "10d6 Cold",
-  "page": 339
+  "page": 339,
+  "upcast": "+1d6 for each slot level above 6"
  },
  {
   "name": "Wall of Thorns",
@@ -6855,7 +6977,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "7d8 Piercing",
-  "page": 339
+  "page": 339,
+  "upcast": "+1d8 for each slot level above 6"
  },
  {
   "name": "Wind Walk",
@@ -6912,7 +7035,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": "6d12 Radiant",
-  "page": 254
+  "page": 254,
+  "upcast": "+1d12 for each slot level above 7"
  },
  {
   "name": "Delayed Blast Fireball",
@@ -6932,7 +7056,8 @@
   "spell_attack": null,
   "save": "Dexterity",
   "damage": null,
-  "page": 261
+  "page": 261,
+  "upcast": "+1d6 for each slot level above 7"
  },
  {
   "name": "Divine Word",
@@ -6974,7 +7099,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 269
+  "page": 269,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Finger of Death",
@@ -7015,7 +7141,7 @@
   "duration": "Instantaneous",
   "spell_attack": null,
   "save": "Dexterity",
-  "damage": null,
+  "damage": "7d10 Fire",
   "page": 275
  },
  {
@@ -7203,7 +7329,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 311
+  "page": 311,
+  "healing": "4d8 + 15"
  },
  {
   "name": "Resurrection",
@@ -7406,7 +7533,7 @@
   "duration": "Instantaneous",
   "spell_attack": null,
   "save": "Intelligence",
-  "damage": null,
+  "damage": "10d12 Psychic",
   "page": 245
  },
  {
@@ -7490,7 +7617,8 @@
   "spell_attack": null,
   "save": "Wisdom",
   "damage": null,
-  "page": 265
+  "page": 265,
+  "upcast": "Gets stronger with a higher slot. See the page for how."
  },
  {
   "name": "Earthquake",
@@ -7796,7 +7924,8 @@
   "spell_attack": null,
   "save": null,
   "damage": null,
-  "page": 296
+  "page": 296,
+  "healing": "700"
  },
  {
   "name": "Meteor Swarm",
@@ -7815,7 +7944,7 @@
   "duration": "Instantaneous",
   "spell_attack": null,
   "save": "Dexterity",
-  "damage": null,
+  "damage": "20d6 Fire",
   "page": 298
  },
  {
@@ -7997,7 +8126,7 @@
   "duration": "Concentration, up to 1 minute",
   "spell_attack": null,
   "save": "Wisdom",
-  "damage": null,
+  "damage": "10d10 Psychic",
   "page": 341
  },
  {

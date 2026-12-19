@@ -11,5 +11,10 @@
   <ItemGroup>
     <EmbeddedResource Include="..\data\classes.json" LogicalName="classes.json" />
     <EmbeddedResource Include="..\data\spells.json" LogicalName="spells.json" />
+    <EmbeddedResource Include="..\data\species.json" LogicalName="species.json" />
+    <EmbeddedResource Include="..\data\feats.json" LogicalName="feats.json" />
+    <EmbeddedResource Include="..\data\backgrounds.json" LogicalName="backgrounds.json" />
+    <EmbeddedResource Include="..\data\equipment.json" LogicalName="equipment.json" />
+    <EmbeddedResource Include="..\data\progression.json" LogicalName="progression.json" />
   </ItemGroup>
 </Project>

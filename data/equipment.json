@@ -1,0 +1,786 @@
+{
+ "weapons": [
+  {
+   "name": "Battleaxe",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d8",
+   "damage_type": "Slashing",
+   "properties": [
+    "Versatile"
+   ],
+   "mastery": "Topple",
+   "versatile_dice": "1d10",
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Blowgun",
+   "martial": true,
+   "ranged": true,
+   "dice": "1",
+   "damage_type": "Piercing",
+   "properties": [
+    "Ammunition",
+    "Loading"
+   ],
+   "mastery": "Vex",
+   "versatile_dice": null,
+   "range": 25,
+   "long_range": 100,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Club",
+   "martial": false,
+   "ranged": false,
+   "dice": "1d4",
+   "damage_type": "Bludgeoning",
+   "properties": [
+    "Light"
+   ],
+   "mastery": "Slow",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Dagger",
+   "martial": false,
+   "ranged": false,
+   "dice": "1d4",
+   "damage_type": "Piercing",
+   "properties": [
+    "Finesse",
+    "Light",
+    "Thrown"
+   ],
+   "mastery": "Nick",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": 20,
+   "throw_long_range": 60
+  },
+  {
+   "name": "Dart",
+   "martial": false,
+   "ranged": true,
+   "dice": "1d4",
+   "damage_type": "Piercing",
+   "properties": [
+    "Finesse",
+    "Thrown"
+   ],
+   "mastery": "Vex",
+   "versatile_dice": null,
+   "range": 20,
+   "long_range": 60,
+   "throw_range": 20,
+   "throw_long_range": 60
+  },
+  {
+   "name": "Flail",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d8",
+   "damage_type": "Bludgeoning",
+   "properties": [],
+   "mastery": "Sap",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Glaive",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d10",
+   "damage_type": "Slashing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "Graze",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Greataxe",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d12",
+   "damage_type": "Slashing",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "Cleave",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Greatclub",
+   "martial": false,
+   "ranged": false,
+   "dice": "1d8",
+   "damage_type": "Bludgeoning",
+   "properties": [
+    "Two-Handed"
+   ],
+   "mastery": "Push",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Greatsword",
+   "martial": true,
+   "ranged": false,
+   "dice": "2d6",
+   "damage_type": "Slashing",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "Graze",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Halberd",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d10",
+   "damage_type": "Slashing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "Cleave",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Hand Crossbow",
+   "martial": true,
+   "ranged": true,
+   "dice": "1d6",
+   "damage_type": "Piercing",
+   "properties": [
+    "Ammunition",
+    "Light",
+    "Loading"
+   ],
+   "mastery": "Vex",
+   "versatile_dice": null,
+   "range": 30,
+   "long_range": 120,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Handaxe",
+   "martial": false,
+   "ranged": false,
+   "dice": "1d6",
+   "damage_type": "Slashing",
+   "properties": [
+    "Light",
+    "Thrown"
+   ],
+   "mastery": "Vex",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": 20,
+   "throw_long_range": 60
+  },
+  {
+   "name": "Heavy Crossbow",
+   "martial": true,
+   "ranged": true,
+   "dice": "1d10",
+   "damage_type": "Piercing",
+   "properties": [
+    "Ammunition",
+    "Heavy",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "Push",
+   "versatile_dice": null,
+   "range": 100,
+   "long_range": 400,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Javelin",
+   "martial": false,
+   "ranged": false,
+   "dice": "1d6",
+   "damage_type": "Piercing",
+   "properties": [
+    "Thrown"
+   ],
+   "mastery": "Slow",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": 30,
+   "throw_long_range": 120
+  },
+  {
+   "name": "Lance",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d10",
+   "damage_type": "Piercing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "Topple",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Light Crossbow",
+   "martial": false,
+   "ranged": true,
+   "dice": "1d8",
+   "damage_type": "Piercing",
+   "properties": [
+    "Ammunition",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "Slow",
+   "versatile_dice": null,
+   "range": 80,
+   "long_range": 320,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Light Hammer",
+   "martial": false,
+   "ranged": false,
+   "dice": "1d4",
+   "damage_type": "Bludgeoning",
+   "properties": [
+    "Light",
+    "Thrown"
+   ],
+   "mastery": "Nick",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": 20,
+   "throw_long_range": 60
+  },
+  {
+   "name": "Longbow",
+   "martial": true,
+   "ranged": true,
+   "dice": "1d8",
+   "damage_type": "Piercing",
+   "properties": [
+    "Ammunition",
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "Slow",
+   "versatile_dice": null,
+   "range": 150,
+   "long_range": 600,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Longsword",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d8",
+   "damage_type": "Slashing",
+   "properties": [
+    "Versatile"
+   ],
+   "mastery": "Sap",
+   "versatile_dice": "1d10",
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Mace",
+   "martial": false,
+   "ranged": false,
+   "dice": "1d6",
+   "damage_type": "Bludgeoning",
+   "properties": [],
+   "mastery": "Sap",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Maul",
+   "martial": true,
+   "ranged": false,
+   "dice": "2d6",
+   "damage_type": "Bludgeoning",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "Topple",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Morningstar",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d8",
+   "damage_type": "Piercing",
+   "properties": [],
+   "mastery": "Sap",
+   "versatile_dice": null,
+   "range": null,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Pike",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d10",
+   "damage_type": "Piercing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "Push",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Quarterstaff",
+   "martial": false,
+   "ranged": false,
+   "dice": "1d6",
+   "damage_type": "Bludgeoning",
+   "properties": [
+    "Versatile"
+   ],
+   "mastery": "Topple",
+   "versatile_dice": "1d8",
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Rapier",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d8",
+   "damage_type": "Piercing",
+   "properties": [
+    "Finesse"
+   ],
+   "mastery": "Vex",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Scimitar",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d6",
+   "damage_type": "Slashing",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "mastery": "Nick",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Shortbow",
+   "martial": false,
+   "ranged": true,
+   "dice": "1d6",
+   "damage_type": "Piercing",
+   "properties": [
+    "Ammunition",
+    "Two-Handed"
+   ],
+   "mastery": "Vex",
+   "versatile_dice": null,
+   "range": 80,
+   "long_range": 320,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Shortsword",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d6",
+   "damage_type": "Piercing",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "mastery": "Vex",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Sickle",
+   "martial": false,
+   "ranged": false,
+   "dice": "1d4",
+   "damage_type": "Slashing",
+   "properties": [
+    "Light"
+   ],
+   "mastery": "Nick",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Sling",
+   "martial": false,
+   "ranged": true,
+   "dice": "1d4",
+   "damage_type": "Piercing",
+   "properties": [
+    "Ammunition"
+   ],
+   "mastery": "Slow",
+   "versatile_dice": null,
+   "range": 30,
+   "long_range": 120,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Spear",
+   "martial": false,
+   "ranged": false,
+   "dice": "1d6",
+   "damage_type": "Piercing",
+   "properties": [
+    "Thrown",
+    "Versatile"
+   ],
+   "mastery": "Sap",
+   "versatile_dice": "1d8",
+   "range": 5,
+   "long_range": null,
+   "throw_range": 20,
+   "throw_long_range": 60
+  },
+  {
+   "name": "Trident",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d8",
+   "damage_type": "Piercing",
+   "properties": [
+    "Thrown",
+    "Versatile"
+   ],
+   "mastery": "Topple",
+   "versatile_dice": "1d10",
+   "range": 5,
+   "long_range": null,
+   "throw_range": 20,
+   "throw_long_range": 60
+  },
+  {
+   "name": "Warhammer",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d8",
+   "damage_type": "Bludgeoning",
+   "properties": [
+    "Versatile"
+   ],
+   "mastery": "Push",
+   "versatile_dice": "1d10",
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "War Pick",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d8",
+   "damage_type": "Piercing",
+   "properties": [
+    "Versatile"
+   ],
+   "mastery": "Sap",
+   "versatile_dice": "1d10",
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  },
+  {
+   "name": "Whip",
+   "martial": true,
+   "ranged": false,
+   "dice": "1d4",
+   "damage_type": "Slashing",
+   "properties": [
+    "Finesse",
+    "Reach"
+   ],
+   "mastery": "Slow",
+   "versatile_dice": null,
+   "range": 5,
+   "long_range": null,
+   "throw_range": null,
+   "throw_long_range": null
+  }
+ ],
+ "armor": [
+  {
+   "name": "Breastplate",
+   "category": "Medium",
+   "base_ac": 14,
+   "dex_bonus": true,
+   "max_dex_bonus": 2,
+   "strength_minimum": 0,
+   "stealth_disadvantage": false
+  },
+  {
+   "name": "Chain Mail",
+   "category": "Heavy",
+   "base_ac": 16,
+   "dex_bonus": false,
+   "max_dex_bonus": null,
+   "strength_minimum": 13,
+   "stealth_disadvantage": true
+  },
+  {
+   "name": "Chain Shirt",
+   "category": "Medium",
+   "base_ac": 13,
+   "dex_bonus": true,
+   "max_dex_bonus": 2,
+   "strength_minimum": 0,
+   "stealth_disadvantage": false
+  },
+  {
+   "name": "Half Plate Armor",
+   "category": "Medium",
+   "base_ac": 15,
+   "dex_bonus": true,
+   "max_dex_bonus": 2,
+   "strength_minimum": 0,
+   "stealth_disadvantage": true
+  },
+  {
+   "name": "Hide Armor",
+   "category": "Light",
+   "base_ac": 12,
+   "dex_bonus": true,
+   "max_dex_bonus": 2,
+   "strength_minimum": 0,
+   "stealth_disadvantage": false
+  },
+  {
+   "name": "Leather Armor",
+   "category": "Light",
+   "base_ac": 11,
+   "dex_bonus": true,
+   "max_dex_bonus": null,
+   "strength_minimum": 0,
+   "stealth_disadvantage": false
+  },
+  {
+   "name": "Padded Armor",
+   "category": "Light",
+   "base_ac": 11,
+   "dex_bonus": true,
+   "max_dex_bonus": null,
+   "strength_minimum": 0,
+   "stealth_disadvantage": true
+  },
+  {
+   "name": "Plate Armor",
+   "category": "Heavy",
+   "base_ac": 18,
+   "dex_bonus": false,
+   "max_dex_bonus": null,
+   "strength_minimum": 15,
+   "stealth_disadvantage": true
+  },
+  {
+   "name": "Ring Mail",
+   "category": "Heavy",
+   "base_ac": 14,
+   "dex_bonus": false,
+   "max_dex_bonus": null,
+   "strength_minimum": 0,
+   "stealth_disadvantage": true
+  },
+  {
+   "name": "Scale Mail",
+   "category": "Medium",
+   "base_ac": 14,
+   "dex_bonus": true,
+   "max_dex_bonus": 2,
+   "strength_minimum": 0,
+   "stealth_disadvantage": true
+  },
+  {
+   "name": "Shield",
+   "category": "Shield",
+   "base_ac": 2,
+   "dex_bonus": false,
+   "max_dex_bonus": null,
+   "strength_minimum": 0,
+   "stealth_disadvantage": false
+  },
+  {
+   "name": "Splint Armor",
+   "category": "Heavy",
+   "base_ac": 17,
+   "dex_bonus": false,
+   "max_dex_bonus": null,
+   "strength_minimum": 15,
+   "stealth_disadvantage": true
+  },
+  {
+   "name": "Studded Leather Armor",
+   "category": "Light",
+   "base_ac": 12,
+   "dex_bonus": true,
+   "max_dex_bonus": null,
+   "strength_minimum": 0,
+   "stealth_disadvantage": false
+  }
+ ],
+ "tools": [
+  "Alchemist's Supplies",
+  "Bagpipes",
+  "Brewer's Supplies",
+  "Calligrapher's Supplies",
+  "Carpenter's Tools",
+  "Cartographer's Tools",
+  "Cobbler's Tools",
+  "Cook's Utensils",
+  "Dice",
+  "Dragonchess",
+  "Drum",
+  "Dulcimer",
+  "Flute",
+  "Forgery Kit",
+  "Glassblower's Tools",
+  "Herbalism Kit",
+  "Horn",
+  "Jeweler's Tools",
+  "Leatherworker's Tools",
+  "Lute",
+  "Lyre",
+  "Mason's Tools",
+  "Navigator's Tools",
+  "Painter's Supplies",
+  "Pan flute",
+  "Playing Cards",
+  "Poisoner's Kit",
+  "Potter's Tools",
+  "Shawm",
+  "Smith's Tools",
+  "Thieves' Tools",
+  "Three-Dragon Ante",
+  "Tinker's Tools",
+  "Viol",
+  "Weaver's Tools",
+  "Woodcarver's Tools"
+ ],
+ "standard_languages": [
+  "Common",
+  "Common Sign Language",
+  "Draconic",
+  "Dwarvish",
+  "Elvish",
+  "Giant",
+  "Gnomish",
+  "Goblin",
+  "Halfling",
+  "Orc"
+ ],
+ "rare_languages": [
+  "Abyssal",
+  "Celestial",
+  "Deep Speech",
+  "Druidic",
+  "Infernal",
+  "Primordial",
+  "Sylvan",
+  "Thieves' Cant",
+  "Undercommon"
+ ]
+}

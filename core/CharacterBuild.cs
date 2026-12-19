@@ -42,10 +42,9 @@ public static class CharacterBuild
         return IsThirdCaster(c) ? (c.Level + offset) / step : Rules.MaxSpellLevel(c.ClassName, c.Level);
     }
 
-    /// <summary>Draconic Resilience: extra Hit Points equal to Sorcerer level from level 3.</summary>
-    public static int BonusHp(Character c) => (c.ClassName == "Sorcerer" && Has(c, "Draconic Sorcery") ? c.Level : 0)
-        + (c.Species == "Dwarf" ? c.Level : 0) // Dwarven Toughness
-        + (Effects.Has(c, "Tough") ? 2 * c.Level : 0);
+    /// <summary>Draconic Resilience (Sorcerer level from level 3), Dwarven Toughness and Tough: extra Hit Points.</summary>
+    public static int BonusHp(Character c) =>
+        (c.ClassName == "Sorcerer" && Has(c, "Draconic Sorcery") ? c.Level : 0) + Features.HpPerLevelBonus(c) * c.Level;
 
     /// <summary>Lowest d20 roll that is a Critical Hit with a weapon (Champion improves it).</summary>
     public static int CritFrom(Character c)
@@ -63,41 +62,16 @@ public static class CharacterBuild
         var primary = Priority(c)[0];
         foreach (var two in three.OrderByDescending(a => a == primary))
             foreach (var one in three.Where(a => a != two))
-                list.Add(($"+2 {two.Name()}, +1 {one.Name()}", SplitBonus(two, one)));
-        list.Add(($"+1 {three[0].Name()}, {three[1].Name()} and {three[2].Name()}", SpreadBonus(three)));
+            {
+                var b = new int[StandardArray.Length];
+                b[(int)two] = 2;
+                b[(int)one] = 1;
+                list.Add(($"+2 {two.Name()}, +1 {one.Name()}", b));
+            }
+        var all = new int[StandardArray.Length];
+        foreach (var a in three) all[(int)a] = 1;
+        list.Add(($"+1 {three[0].Name()}, {three[1].Name()} and {three[2].Name()}", all));
         return list;
-    }
-
-    /// <summary>The three abilities the background can raise, in sheet order. Empty if no background is chosen.</summary>
-    public static Ability[] BonusAbilities(Character c) =>
-        Backgrounds.TryGetValue(c.Background.Trim(), out var three) ? (Ability[])three.Clone() : Array.Empty<Ability>();
-
-    /// <summary>+2 to one ability and +1 to another.</summary>
-    public static int[] SplitBonus(Ability two, Ability one)
-    {
-        var bonus = new int[StandardArray.Length];
-        bonus[(int)two] = 2;
-        bonus[(int)one] = 1;
-        return bonus;
-    }
-
-    /// <summary>+1 to each of the three background abilities.</summary>
-    public static int[] SpreadBonus(Ability[] three)
-    {
-        var bonus = new int[StandardArray.Length];
-        foreach (var a in three) bonus[(int)a] = 1;
-        return bonus;
-    }
-
-    /// <summary>Gives the +2 or +1 of a split to an ability. If it holds the other one, the two swap.</summary>
-    public static int[] MoveBonus(int[] bonus, Ability to, int amount)
-    {
-        var next = (int[])bonus.Clone();
-        int from = Array.IndexOf(next, amount);
-        if (from < 0) return next;
-        next[from] = next[(int)to];
-        next[(int)to] = amount;
-        return next;
     }
 
     /// <summary>Abilities in suggested order: the class's primary ability, then Constitution, then the rest.</summary>
@@ -152,5 +126,57 @@ public static class CharacterBuild
         var current = c.BonusScores ?? none;
         if (options.Count == 0 ? current.SequenceEqual(none) : options.Any(o => o.Bonus.SequenceEqual(current))) return;
         Apply(c, c.BaseScores, options.Count == 0 ? none : options[0].Bonus);
+    }
+
+    // ---- Other ways to build scores
+
+    public const int PointBuyBudget = 27, PointBuyMin = 8, PointBuyMax = 15;
+    static readonly int[] PointCosts = { 0, 1, 2, 3, 4, 5, 7, 9 }; // scores 8 to 15
+
+    public static int PointCost(int score) => score < PointBuyMin ? 0 : score > PointBuyMax ? int.MaxValue / 8 : PointCosts[score - PointBuyMin];
+
+    public static int PointsSpent(int[] scores) => scores.Sum(PointCost);
+
+    public static int PointsLeft(Character c) => c.BaseScores == null ? 0 : PointBuyBudget - PointsSpent(c.BaseScores);
+
+    public static bool IsPointBuy(Character c) => c.ScoreMode == "pointbuy" && c.BaseScores != null;
+
+    public static bool IsManual(Character c) => c.ScoreMode == "manual" || (c.BaseScores == null && c.ScoreMode != "array");
+
+    /// <summary>Starts point buy: every score at 8, with the background bonus on top.</summary>
+    public static void UsePointBuy(Character c)
+    {
+        c.ScoreMode = "pointbuy";
+        var options = BonusOptions(c);
+        c.BaseScores = null;
+        Apply(c, Enumerable.Repeat(PointBuyMin, StandardArray.Length).ToArray(),
+            options.Count > 0 ? options[0].Bonus : new int[StandardArray.Length]);
+    }
+
+    /// <summary>Changes one point buy score. Returns false if it would leave the 8 to 15 range or overspend the 27 points.</summary>
+    public static bool SetPointBuy(Character c, Ability a, int value)
+    {
+        if (!IsPointBuy(c) || value < PointBuyMin || value > PointBuyMax) return false;
+        var next = (int[])c.BaseScores!.Clone();
+        next[(int)a] = value;
+        if (PointsSpent(next) > PointBuyBudget) return false;
+        Apply(c, next, c.BonusScores ?? new int[StandardArray.Length]);
+        return true;
+    }
+
+    /// <summary>The player types the final scores (rolled, or a character built elsewhere). Nothing is checked.</summary>
+    public static void UseManual(Character c)
+    {
+        c.ScoreMode = "manual";
+        c.BaseScores = null;
+        c.BonusScores = null;
+    }
+
+    public static void UseArray(Character c)
+    {
+        c.ScoreMode = "array";
+        var options = BonusOptions(c);
+        c.BaseScores = null;
+        Apply(c, Suggested(c), options.Count > 0 ? options[0].Bonus : new int[StandardArray.Length]);
     }
 }

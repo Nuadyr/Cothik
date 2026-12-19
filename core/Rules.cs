@@ -69,29 +69,87 @@ public static class Rules
 
     public static int AbilityBonus(Character c, Ability a) => AbilityMod(c.Get(a));
 
-    public static int SaveBonus(Character c, Ability a)
+    /// <summary>Each level of Exhaustion takes 2 off every D20 Test (d20 rolls).</summary>
+    public static int ExhaustionPenalty(Character c) => -2 * c.Exhaustion;
+
+    /// <summary>Saving throw proficiency: the class's two saves, plus Resilient, Disciplined Survivor and Slippery Mind.</summary>
+    public static bool SaveProficient(Character c, Ability a)
     {
         var k = GameData.FindClass(c.ClassName);
-        bool prof = k != null && k.SavingThrows.Any(s => Abilities.FromName(s) == a);
-        return AbilityBonus(c, a) + (prof ? ProficiencyBonus(c.Level) : 0) + Effects.MagicProtection(c);
+        if (k != null && k.SavingThrows.Any(s => Abilities.FromName(s) == a)) return true;
+        if (c.ExtraSaves.Any(s => Abilities.FromName(s) == a)) return true;
+        if (c.ClassName == "Monk" && c.Level >= 14) return true;
+        return c.ClassName == "Rogue" && c.Level >= 15 && (a == Ability.Wis || a == Ability.Cha);
     }
 
+    /// <summary>A Paladin's Aura of Protection adds the Charisma modifier (at least +1) to their saves from level 6.</summary>
+    public static int AuraBonus(Character c) =>
+        c.ClassName == "Paladin" && c.Level >= 6 && !Conditions.Has(c, "Incapacitated") ? Math.Max(1, AbilityBonus(c, Ability.Cha)) : 0;
+
+    public static int SaveBonus(Character c, Ability a) =>
+        AbilityBonus(c, a) + (SaveProficient(c, a) ? ProficiencyBonus(c.Level) : 0) + AuraBonus(c) + ExhaustionPenalty(c);
+
+    static bool Named(IEnumerable<string> list, string name) =>
+        list.Any(s => string.Equals(s, name, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Skills the background gives, from the Player's Handbook data.</summary>
+    public static IReadOnlyList<string> BackgroundSkills(Character c) =>
+        GameData.FindBackground(c.Background)?.SkillProficiencies ?? new List<string>();
+
+    /// <summary>Proficient through the class picks, the background, or a species, feat or subclass pick.</summary>
     public static bool HasSkill(Character c, string skill) =>
-        c.SkillProficiencies.Any(s => string.Equals(s, skill, StringComparison.OrdinalIgnoreCase));
+        Named(c.SkillProficiencies, skill) || Named(c.ExtraSkills, skill) || Named(BackgroundSkills(c), skill);
+
+    public static bool HasExpertise(Character c, string skill) => HasSkill(c, skill) && Named(c.Expertise, skill);
+
+    /// <summary>How many Expertise picks the class has earned.</summary>
+    public static int ExpertiseAllowed(Character c) => c.ClassName switch
+    {
+        "Rogue" => c.Level >= 6 ? 4 : 2,
+        "Bard" => c.Level >= 9 ? 4 : c.Level >= 2 ? 2 : 0,
+        "Ranger" => c.Level >= 9 ? 3 : c.Level >= 2 ? 1 : 0,
+        "Wizard" => c.Level >= 2 ? 1 : 0,
+        _ => 0,
+    };
+
+    /// <summary>Skills a character may take Expertise in. A Wizard's Scholar is limited to knowledge skills.</summary>
+    public static List<string> ExpertiseOptions(Character c)
+    {
+        var knowledge = new[] { "Arcana", "History", "Investigation", "Medicine", "Nature", "Religion" };
+        return Skills.Select(s => s.Name).Where(n => HasSkill(c, n) && (c.ClassName != "Wizard" || knowledge.Contains(n))).ToList();
+    }
+
+    /// <summary>How many extra skill picks species, feats and subclass give (Skillful, Keen Senses, Skilled, Bonus Proficiencies).</summary>
+    public static int ExtraSkillSlots(Character c)
+    {
+        var sp = GameData.FindSpecies(c.Species)?.Effects;
+        int n = sp == null ? 0 : sp.AnySkills + (sp.SkillOptions != null ? 1 : 0);
+        n += Features.FeatSum(c, e => e.ExtraSkills);
+        if (c.ClassName == "Bard" && Features.HasSubclassFeature(c, "Bonus Proficiencies")) n += 3;
+        if (c.ClassName == "Barbarian" && c.Level >= 3) n += 1; // Primal Knowledge
+        return n;
+    }
 
     public static int SkillBonus(Character c, string skill)
     {
         var a = SkillAbility(skill);
         int baseMod = a == null ? 0 : AbilityBonus(c, a.Value);
-        return baseMod + (HasSkill(c, skill) ? ProficiencyBonus(c.Level) : 0);
+        int pb = ProficiencyBonus(c.Level);
+        int bonus = HasExpertise(c, skill) ? 2 * pb : HasSkill(c, skill) ? pb : Features.JackOfAllTrades(c) ? pb / 2 : 0;
+        return baseMod + bonus + ExhaustionPenalty(c);
     }
 
-    /// <summary>To-hit bonus for a weapon: Strength or Dexterity modifier, plus proficiency if trained.</summary>
-    public static int WeaponAttackBonus(Character c, Weapon w) =>
-        AbilityBonus(c, w.UsesDex ? Ability.Dex : Ability.Str) + (w.Proficient ? ProficiencyBonus(c.Level) : 0);
+    public static bool IsRanged(Weapon w) =>
+        Gear.FindWeaponData(w.Name)?.Ranged ?? FindWeapon(w.Name)?.Ranged ?? false;
 
-    /// <summary>Initiative is a Dexterity check (p.23).</summary>
-    public static int InitiativeBonus(Character c) => AbilityBonus(c, Ability.Dex) + (Effects.Has(c, "Alert") ? ProficiencyBonus(c.Level) : 0);
+    /// <summary>To-hit bonus for a weapon: the right ability modifier, proficiency if trained, magic bonus, Archery, less Exhaustion.</summary>
+    public static int WeaponAttackBonus(Character c, Weapon w) =>
+        AbilityBonus(c, Gear.AttackAbility(c, w)) + (w.Proficient ? ProficiencyBonus(c.Level) : 0) + w.MagicBonus +
+        (IsRanged(w) ? Features.FeatSum(c, e => e.RangedAttack) : 0) + ExhaustionPenalty(c);
+
+    /// <summary>Initiative is a Dexterity check (p.23). Alert adds the proficiency bonus.</summary>
+    public static int InitiativeBonus(Character c) =>
+        AbilityBonus(c, Ability.Dex) + (Features.FeatAny(c, e => e.InitiativePb) ? ProficiencyBonus(c.Level) : 0) + ExhaustionPenalty(c);
 
     /// <summary>10 + the Perception bonus (App. C, p.372).</summary>
     public static int PassivePerception(Character c) => 10 + SkillBonus(c, "Perception");
@@ -120,7 +178,7 @@ public static class Rules
     public static int? SpellAttackBonus(Character c)
     {
         var a = SpellcastingAbility(c);
-        return a == null ? null : AbilityBonus(c, a.Value) + ProficiencyBonus(c.Level);
+        return a == null ? null : AbilityBonus(c, a.Value) + ProficiencyBonus(c.Level) + ExhaustionPenalty(c);
     }
 
     /// <summary>Con save, DC 10 or half the damage (rounded down), whichever is higher, max 30 (App. C, p.363).</summary>
@@ -193,12 +251,8 @@ public static class Rules
     public static WeaponTemplate? FindWeapon(string? name) =>
         WeaponList.FirstOrDefault(w => string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase));
 
-    /// <summary>Suggested "I'm proficient" tick: the class lists Simple or Martial weapons. The player can change it.</summary>
-    public static bool WeaponDefaultProficient(Character c, WeaponTemplate w)
-    {
-        var prof = GameData.FindClass(c.ClassName)?.WeaponProficiencies ?? "";
-        return prof.Contains(w.Martial ? "Martial" : "Simple", StringComparison.OrdinalIgnoreCase);
-    }
+    /// <summary>Suggested "I'm proficient" tick, from the class's weapon list. Monks and Rogues are limited to Light or Finesse Martial weapons.</summary>
+    public static bool WeaponDefaultProficient(Character c, WeaponTemplate w) => Gear.WeaponTrained(c, w.Name);
 
     /// <summary>The class's starting equipment options, each like "A: Greataxe, 4 Handaxes, ...".</summary>
     public static IReadOnlyList<string> StarterKits(Character c) =>
@@ -230,10 +284,12 @@ public static class Rules
             if (t == null || found.Any(f => f.Name == t.Name)) continue;
             found.Add(new Weapon { Name = t.Name, DamageDice = t.Dice, UsesDex = t.UsesDexByDefault, Proficient = WeaponDefaultProficient(c, t) });
         }
-        if (found.Count == 0)
+        // A Monk's best attack is the Unarmed Strike, so it comes first. Anyone with no weapon in the kit has it too.
+        if (found.Count == 0 || c.ClassName == "Monk")
         {
             var u = FindWeapon("Unarmed Strike")!;
-            found.Add(new Weapon { Name = u.Name, DamageDice = u.Dice, UsesDex = false, Proficient = true });
+            if (!found.Any(f => f.Name == u.Name))
+                found.Insert(0, new Weapon { Name = u.Name, DamageDice = u.Dice, UsesDex = c.ClassName == "Monk", Proficient = true });
         }
         return found;
     }

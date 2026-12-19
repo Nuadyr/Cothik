@@ -4,10 +4,11 @@ By Nuadyr. An Android app for first-time and regular players of the **2024 Playe
 It never rolls dice. It looks at your character and says things like *"Roll one d20, add +5"* so you use your own physical dice.
 
 **What works now**
-- Character tab: a short list (Who are you, What can you do, How good are you, What are you trained in, What do you carry, Notes, All my numbers). A new character is walked through the five steps one page at a time with Back / Next; afterwards each row opens its page. Name, species, background, class (dropdowns), level, ability scores, skill proficiencies, weapons (picked from the Player's Handbook weapon list, with damage dice and Dexterity filled in for you), class guide. Saved automatically on the device.
-- Play tab: one flat screen for use mid-session, no menus. Hit Points on top, then one-tap buttons that already show your number: weapon attacks, initiative, death save, short-rest Hit Die, the six saving throws, a concentration check, your trained skills ("Show all skills" for the rest) and passive Perception. The answer pins above the tab bar, so the buttons never move; tapping another button replaces it.
-- Level up: the Character tab has an XP counter (Add XP) and a **Level up** button for milestone tables; the Play tab shows a banner when XP is enough. The guide is one short screen per decision, each opening on a suggestion worked out from your own class, scores and Hit Die: Hit Points (average pre-selected, or enter your own roll), new features (once the data is filled), Ability Score Improvement (suggested scores, or choose your own, or record a feat), subclass. Undo is offered afterwards.
-- Spells tab: search by name (class and level filters under "Show all spells"); tap a spell to see your spell save DC / attack bonus and which dice to roll.
+- Character tab: a short list (Who are you, What can you do, How good are you, What are you trained in, What do you carry; then Armour, items and coins, Features and traits, Feats and picks, Languages and tools, Notes, All my numbers, Characters and backup). A new character is walked through the five steps one page at a time with Back / Next; afterwards each row opens its page. Ability scores come from the standard set, point buy, or numbers you type, and an item can set a score. Saved automatically on the device.
+- Several characters, with back up to a file and restore from a file (Characters and backup).
+- Play tab: one flat screen for use mid-session. Hit Points with damage, heal and temporary HP, Armor Class, Speed, death saves with a tally, Heroic Inspiration, Exhaustion, conditions, concentration, Short and Long Rest (with Undo), limited-use features (Rage, Second Wind, Focus Points, Channel Divinity and so on) as counters, then one-tap buttons that show your number: weapon attacks (magic bonus, versatile, Weapon Mastery, Extra Attack, Sneak Attack, Rage and Martial Arts reminders), initiative, death save, concentration, six saving throws, six ability checks, your skills (Expertise and Jack of All Trades included) and passive Perception. The answer pins above the tab bar.
+- Level up: one short screen per decision: Hit Points, features (class and subclass), Ability Score Improvement or a feat from the list (Epic Boon at level 19, up to 30), subclass, and the new spell counts. Level 20 applies Primal Champion and Body and Mind. Undo is offered afterwards.
+- Spells tab: My spells (slots you tap down, prepared spells and cantrips, Cast at a chosen level with scaled damage and healing) and Browse all (search, filters, add to my spells).
 - If the app ever crashes, the next launch shows the error text on screen so it can be reported.
 
 ## UX rules (keep new features inside these)
@@ -17,18 +18,18 @@ It never rolls dice. It looks at your character and says things like *"Roll one 
 - Detail is collapsed by default ("How this is worked out", "More about <class>", "Show all skills"). The only exception is anything safety-critical to a beginner (death save rules), flagged with `RollPrompt.ExpandDetails`.
 - Tapping the tab you are already on returns it to its start (Play: closes the result).
 
-**Not built yet:** species and background features, one-line summaries for class features (names and levels are in the data), spells step in the level-up guide, spell slots, inventory.
+**Not built yet:** multiclassing; features of the 36 subclasses that are not in the free SRD; spell descriptions (by design, the book has them); healing and scaling hints for spells outside the SRD; feat benefits other than the ones listed in `data/PROVENANCE.md`.
 
 ## Layout
 - `core/` - C# rules and advice engine (`Cothik.Core`, no UI, unit tested)
 - `app/` - C# Android app (.NET 10 for Android, native views)
 - `tests/` - xUnit tests for the engine
 - `data/` - structured mechanics: classes, spells, backgrounds, feats, species (see `data/PROVENANCE.md`)
-- `tools/` - Python: `validate_data.py` checks the data files
+- `tools/` - Python: `validate_data.py` checks the data files; `build_srd_data.py` rebuilds the SRD-based files
 
 ## Build
 - CI: push to GitHub; the **Build APK** workflow tests, builds and uploads one signed `Cothik.apk`. Tag `v0.1.0` to attach it to a release.
-- Signing: add repo secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` (optional `ANDROID_KEY_ALIAS`), otherwise a throwaway key is used (updates will not install over older builds).
+- Signing: add repo secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` (optional `ANDROID_KEY_ALIAS`), otherwise a throwaway key is used (updates will not install over older builds, and Android removes the saved characters when you uninstall to install one). **Back up your characters first** (Characters and backup), or set the secrets once so updates install over the top. To make a key: `keytool -genkeypair -keystore release.jks -alias release -keyalg RSA -keysize 2048 -validity 10000`, then `base64 -w0 release.jks` for the secret.
 - Local: `scripts/build-apk.sh` (needs the .NET 10 SDK and a JDK).
 - Tests only: `dotnet test tests/Cothik.Core.Tests/Cothik.Core.Tests.csproj`
 - Android package id: `com.nuadyr.cothik`

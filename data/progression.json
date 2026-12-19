@@ -1,0 +1,5090 @@
+{
+ "Barbarian": [
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 2,
+    "rage_damage_bonus": 2,
+    "weapon_mastery": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 2,
+    "rage_damage_bonus": 2,
+    "weapon_mastery": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 3,
+    "rage_damage_bonus": 2,
+    "weapon_mastery": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 3,
+    "rage_damage_bonus": 2,
+    "weapon_mastery": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 3,
+    "rage_damage_bonus": 2,
+    "weapon_mastery": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 4,
+    "rage_damage_bonus": 2,
+    "weapon_mastery": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 4,
+    "rage_damage_bonus": 2,
+    "weapon_mastery": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 4,
+    "rage_damage_bonus": 2,
+    "weapon_mastery": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 4,
+    "rage_damage_bonus": 3,
+    "weapon_mastery": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 4,
+    "rage_damage_bonus": 3,
+    "weapon_mastery": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 4,
+    "rage_damage_bonus": 3,
+    "weapon_mastery": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 5,
+    "rage_damage_bonus": 3,
+    "weapon_mastery": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 5,
+    "rage_damage_bonus": 3,
+    "weapon_mastery": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 5,
+    "rage_damage_bonus": 3,
+    "weapon_mastery": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 5,
+    "rage_damage_bonus": 3,
+    "weapon_mastery": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 5,
+    "rage_damage_bonus": 4,
+    "weapon_mastery": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 6,
+    "rage_damage_bonus": 4,
+    "weapon_mastery": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 6,
+    "rage_damage_bonus": 4,
+    "weapon_mastery": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 6,
+    "rage_damage_bonus": 4,
+    "weapon_mastery": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "rage_count": 6,
+    "rage_damage_bonus": 4,
+    "weapon_mastery": 4
+   }
+  }
+ ],
+ "Bard": [
+  {
+   "cantrips": 2,
+   "prepared": 4,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 6
+   }
+  },
+  {
+   "cantrips": 2,
+   "prepared": 5,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 6
+   }
+  },
+  {
+   "cantrips": 2,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 6
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 6
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 8
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 8
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 8
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 8
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 14,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 8
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 15,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 10
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 16,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 10
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 16,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 10
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 17,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 10
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 17,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 10
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 18,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 12
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 18,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "extra": {
+    "bardic_inspiration_die": 12
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 19,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "bardic_inspiration_die": 12
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 20,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "bardic_inspiration_die": 12
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 21,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "bardic_inspiration_die": 12
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 22,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "extra": {
+    "bardic_inspiration_die": 12
+   }
+  }
+ ],
+ "Cleric": [
+  {
+   "cantrips": 3,
+   "prepared": 4,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 0
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 5,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 14,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 15,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 16,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 16,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 17,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 17,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 18,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 18,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 19,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 20,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "channel_divinity_charges": 4
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 21,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "channel_divinity_charges": 4
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 22,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "extra": {
+    "channel_divinity_charges": 4
+   }
+  }
+ ],
+ "Druid": [
+  {
+   "cantrips": 2,
+   "prepared": 4,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 0
+   }
+  },
+  {
+   "cantrips": 2,
+   "prepared": 5,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 2
+   }
+  },
+  {
+   "cantrips": 2,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 2
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 2
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 2
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 14,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 15,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 16,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 16,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 17,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 17,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 18,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 18,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "extra": {
+    "wild_shape_uses": 3
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 19,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "wild_shape_uses": 4
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 20,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "wild_shape_uses": 4
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 21,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "wild_shape_uses": 4
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 22,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "extra": {
+    "wild_shape_uses": 4
+   }
+  }
+ ],
+ "Fighter": [
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 2,
+    "weapon_mastery": 3,
+    "action_surge_uses": 0,
+    "indomitable_uses": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 2,
+    "weapon_mastery": 3,
+    "action_surge_uses": 1,
+    "indomitable_uses": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 2,
+    "weapon_mastery": 3,
+    "action_surge_uses": 1,
+    "indomitable_uses": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 3,
+    "weapon_mastery": 4,
+    "action_surge_uses": 1,
+    "indomitable_uses": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 3,
+    "weapon_mastery": 4,
+    "action_surge_uses": 1,
+    "indomitable_uses": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 3,
+    "weapon_mastery": 4,
+    "action_surge_uses": 1,
+    "indomitable_uses": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 3,
+    "weapon_mastery": 4,
+    "action_surge_uses": 1,
+    "indomitable_uses": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 3,
+    "weapon_mastery": 4,
+    "action_surge_uses": 1,
+    "indomitable_uses": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 3,
+    "weapon_mastery": 4,
+    "action_surge_uses": 1,
+    "indomitable_uses": 1
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 5,
+    "action_surge_uses": 1,
+    "indomitable_uses": 1
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 5,
+    "action_surge_uses": 1,
+    "indomitable_uses": 1
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 5,
+    "action_surge_uses": 1,
+    "indomitable_uses": 1
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 5,
+    "action_surge_uses": 1,
+    "indomitable_uses": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 5,
+    "action_surge_uses": 1,
+    "indomitable_uses": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 5,
+    "action_surge_uses": 1,
+    "indomitable_uses": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 6,
+    "action_surge_uses": 1,
+    "indomitable_uses": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 6,
+    "action_surge_uses": 2,
+    "indomitable_uses": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 6,
+    "action_surge_uses": 2,
+    "indomitable_uses": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 6,
+    "action_surge_uses": 2,
+    "indomitable_uses": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "second_wind_uses": 4,
+    "weapon_mastery": 6,
+    "action_surge_uses": 2,
+    "indomitable_uses": 3
+   }
+  }
+ ],
+ "Monk": [
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 6,
+    "focus_points": 0,
+    "unarmored_movement_bonus": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 6,
+    "focus_points": 2,
+    "unarmored_movement_bonus": 10
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 6,
+    "focus_points": 3,
+    "unarmored_movement_bonus": 10
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 6,
+    "focus_points": 4,
+    "unarmored_movement_bonus": 10
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 8,
+    "focus_points": 5,
+    "unarmored_movement_bonus": 10
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 8,
+    "focus_points": 6,
+    "unarmored_movement_bonus": 15
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 8,
+    "focus_points": 7,
+    "unarmored_movement_bonus": 15
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 8,
+    "focus_points": 8,
+    "unarmored_movement_bonus": 15
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 8,
+    "focus_points": 9,
+    "unarmored_movement_bonus": 15
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 8,
+    "focus_points": 10,
+    "unarmored_movement_bonus": 20
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 10,
+    "focus_points": 11,
+    "unarmored_movement_bonus": 20
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 10,
+    "focus_points": 12,
+    "unarmored_movement_bonus": 20
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 10,
+    "focus_points": 13,
+    "unarmored_movement_bonus": 20
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 10,
+    "focus_points": 14,
+    "unarmored_movement_bonus": 25
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 10,
+    "focus_points": 15,
+    "unarmored_movement_bonus": 25
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 10,
+    "focus_points": 16,
+    "unarmored_movement_bonus": 25
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 12,
+    "focus_points": 17,
+    "unarmored_movement_bonus": 25
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 12,
+    "focus_points": 18,
+    "unarmored_movement_bonus": 30
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 12,
+    "focus_points": 19,
+    "unarmored_movement_bonus": 30
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "martial_arts_die": 12,
+    "focus_points": 20,
+    "unarmored_movement_bonus": 30
+   }
+  }
+ ],
+ "Paladin": [
+  {
+   "cantrips": 0,
+   "prepared": 2,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 3,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 0
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 4,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 5,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 14,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 14,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 15,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 15,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "channel_divinity_charges": 3
+   }
+  }
+ ],
+ "Ranger": [
+  {
+   "cantrips": 0,
+   "prepared": 2,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 3,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 4,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 5,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 5
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 5
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 5
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 5
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 14,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 6
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 14,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 6
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 15,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 6
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 15,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "favored_enemies": 6
+   }
+  }
+ ],
+ "Rogue": [
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 1
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 1
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 2
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 3
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 4
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 5
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 5
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 6
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 6
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 7
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 7
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 8
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 8
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 9
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 9
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 10
+   }
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sneak_attack_dice": 10
+   }
+  }
+ ],
+ "Sorcerer": [
+  {
+   "cantrips": 4,
+   "prepared": 2,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 0
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 4,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 2
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 3
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 4
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 5
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 6
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 7
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 8
+   }
+  },
+  {
+   "cantrips": 5,
+   "prepared": 14,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 9
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 15,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 10
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 16,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 11
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 16,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 12
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 17,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 13
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 17,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 14
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 18,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 15
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 18,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "extra": {
+    "sorcery_points": 16
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 19,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "sorcery_points": 17
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 20,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "sorcery_points": 18
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 21,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "extra": {
+    "sorcery_points": 19
+   }
+  },
+  {
+   "cantrips": 6,
+   "prepared": 22,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "extra": {
+    "sorcery_points": 20
+   }
+  }
+ ],
+ "Warlock": [
+  {
+   "cantrips": 2,
+   "prepared": 2,
+   "slots": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 1
+   }
+  },
+  {
+   "cantrips": 2,
+   "prepared": 3,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 3
+   }
+  },
+  {
+   "cantrips": 2,
+   "prepared": 4,
+   "slots": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 3
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 5,
+   "slots": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 3
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 6,
+   "slots": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 5
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 7,
+   "slots": [
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 5
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 8,
+   "slots": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 6
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 9,
+   "slots": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 6
+   }
+  },
+  {
+   "cantrips": 3,
+   "prepared": 10,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 7
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 10,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 7
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 11,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 7
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 11,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 8
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 12,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 8
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 12,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 8
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 13,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 9
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 13,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 9
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 14,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 9
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 14,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 10
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 15,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 10
+   }
+  },
+  {
+   "cantrips": 4,
+   "prepared": 15,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {
+    "eldritch_invocations": 10
+   }
+  }
+ ],
+ "Wizard": [
+  {
+   "cantrips": 3,
+   "prepared": 4,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 5,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 4,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 4,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 4,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 4,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 4,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 4,
+   "prepared": 14,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 15,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 16,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 16,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 17,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 17,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 18,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 18,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 19,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 20,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 21,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 5,
+   "prepared": 22,
+   "slots": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "extra": {}
+  }
+ ],
+ "Eldritch Knight": [
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 3,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 4,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 4,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 4,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 5,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 8,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 8,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 13,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  }
+ ],
+ "Arcane Trickster": [
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 0,
+   "prepared": 0,
+   "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 3,
+   "slots": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 4,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 4,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 4,
+   "slots": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 5,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 2,
+   "prepared": 6,
+   "slots": [
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 7,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 8,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 8,
+   "slots": [
+    4,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 9,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 10,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 11,
+   "slots": [
+    4,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 12,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  },
+  {
+   "cantrips": 3,
+   "prepared": 13,
+   "slots": [
+    4,
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra": {}
+  }
+ ]
+}
