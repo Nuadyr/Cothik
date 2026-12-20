@@ -6,40 +6,48 @@ public class BonusTests
 {
     static readonly Ability[] Soldier = { Ability.Str, Ability.Dex, Ability.Con };
 
+    static List<(string Label, int[] Bonus)> OptionsFor(string background) =>
+        CharacterBuild.BonusOptions(new Character { Background = background });
+
     [Fact]
-    public void BackgroundListsItsThreeAbilities()
+    public void NoBackgroundMeansNoBonusOptions()
     {
-        Assert.Equal(Soldier, CharacterBuild.BonusAbilities(new Character { Background = "Soldier" }));
-        Assert.Empty(CharacterBuild.BonusAbilities(new Character { Background = "" }));
+        Assert.Empty(OptionsFor(""));
+        Assert.Empty(OptionsFor("Not A Background"));
     }
 
     [Fact]
-    public void PickingTheOtherHolderSwapsTheTwo()
+    public void BackgroundBonusStaysOnItsThreeAbilities()
     {
-        var start = CharacterBuild.SplitBonus(Ability.Str, Ability.Dex);
-        Assert.Equal(CharacterBuild.SplitBonus(Ability.Dex, Ability.Str), CharacterBuild.MoveBonus(start, Ability.Dex, 2));
-        Assert.Equal(CharacterBuild.SplitBonus(Ability.Dex, Ability.Str), CharacterBuild.MoveBonus(start, Ability.Str, 1));
+        foreach (var option in OptionsFor("Soldier"))
+            for (int i = 0; i < option.Bonus.Length; i++)
+                if (!Soldier.Contains((Ability)i)) Assert.Equal(0, option.Bonus[i]);
     }
 
     [Fact]
-    public void PickingTheThirdAbilityMovesOnlyThatPart()
+    public void EveryOptionIsPlusTwoPlusOneOrPlusOneAcrossAllThree()
     {
-        var start = CharacterBuild.SplitBonus(Ability.Str, Ability.Dex);
-        Assert.Equal(CharacterBuild.SplitBonus(Ability.Con, Ability.Dex), CharacterBuild.MoveBonus(start, Ability.Con, 2));
-        Assert.Equal(CharacterBuild.SplitBonus(Ability.Str, Ability.Con), CharacterBuild.MoveBonus(start, Ability.Con, 1));
-        Assert.Equal(start, CharacterBuild.MoveBonus(start, Ability.Str, 2));
+        var options = OptionsFor("Soldier");
+        Assert.Equal(7, options.Count); // 3 choices for the +2, 2 for the +1, and +1 on each
+        Assert.Equal(7, options.Select(o => string.Join(",", o.Bonus)).Distinct().Count());
+        foreach (var option in options)
+        {
+            var parts = option.Bonus.Where(b => b > 0).OrderByDescending(b => b).ToArray();
+            Assert.True(parts.SequenceEqual(new[] { 2, 1 }) || parts.SequenceEqual(new[] { 1, 1, 1 }));
+        }
     }
 
     [Fact]
-    public void EveryChoiceTheScreenCanMakeIsALegalOption()
+    public void EveryBackgroundInTheDataHasSevenLegalOptionsOnItsListedAbilities()
     {
-        var c = new Character { Background = "Soldier" };
-        var legal = CharacterBuild.BonusOptions(c).Select(o => string.Join(",", o.Bonus)).ToHashSet();
-        Assert.Equal(7, legal.Count);
-        Assert.Contains(string.Join(",", CharacterBuild.SpreadBonus(Soldier)), legal);
-        foreach (var option in CharacterBuild.BonusOptions(c).Where(o => o.Bonus.Contains(2)))
-            foreach (var to in Soldier)
-                foreach (var amount in new[] { 1, 2 })
-                    Assert.Contains(string.Join(",", CharacterBuild.MoveBonus(option.Bonus, to, amount)), legal);
+        foreach (var bg in GameData.BackgroundList)
+        {
+            var listed = bg.AbilityScores.Select(Abilities.FromName).Select(a => (int)a!.Value).ToHashSet();
+            var options = OptionsFor(bg.Name);
+            Assert.Equal(7, options.Count);
+            foreach (var option in options)
+                for (int i = 0; i < option.Bonus.Length; i++)
+                    if (!listed.Contains(i)) Assert.Equal(0, option.Bonus[i]);
+        }
     }
 }
