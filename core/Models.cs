@@ -140,6 +140,8 @@ public sealed class Character
     // ---- Resources and spells
     /// <summary>How many uses of each limited-use feature are spent (key = resource id).</summary>
     public Dictionary<string, int> ResourceUsed { get; set; } = new();
+    /// <summary>Free-form sheet entries (species choices, equipment flags, used-up counters), by key.</summary>
+    public Dictionary<string, string> Sheet { get; set; } = new();
     /// <summary>Spell slots spent, one entry per spell level 1-9.</summary>
     public int[] SlotsUsed { get; set; } = new int[9];
     public List<string> PreparedSpells { get; set; } = new();
@@ -446,6 +448,7 @@ public static class CharacterStore
         c.PreparedSpells ??= new List<string>();
         c.KnownCantrips ??= new List<string>();
         c.ResourceUsed ??= new Dictionary<string, int>();
+        c.Sheet ??= new Dictionary<string, string>();
         c.Armor ??= "";
         c.SpeciesChoice ??= "";
         c.FightingStyle ??= "";
