@@ -54,52 +54,23 @@ public static class CharacterBuild
         return c.Level >= superiorLevel ? superior : improved;
     }
 
-    public const int MajorBonus = 2, MinorBonus = 1;
-
-    /// <summary>The three abilities the chosen background can raise. Empty if no background is chosen.</summary>
-    public static Ability[] BonusAbilities(Character c) =>
-        Backgrounds.TryGetValue(c.Background.Trim(), out var three) ? (Ability[])three.Clone() : Array.Empty<Ability>();
-
-    /// <summary>+2 to one ability and +1 to another.</summary>
-    public static int[] SplitBonus(Ability major, Ability minor)
-    {
-        var b = new int[StandardArray.Length];
-        b[(int)major] = MajorBonus;
-        b[(int)minor] = MinorBonus;
-        return b;
-    }
-
-    /// <summary>+1 to each of the given abilities.</summary>
-    public static int[] SpreadBonus(Ability[] abilities)
-    {
-        var b = new int[StandardArray.Length];
-        foreach (var a in abilities) b[(int)a] = MinorBonus;
-        return b;
-    }
-
-    /// <summary>Gives <paramref name="amount"/> to an ability, swapping with whoever held it. A spread bonus has no +2 holder and is returned unchanged.</summary>
-    public static int[] MoveBonus(int[] bonus, Ability to, int amount)
-    {
-        var next = (int[])bonus.Clone();
-        int held = next[(int)to];
-        int holder = Array.IndexOf(next, amount);
-        if (held == amount || holder < 0) return next;
-        next[holder] = held;
-        next[(int)to] = amount;
-        return next;
-    }
-
     /// <summary>Every legal way to spend the background bonus. Empty if no background is chosen.</summary>
     public static List<(string Label, int[] Bonus)> BonusOptions(Character c)
     {
         var list = new List<(string, int[])>();
-        var three = BonusAbilities(c);
-        if (three.Length == 0) return list;
+        if (!Backgrounds.TryGetValue(c.Background.Trim(), out var three)) return list;
         var primary = Priority(c)[0];
         foreach (var two in three.OrderByDescending(a => a == primary))
             foreach (var one in three.Where(a => a != two))
-                list.Add(($"+{MajorBonus} {two.Name()}, +{MinorBonus} {one.Name()}", SplitBonus(two, one)));
-        list.Add(($"+{MinorBonus} {three[0].Name()}, {three[1].Name()} and {three[2].Name()}", SpreadBonus(three)));
+            {
+                var b = new int[StandardArray.Length];
+                b[(int)two] = 2;
+                b[(int)one] = 1;
+                list.Add(($"+2 {two.Name()}, +1 {one.Name()}", b));
+            }
+        var all = new int[StandardArray.Length];
+        foreach (var a in three) all[(int)a] = 1;
+        list.Add(($"+1 {three[0].Name()}, {three[1].Name()} and {three[2].Name()}", all));
         return list;
     }
 

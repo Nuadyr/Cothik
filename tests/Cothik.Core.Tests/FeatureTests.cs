@@ -21,7 +21,7 @@ public class FeatureTests
         Assert.Equal(48, GameData.Classes.Sum(k => k.SubclassFeatures!.Count)); // all four subclasses of all twelve classes
         var c = new Character { ClassName = "Fighter", Level = 10, Subclass = "Champion" };
         Assert.Contains(Features.SubclassFeatures(c), f => f.Name == "Heroic Warrior");
-        Assert.DoesNotContain(Features.SubclassFeatures(c), f => f.Name == "Superior Critical"); // level 15
+        Assert.False(Features.SubclassFeatures(c).Any(f => f.Name == "Superior Critical")); // level 15
         // A subclass we have no data for shows a pointer to the book instead of nothing.
         var psi = new Character { ClassName = "Fighter", Level = 10, Subclass = "Homebrew Warrior" };
         Assert.Contains(Features.Sections(psi), s => s.Lines.Any(l => l.Name.Contains("Player's Handbook")));
@@ -217,7 +217,7 @@ public class SubclassDataTests
     public void EverySubclassHasFeaturesAtValidLevels()
     {
         foreach (var k in GameData.Classes)
-            foreach (var sub in k.Subclasses!)
+            foreach (var sub in k.Subclasses)
             {
                 Assert.True(k.SubclassFeatures!.ContainsKey(sub), $"{k.Name}: {sub} has no features");
                 var list = k.SubclassFeatures[sub];
@@ -235,7 +235,7 @@ public class SubclassDataTests
         var c = new Character { ClassName = "Fighter", Level = 3, Subclass = "Psi Warrior" };
         Assert.Contains(Features.Sections(c), s => s.Lines.Any(l => l.Name == "Check these in your book"));
         var champion = new Character { ClassName = "Fighter", Level = 3, Subclass = "Champion" };
-        Assert.DoesNotContain(Features.Sections(champion), s => s.Lines.Any(l => l.Name == "Check these in your book"));
+        Assert.False(Features.Sections(champion).Any(s => s.Lines.Any(l => l.Name == "Check these in your book")));
     }
 
     [Fact]
@@ -262,7 +262,7 @@ public class SubclassDataTests
         Assert.Equal(3, LimitedUse.For(diviner).First(r => r.Id == "portent-dice").Max);
         diviner.Level = 3;
         Assert.Equal(2, LimitedUse.For(diviner).First(r => r.Id == "portent-dice").Max);
-        Assert.DoesNotContain(LimitedUse.For(new Character { ClassName = "Wizard", Level = 3, Subclass = "Evoker" }), r => r.Id == "portent-dice");
+        Assert.False(LimitedUse.For(new Character { ClassName = "Wizard", Level = 3, Subclass = "Evoker" }).Any(r => r.Id == "portent-dice"));
     }
 
     [Fact]

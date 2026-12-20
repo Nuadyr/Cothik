@@ -193,7 +193,7 @@ public class PlayTests
         c.Exhaustion = 2;
         Assert.Equal(before - 4, Rules.SkillBonus(c, "Acrobatics"));
         Assert.Equal(20, Gear.Speed(c));
-        Assert.Equal(2 - 4, Rules.InitiativeBonus(c));
+        Assert.Equal(Rules.InitiativeBonus(c), 2 - 4);
     }
 
     [Fact]

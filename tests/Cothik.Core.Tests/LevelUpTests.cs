@@ -153,7 +153,7 @@ public class LevelUpPatchTests
     {
         var cleric = Make("Cleric", 2);
         Assert.Contains(LevelStep.Spells, LevelUp.Steps(cleric, 3)); // 2nd-level slots open
-        Assert.DoesNotContain(LevelStep.Spells, LevelUp.Steps(Make("Fighter", 2), 3));
+        Assert.False(LevelUp.Steps(Make("Fighter", 2), 3).Contains(LevelStep.Spells));
         var ek = new Character { ClassName = "Fighter", Level = 2, Subclass = "Eldritch Knight" };
         Assert.Contains(LevelStep.Spells, LevelUp.Steps(ek, 3));
     }

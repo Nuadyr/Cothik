@@ -146,7 +146,7 @@ public class GearTests
         var q = Advisor.WeaponAttack(r, new Weapon { Name = "Rapier", DamageDice = "1d8", UsesDex = true, Proficient = true });
         Assert.Contains(q.Tips, t => t.Contains("3d6"));
         var longsword = Advisor.WeaponAttack(r, new Weapon { Name = "Longsword", DamageDice = "1d8", Proficient = false });
-        Assert.DoesNotContain(longsword.Tips, t => t.Contains("Sneak Attack"));
+        Assert.False(longsword.Tips.Any(t => t.Contains("Sneak Attack")));
     }
 
     [Fact]
