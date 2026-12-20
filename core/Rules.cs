@@ -79,6 +79,7 @@ public static class Rules
         if (k != null && k.SavingThrows.Any(s => Abilities.FromName(s) == a)) return true;
         if (c.ExtraSaves.Any(s => Abilities.FromName(s) == a)) return true;
         if (c.ClassName == "Monk" && c.Level >= 14) return true;
+        if (a == Ability.Wis && Features.HasSubclassFeature(c, "Iron Mind")) return true;
         return c.ClassName == "Rogue" && c.Level >= 15 && (a == Ability.Wis || a == Ability.Cha);
     }
 
@@ -149,7 +150,8 @@ public static class Rules
 
     /// <summary>Initiative is a Dexterity check (p.23). Alert adds the proficiency bonus.</summary>
     public static int InitiativeBonus(Character c) =>
-        AbilityBonus(c, Ability.Dex) + (Features.FeatAny(c, e => e.InitiativePb) ? ProficiencyBonus(c.Level) : 0) + ExhaustionPenalty(c);
+        AbilityBonus(c, Ability.Dex) + (Features.FeatAny(c, e => e.InitiativePb) ? ProficiencyBonus(c.Level) : 0) +
+        (Features.HasSubclassFeature(c, "Dread Ambusher") ? AbilityBonus(c, Ability.Wis) : 0) + ExhaustionPenalty(c);
 
     /// <summary>10 + the Perception bonus (App. C, p.372).</summary>
     public static int PassivePerception(Character c) => 10 + SkillBonus(c, "Perception");

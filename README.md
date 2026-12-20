@@ -7,7 +7,7 @@ It never rolls dice. It looks at your character and says things like *"Roll one 
 - Character tab: a short list (Who are you, What can you do, How good are you, What are you trained in, What do you carry; then Armour, items and coins, Features and traits, Feats and picks, Languages and tools, Notes, All my numbers, Characters and backup). A new character is walked through the five steps one page at a time with Back / Next; afterwards each row opens its page. Ability scores come from the standard set, point buy, or numbers you type, and an item can set a score. Saved automatically on the device.
 - Several characters, with back up to a file and restore from a file (Characters and backup).
 - Play tab: one flat screen for use mid-session. Hit Points with damage, heal and temporary HP, Armor Class, Speed, death saves with a tally, Heroic Inspiration, Exhaustion, conditions, concentration, Short and Long Rest (with Undo), limited-use features (Rage, Second Wind, Focus Points, Channel Divinity and so on) as counters, then one-tap buttons that show your number: weapon attacks (magic bonus, versatile, Weapon Mastery, Extra Attack, Sneak Attack, Rage and Martial Arts reminders), initiative, death save, concentration, six saving throws, six ability checks, your skills (Expertise and Jack of All Trades included) and passive Perception. The answer pins above the tab bar.
-- Level up: one short screen per decision: Hit Points, features (class and subclass), Ability Score Improvement or a feat from the list (Epic Boon at level 19, up to 30), subclass, and the new spell counts. Level 20 applies Primal Champion and Body and Mind. Undo is offered afterwards.
+- Level up: one short screen per decision: Hit Points, features (class and subclass, all 48 subclasses), Ability Score Improvement or a feat from the list (Epic Boon at level 19, up to 30), subclass, and the new spell counts. Level 20 applies Primal Champion and Body and Mind. Undo is offered afterwards.
 - Spells tab: My spells (slots you tap down, prepared spells and cantrips, Cast at a chosen level with scaled damage and healing) and Browse all (search, filters, add to my spells).
 - If the app ever crashes, the next launch shows the error text on screen so it can be reported.
 
@@ -18,7 +18,7 @@ It never rolls dice. It looks at your character and says things like *"Roll one 
 - Detail is collapsed by default ("How this is worked out", "More about <class>", "Show all skills"). The only exception is anything safety-critical to a beginner (death save rules), flagged with `RollPrompt.ExpandDetails`.
 - Tapping the tab you are already on returns it to its start (Play: closes the result).
 
-**Not built yet:** multiclassing; features of the 36 subclasses that are not in the free SRD; spell descriptions (by design, the book has them); healing and scaling hints for spells outside the SRD; feat benefits other than the ones listed in `data/PROVENANCE.md`.
+**Not built yet:** multiclassing; the 8 subclasses flagged in `data/PROVENANCE.md` still need checking against the book; spell descriptions (by design, the book has them); healing and scaling hints for spells outside the SRD; feat benefits other than the ones listed in `data/PROVENANCE.md`.
 
 ## Layout
 - `core/` - C# rules and advice engine (`Cothik.Core`, no UI, unit tested)

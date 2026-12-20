@@ -183,6 +183,20 @@ public sealed class ClassInfo
     public List<ClassFeature>? Features { get; set; }
     /// <summary>Features by subclass name. Only subclasses from a source we can check are listed.</summary>
     public Dictionary<string, List<ClassFeature>>? SubclassFeatures { get; set; }
+    /// <summary>Subclasses whose features were written from memory of the rules and still need checking against the book.</summary>
+    public List<string>? UnverifiedSubclasses { get; set; }
+    /// <summary>Limited-use features of a subclass, by subclass name.</summary>
+    public Dictionary<string, List<SubclassResource>>? SubclassResources { get; set; }
+}
+
+public sealed class SubclassResource
+{
+    public string Name { get; set; } = "";
+    public int FromLevel { get; set; }
+    /// <summary>A number, "pb", "wis", "cha", "level+1", or "steps:3=4,7=5" (value from each level on).</summary>
+    public string Uses { get; set; } = "1";
+    public string Refresh { get; set; } = "long";
+    public string Note { get; set; } = "";
 }
 
 public sealed class ClassFeature

@@ -53,6 +53,13 @@ def check_play_data(classes, spells):
         for f in k.get("features", []):
             if not f.get("summary"):
                 err(f"class {k['name']}: feature '{f['name']}' has no summary")
+        for sub in k.get("subclasses", []):
+            if sub not in (k.get("subclass_features") or {}):
+                err(f"class {k['name']}: subclass '{sub}' has no features")
+        for sub, rs in (k.get("subclass_resources") or {}).items():
+            for r in rs:
+                if r.get("refresh") not in ("long", "short", "short1") or not isinstance(r.get("uses"), str):
+                    err(f"class {k['name']} {sub}: bad resource {r}")
         for sub, feats_ in (k.get("subclass_features") or {}).items():
             if sub not in k.get("subclasses", []):
                 err(f"class {k['name']}: subclass features for unknown subclass '{sub}'")

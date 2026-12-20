@@ -93,6 +93,47 @@ public static class LimitedUse
         if (sub == "Fiend Patron" && lvl >= 14) yield return new Def("Hurl Through Hell", 1, "long", "A Pact slot restores it.");
     }
 
+    static int ResolveUses(Character c, string spec)
+    {
+        if (spec.StartsWith("steps:", StringComparison.Ordinal))
+        {
+            int value = 0;
+            foreach (var pair in spec[6..].Split(',', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var parts = pair.Split('=');
+                if (parts.Length == 2 && int.TryParse(parts[0], out var from) && int.TryParse(parts[1], out var v) && c.Level >= from) value = v;
+            }
+            return value;
+        }
+        return spec.ToLowerInvariant() switch
+        {
+            "pb" => Rules.ProficiencyBonus(c.Level),
+            "level+1" => c.Level + 1,
+            "str" => Mod(c, Ability.Str),
+            "dex" => Mod(c, Ability.Dex),
+            "con" => Mod(c, Ability.Con),
+            "int" => Mod(c, Ability.Int),
+            "wis" => Mod(c, Ability.Wis),
+            "cha" => Mod(c, Ability.Cha),
+            _ => int.TryParse(spec, out var n) ? n : 1,
+        };
+    }
+
+    /// <summary>Limited-use features listed in the data for the chosen subclass. When a name appears twice, the later level wins.</summary>
+    static IEnumerable<Def> SubclassDataDefs(Character c)
+    {
+        var sub = CharacterBuild.Subclass(c);
+        var map = Features.Class(c)?.SubclassResources;
+        if (sub.Length == 0 || map == null) yield break;
+        var hit = map.FirstOrDefault(kv => string.Equals(kv.Key, sub, StringComparison.OrdinalIgnoreCase));
+        if (hit.Value == null) yield break;
+        foreach (var g in hit.Value.Where(r => r.FromLevel <= c.Level).GroupBy(r => r.Name))
+        {
+            var r = g.OrderBy(x => x.FromLevel).Last();
+            yield return new Def(r.Name, ResolveUses(c, r.Uses), r.Refresh, r.Note);
+        }
+    }
+
     static IEnumerable<Def> DataDefs(Character c)
     {
         var sp = Features.Species(c);
@@ -111,7 +152,7 @@ public static class LimitedUse
     public static List<ResourceStatus> For(Character c)
     {
         var list = new List<ResourceStatus>();
-        foreach (var d in ClassDefs(c).Concat(SubclassDefs(c)).Concat(DataDefs(c)))
+        foreach (var d in ClassDefs(c).Concat(SubclassDefs(c)).Concat(SubclassDataDefs(c)).Concat(DataDefs(c)))
         {
             if (d.Max <= 0) continue;
             string id = Slug(d.Name);

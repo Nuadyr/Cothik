@@ -45,6 +45,8 @@ public static class Gear
                 alts.Add((10 + dex + Rules.AbilityBonus(c, Ability.Con), $"10, Dex {S(dex)}, Con {S(Rules.AbilityBonus(c, Ability.Con))}"));
             if (c.ClassName == "Monk" && !c.Shield)
                 alts.Add((10 + dex + Rules.AbilityBonus(c, Ability.Wis), $"10, Dex {S(dex)}, Wis {S(Rules.AbilityBonus(c, Ability.Wis))}"));
+            if (c.ClassName == "Bard" && !c.Shield && Features.HasSubclassFeature(c, "Dazzling Footwork"))
+                alts.Add((10 + dex + Rules.AbilityBonus(c, Ability.Cha), $"10, Dex {S(dex)}, Cha {S(Rules.AbilityBonus(c, Ability.Cha))}"));
             if (c.ClassName == "Sorcerer" && Features.HasSubclassFeature(c, "Draconic Resilience"))
                 alts.Add((10 + dex + Rules.AbilityBonus(c, Ability.Cha), $"10, Dex {S(dex)}, Cha {S(Rules.AbilityBonus(c, Ability.Cha))}"));
             foreach (var a in alts) if (a.Ac > ac) { ac = a.Ac; how = a.How; }
@@ -123,10 +125,14 @@ public static class Gear
         return d != null && !d.Ranged && (!d.Martial || d.Has("Light"));
     }
 
+    /// <summary>Martial Arts needs no armour and no shield.</summary>
+    public static bool MartialArtsActive(Character c) =>
+        c.ClassName == "Monk" && FindArmor(c.Armor) == null && !c.Shield;
+
     /// <summary>The ability this attack uses. A Monk can use the better of Strength and Dexterity for Monk attacks.</summary>
     public static Ability AttackAbility(Character c, Weapon w)
     {
-        if (c.ClassName == "Monk" && IsMonkAttack(w))
+        if (MartialArtsActive(c) && IsMonkAttack(w))
             return Rules.AbilityBonus(c, Ability.Dex) >= Rules.AbilityBonus(c, Ability.Str) ? Ability.Dex : Ability.Str;
         return w.UsesDex ? Ability.Dex : Ability.Str;
     }
@@ -137,7 +143,7 @@ public static class Gear
         string dice = (w.DamageDice ?? "").Trim();
         var data = FindWeaponData(w.Name);
         if (w.TwoHanded && data?.VersatileDice != null) dice = data.VersatileDice;
-        int martial = Features.MartialArtsDie(c);
+        int martial = MartialArtsActive(c) ? Features.MartialArtsDie(c) : 0;
         if (martial > 0 && IsMonkAttack(w))
         {
             if (dice == "1" || dice.Length == 0) return $"1d{martial}";

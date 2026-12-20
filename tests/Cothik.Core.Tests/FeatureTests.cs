@@ -18,12 +18,12 @@ public class FeatureTests
     {
         var fighter = GameData.FindClass("Fighter")!;
         Assert.Equal(6, fighter.SubclassFeatures!["Champion"].Count);
-        Assert.Equal(12, GameData.Classes.Sum(k => k.SubclassFeatures!.Count));
+        Assert.Equal(48, GameData.Classes.Sum(k => k.SubclassFeatures!.Count)); // all four subclasses of all twelve classes
         var c = new Character { ClassName = "Fighter", Level = 10, Subclass = "Champion" };
         Assert.Contains(Features.SubclassFeatures(c), f => f.Name == "Heroic Warrior");
         Assert.False(Features.SubclassFeatures(c).Any(f => f.Name == "Superior Critical")); // level 15
         // A subclass we have no data for shows a pointer to the book instead of nothing.
-        var psi = new Character { ClassName = "Fighter", Level = 10, Subclass = "Psi Warrior" };
+        var psi = new Character { ClassName = "Fighter", Level = 10, Subclass = "Homebrew Warrior" };
         Assert.Contains(Features.Sections(psi), s => s.Lines.Any(l => l.Name.Contains("Player's Handbook")));
     }
 
@@ -208,5 +208,108 @@ public class ChoiceTests
         var c = new Character { ClassName = "Fighter", Species = "Human", SpeciesFeat = "Tough", Level = 2 };
         Assert.True(Features.HasFeat(c, "Tough"));
         Assert.Equal(Rules.MaxHp(new Character { ClassName = "Fighter", Species = "Human", Level = 2 }) + 4, Rules.MaxHp(c));
+    }
+}
+
+public class SubclassDataTests
+{
+    [Fact]
+    public void EverySubclassHasFeaturesAtValidLevels()
+    {
+        foreach (var k in GameData.Classes)
+            foreach (var sub in k.Subclasses)
+            {
+                Assert.True(k.SubclassFeatures!.ContainsKey(sub), $"{k.Name}: {sub} has no features");
+                var list = k.SubclassFeatures[sub];
+                Assert.True(list.Count >= 4, $"{sub} has {list.Count} features");
+                Assert.True(list.All(f => f.Level >= 3 && f.Level <= 20 && f.Name.Length > 0 && f.Summary.Length > 15), $"{sub} has a bad feature");
+                Assert.True(list.Min(f => f.Level) == 3, $"{sub} should start at level 3");
+            }
+    }
+
+    [Fact]
+    public void UncheckedSubclassesAreFlaggedAndTheRestAreNot()
+    {
+        var flagged = GameData.Classes.SelectMany(k => k.UnverifiedSubclasses ?? new List<string>()).OrderBy(x => x).ToList();
+        Assert.Equal(new[] { "Aberrant Sorcery", "Circle of the Stars", "Clockwork Sorcery", "Fey Wanderer", "Path of the Zealot", "Psi Warrior", "Soulknife", "Warrior of Mercy" }, flagged);
+        var c = new Character { ClassName = "Fighter", Level = 3, Subclass = "Psi Warrior" };
+        Assert.Contains(Features.Sections(c), s => s.Lines.Any(l => l.Name == "Check these in your book"));
+        var champion = new Character { ClassName = "Fighter", Level = 3, Subclass = "Champion" };
+        Assert.False(Features.Sections(champion).Any(s => s.Lines.Any(l => l.Name == "Check these in your book")));
+    }
+
+    [Fact]
+    public void SubclassResourcesFollowTheirRules()
+    {
+        var bm = new Character { ClassName = "Fighter", Level = 7, Subclass = "Battle Master" };
+        Assert.Equal(5, LimitedUse.For(bm).First(r => r.Id == "superiority-dice").Max);
+        bm.Level = 3;
+        Assert.Equal(4, LimitedUse.For(bm).First(r => r.Id == "superiority-dice").Max);
+        bm.Level = 15;
+        Assert.Equal(6, LimitedUse.For(bm).First(r => r.Id == "superiority-dice").Max);
+
+        var light = new Character { ClassName = "Cleric", Level = 3, Subclass = "Light Domain" };
+        light.Set(Ability.Wis, 16);
+        var flare = LimitedUse.For(light).First(r => r.Id == "warding-flare");
+        Assert.Equal(3, flare.Max);
+        Assert.Equal("long", flare.Refresh);
+        light.Level = 6;
+        Assert.Equal("short", LimitedUse.For(light).First(r => r.Id == "warding-flare").Refresh); // returns on a Short Rest from level 6
+
+        var celestial = new Character { ClassName = "Warlock", Level = 5, Subclass = "Celestial Patron" };
+        Assert.Equal(6, LimitedUse.For(celestial).First(r => r.Id == "healing-light").Max); // 1 + level
+        var diviner = new Character { ClassName = "Wizard", Level = 14, Subclass = "Diviner" };
+        Assert.Equal(3, LimitedUse.For(diviner).First(r => r.Id == "portent-dice").Max);
+        diviner.Level = 3;
+        Assert.Equal(2, LimitedUse.For(diviner).First(r => r.Id == "portent-dice").Max);
+        Assert.False(LimitedUse.For(new Character { ClassName = "Wizard", Level = 3, Subclass = "Evoker" }).Any(r => r.Id == "portent-dice"));
+    }
+
+    [Fact]
+    public void SubclassNumbersReachTheRolls()
+    {
+        // Valor bards attack twice from level 6.
+        var valor = new Character { ClassName = "Bard", Level = 6, Subclass = "College of Valor" };
+        Assert.Equal(2, Features.AttacksPerAction(valor));
+        Assert.Equal(1, Features.AttacksPerAction(new Character { ClassName = "Bard", Level = 6, Subclass = "College of Lore" }));
+        // Dance bards without armour or a shield: 10 + Dex + Cha.
+        var dance = new Character { ClassName = "Bard", Level = 3, Subclass = "College of Dance" };
+        dance.Set(Ability.Dex, 14); dance.Set(Ability.Cha, 16);
+        Assert.Equal(10 + 2 + 3, Gear.ArmorClass(dance).Ac);
+        dance.Shield = true;
+        Assert.Equal(10 + 2 + 2, Gear.ArmorClass(dance).Ac);
+        // Gloom Stalkers add Wisdom to Initiative and gain Wisdom save proficiency at 7.
+        var gloom = new Character { ClassName = "Ranger", Level = 7, Subclass = "Gloom Stalker" };
+        gloom.Set(Ability.Dex, 14); gloom.Set(Ability.Wis, 16);
+        Assert.Equal(2 + 3, Rules.InitiativeBonus(gloom));
+        Assert.True(Rules.SaveProficient(gloom, Ability.Wis));
+        gloom.Level = 6;
+        Assert.False(Rules.SaveProficient(gloom, Ability.Wis));
+        Assert.Contains(Advisor.Initiative(new Character { ClassName = "Rogue", Level = 3, Subclass = "Assassin" }).Tips, t => t.StartsWith("Assassinate"));
+    }
+
+    [Fact]
+    public void MartialArtsNeedsNoArmourOrShield()
+    {
+        var m = new Character { ClassName = "Monk", Level = 5 };
+        m.Set(Ability.Dex, 16);
+        var unarmed = new Weapon { Name = "Unarmed Strike", DamageDice = "1", Proficient = true };
+        Assert.Equal("1d8", Gear.DamageDice(m, unarmed));
+        m.Shield = true;
+        Assert.Equal("1", Gear.DamageDice(m, unarmed));
+        Assert.Equal(Ability.Str, Gear.AttackAbility(m, unarmed));
+        m.Shield = false;
+        m.Armor = "Leather Armor";
+        Assert.Equal("1", Gear.DamageDice(m, unarmed));
+    }
+
+    [Fact]
+    public void ThirdCasterTablesMatchTheBook()
+    {
+        var ek = new Character { ClassName = "Fighter", Level = 16, Subclass = "Eldritch Knight" };
+        Assert.Equal(new[] { 4, 3, 3, 0, 0, 0, 0, 0, 0 }, SpellBook.Slots(ek));
+        ek.Level = 19;
+        Assert.Equal(new[] { 4, 3, 3, 1, 0, 0, 0, 0, 0 }, SpellBook.Slots(ek));
+        Assert.Equal(11, SpellBook.PreparedAllowed(new Character { ClassName = "Rogue", Level = 17, Subclass = "Arcane Trickster" }));
     }
 }
