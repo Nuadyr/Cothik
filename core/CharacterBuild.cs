@@ -74,6 +74,53 @@ public static class CharacterBuild
         return list;
     }
 
+    const int MajorBonus = 2, MinorBonus = 1;
+
+    /// <summary>The three abilities the background can raise. Empty if no background is chosen.</summary>
+    public static Ability[] BonusAbilities(Character c) =>
+        Backgrounds.TryGetValue(c.Background.Trim(), out var three) ? (Ability[])three.Clone() : Array.Empty<Ability>();
+
+    /// <summary>A bonus of +2 to one ability and +1 to another.</summary>
+    public static int[] SplitBonus(Ability two, Ability one)
+    {
+        var b = new int[StandardArray.Length];
+        b[(int)two] = MajorBonus;
+        b[(int)one] = MinorBonus;
+        return b;
+    }
+
+    /// <summary>A bonus of +1 to each of the given abilities.</summary>
+    public static int[] SpreadBonus(IEnumerable<Ability> abilities)
+    {
+        var b = new int[StandardArray.Length];
+        foreach (var a in abilities) b[(int)a] = MinorBonus;
+        return b;
+    }
+
+    /// <summary>
+    /// Gives the +2 part (amount 2) or the +1 part (amount 1) of a split bonus to another ability.
+    /// Picking the ability that holds the other part swaps the two; picking the one that already holds it changes nothing.
+    /// A bonus that is not a +2/+1 split is returned unchanged.
+    /// </summary>
+    public static int[] MoveBonus(int[] bonus, Ability to, int amount)
+    {
+        var next = (int[])bonus.Clone();
+        int major = Array.IndexOf(bonus, MajorBonus), minor = Array.IndexOf(bonus, MinorBonus);
+        if (major < 0 || minor < 0) return next;
+        bool movingMajor = amount == MajorBonus;
+        int moving = movingMajor ? major : minor, other = movingMajor ? minor : major, target = (int)to;
+        if (target == moving) return next;
+        if (target == other)
+        {
+            next[other] = bonus[moving];
+            next[moving] = bonus[other];
+            return next;
+        }
+        next[target] = bonus[moving];
+        next[moving] = 0;
+        return next;
+    }
+
     /// <summary>Abilities in suggested order: the class's primary ability, then Constitution, then the rest.</summary>
     static List<Ability> Priority(Character c)
     {
