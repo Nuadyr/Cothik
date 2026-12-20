@@ -103,8 +103,6 @@ public static class Advisor
         var tips = new List<string>();
         if (Features.FeatAny(c, e => e.InitiativePb)) tips.Add("Alert: your proficiency bonus is added to Initiative.");
         if (c.ClassName == "Barbarian" && c.Level >= 7) tips.Add("Feral Instinct: you have advantage on Initiative.");
-        if (Features.HasSubclassFeature(c, "Assassinate")) tips.Add("Assassinate: you have advantage on Initiative.");
-        if (Features.HasSubclassFeature(c, "Dread Ambusher")) tips.Add("Dread Ambusher: your Wisdom modifier is added to Initiative.");
         if (c.ClassName == "Fighter" && Features.HasSubclassFeature(c, "Remarkable Athlete")) tips.Add("Remarkable Athlete: you have advantage on Initiative.");
         if (Conditions.Has(c, "Invisible")) tips.Add("Invisible: you have advantage on Initiative.");
         if (tips.Count > 0) tips.Add(AdvTip);

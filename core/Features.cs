@@ -88,8 +88,7 @@ public static class Features
     {
         if (HasClassFeature(c, "Three Extra Attacks")) return 4;
         if (HasClassFeature(c, "Two Extra Attacks")) return 3;
-        // College of Valor gains Extra Attack from its subclass.
-        return HasClassFeature(c, "Extra Attack") || HasSubclassFeature(c, "Extra Attack") ? 2 : 1;
+        return HasClassFeature(c, "Extra Attack") ? 2 : 1;
     }
 
     public static int SneakAttackDice(Character c) => c.ClassName == "Rogue" ? Attribute(c, "sneak_attack_dice") : 0;
@@ -176,8 +175,6 @@ public static class Features
         {
             var sf = SubclassFeatures(c).Select(f => new FeatureLine(f.Name, f.Summary, f.Level)).ToList();
             if (sf.Count == 0) sf.Add(new FeatureLine("See your Player's Handbook", $"The {sub} features are not in Cothik's data yet.", 0));
-            else if (Class(c)?.UnverifiedSubclasses?.Contains(sub, StringComparer.OrdinalIgnoreCase) == true)
-                sf.Add(new FeatureLine("Check these in your book", "These features were written from memory of the rules and have not been read against the book. Check the wording and numbers.", 0));
             list.Add(new FeatureSection(sub, sf));
         }
 

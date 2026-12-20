@@ -46,8 +46,8 @@ def build_progression():
     for i, row in enumerate(out["Fighter"], start=1):
         row["extra"]["action_surge_uses"] = 0 if i < 2 else (2 if i >= 17 else 1)
         row["extra"]["indomitable_uses"] = 0 if i < 9 else (3 if i >= 17 else (2 if i >= 13 else 1))
-    # Third casters (Eldritch Knight, Arcane Trickster). Not in the SRD: typed from the Player's Handbook subclass tables and checked against them.
-    slots = {3: [2], 4: [3], 7: [4, 2], 10: [4, 3], 13: [4, 3, 2], 16: [4, 3, 3], 19: [4, 3, 3, 1]}
+    # Third casters (Eldritch Knight, Arcane Trickster). Not in the SRD: typed from the subclass tables, flagged in PROVENANCE.md.
+    slots = {3: [2], 4: [3], 7: [4, 2], 10: [4, 3], 13: [4, 3, 2], 16: [4, 3, 2], 19: [4, 3, 3, 1]}
     cantrips = {3: 2, 10: 3}
     prepared = {3: 3, 4: 4, 7: 5, 8: 6, 10: 7, 11: 8, 13: 9, 14: 10, 16: 11, 19: 12, 20: 13}
     third = []

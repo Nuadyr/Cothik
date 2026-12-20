@@ -140,8 +140,6 @@ public sealed class Character
     // ---- Resources and spells
     /// <summary>How many uses of each limited-use feature are spent (key = resource id).</summary>
     public Dictionary<string, int> ResourceUsed { get; set; } = new();
-    /// <summary>Free-form sheet values keyed by name (choices, training flags, use counters, death saves).</summary>
-    public Dictionary<string, string> Sheet { get; set; } = new();
     /// <summary>Spell slots spent, one entry per spell level 1-9.</summary>
     public int[] SlotsUsed { get; set; } = new int[9];
     public List<string> PreparedSpells { get; set; } = new();
@@ -185,20 +183,6 @@ public sealed class ClassInfo
     public List<ClassFeature>? Features { get; set; }
     /// <summary>Features by subclass name. Only subclasses from a source we can check are listed.</summary>
     public Dictionary<string, List<ClassFeature>>? SubclassFeatures { get; set; }
-    /// <summary>Subclasses whose features were written from memory of the rules and still need checking against the book.</summary>
-    public List<string>? UnverifiedSubclasses { get; set; }
-    /// <summary>Limited-use features of a subclass, by subclass name.</summary>
-    public Dictionary<string, List<SubclassResource>>? SubclassResources { get; set; }
-}
-
-public sealed class SubclassResource
-{
-    public string Name { get; set; } = "";
-    public int FromLevel { get; set; }
-    /// <summary>A number, "pb", "wis", "cha", "level+1", or "steps:3=4,7=5" (value from each level on).</summary>
-    public string Uses { get; set; } = "1";
-    public string Refresh { get; set; } = "long";
-    public string Note { get; set; } = "";
 }
 
 public sealed class ClassFeature
@@ -448,7 +432,6 @@ public static class CharacterStore
         c.PreparedSpells ??= new List<string>();
         c.KnownCantrips ??= new List<string>();
         c.ResourceUsed ??= new Dictionary<string, int>();
-        c.Sheet ??= new Dictionary<string, string>();
         c.Armor ??= "";
         c.SpeciesChoice ??= "";
         c.FightingStyle ??= "";
