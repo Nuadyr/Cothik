@@ -1,3 +1,0 @@
-Delete from the repo:
-app/MainActivity.Spells.cs
-app/MainActivity.Play.cs

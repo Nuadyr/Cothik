@@ -1,8 +1,0 @@
-Delete these from the repo (old twins of files that now exist under other names; none of them is compiled any more):
-app/BattleTab.cs
-app/SheetTab.cs
-app/SpellsTab.cs
-app/MainActivity.PlayStats.cs      (this patch empties it; delete it when you can)
-MainActivity.Play.cs               (repo root: empty placeholder, not part of the app)
-MainActivity.Spells.cs             (repo root: empty placeholder, not part of the app)
-Cothik.Core.Tests/                 (the folder: its only file duplicates tests/Cothik.Core.Tests/RulesTests.cs)

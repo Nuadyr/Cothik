@@ -29,8 +29,4 @@
   <ItemGroup>
     <ProjectReference Include="..\core\Cothik.Core.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <!-- Second, unwired copies of the Play and Spells tabs: they redeclare members MainActivity already has. Re-add one at a time once it replaces its old twin. -->
-    <Compile Remove="BattleTab.cs;SheetTab.cs;SpellsTab.cs" />
-  </ItemGroup>
 </Project>
