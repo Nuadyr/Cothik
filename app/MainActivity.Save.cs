@@ -87,9 +87,7 @@ public partial class MainActivity
         _lastPrompt = null;
         _undo = null;
         _selectedSpell = null;
-        _fight = null; // the Battle tab reads this character's own saved state next time
-        _fightPrompt = null;
-        _fightNews = "";
+        _castLevel = null;
         _lvlActive = false;
         _confirmDelete = "";
         _setup = setup;

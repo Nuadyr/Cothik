@@ -12,6 +12,70 @@ public partial class MainActivity
 {
     bool _browse;
     int? _castLevel;
+    int _spellListY;
+    const int SpellRowLimit = 60;
+
+    /// <summary>Opens one spell, remembering where the list was scrolled to.</summary>
+    void ShowSpell(SpellInfo sp)
+    {
+        _spellListY = _scroll?.ScrollY ?? 0;
+        _selectedSpell = sp;
+        _castLevel = null;
+        Later(Render);
+    }
+
+    /// <summary>Back to the list, at the same place it was left.</summary>
+    void CloseSpell()
+    {
+        _selectedSpell = null;
+        _castLevel = null;
+        Render();
+        var scroll = _scroll;
+        int y = _spellListY;
+        scroll?.Post(() => scroll.ScrollTo(0, y));
+    }
+
+    /// <summary>Every spell in the book: filter by class list and level, search by name, tap one to open it.</summary>
+    void BuildSpellBrowser(LinearLayout col)
+    {
+        var classes = new List<string> { "All" };
+        classes.AddRange(GameData.Classes.Select(k => k.Name));
+        Field(col, "Spell list", Drop(classes, _spellClass, v => { _spellClass = v; Later(Refresh); }));
+
+        var levels = new List<string> { "Any level", "Cantrips" };
+        for (int l = 1; l <= SpellBook.MaxSlotLevel; l++) levels.Add($"Level {l}");
+        string levelNow = _spellLevel < 0 ? levels[0] : _spellLevel == 0 ? levels[1] : $"Level {_spellLevel}";
+        Field(col, "Level", Drop(levels, levelNow, v =>
+        {
+            _spellLevel = v == levels[0] ? -1 : v == levels[1] ? 0 : int.Parse(v.Substring("Level ".Length));
+            Later(Refresh);
+        }));
+
+        Field(col, "Search by name", Edit(_spellQuery, "For example, Fireball", v => { _spellQuery = v; FillSpellRows(); }));
+
+        _spellCount = Tx("", Tokens.TextLabel, Dim);
+        AddTo(col, _spellCount, Tokens.SpaceS);
+        _spellRows = Col();
+        AddTo(col, _spellRows, Tokens.SpaceXs);
+        FillSpellRows();
+    }
+
+    void FillSpellRows()
+    {
+        if (_spellRows == null || _spellCount == null) return;
+        _spellRows.RemoveAllViews();
+        var hits = GameData.SearchSpells(_spellClass, _spellLevel < 0 ? null : _spellLevel, _spellQuery)
+            .OrderBy(x => x.Level).ThenBy(x => x.Name).ToList();
+        _spellCount.Text = hits.Count == 0 ? "No spells match. Clear the search or pick another list."
+            : hits.Count > SpellRowLimit ? $"{hits.Count} spells. Showing the first {SpellRowLimit}: narrow it with the search."
+            : $"{hits.Count} spell{(hits.Count == 1 ? "" : "s")}";
+        foreach (var sp in hits.Take(SpellRowLimit))
+        {
+            var spell = sp;
+            string level = spell.Level == 0 ? "Cantrip" : $"Level {spell.Level}";
+            LeftChip(_spellRows, $"{spell.Name}\n{level} · {spell.CastingTime}", () => ShowSpell(spell), $"{spell.Name}, {level}", Tokens.SpaceXs);
+        }
+    }
 
     void BuildSpells(LinearLayout col)
     {

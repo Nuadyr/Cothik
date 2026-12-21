@@ -46,8 +46,7 @@ public partial class MainActivity : Activity
 
     const int CharacterTab = 0;
     const int PlayTab = 1;
-    const int BattleTab = 2;
-    const int SpellsTab = 3;
+    const int SpellsTab = 2;
     const string TabKey = "tab";
 
     static string? s_crashPath;
@@ -112,7 +111,7 @@ public partial class MainActivity : Activity
             // A brand-new character is walked through the steps one at a time; otherwise open on Play.
             _setup = string.IsNullOrWhiteSpace(_c.Name);
             int start = _setup ? CharacterTab : PlayTab;
-            _tab = savedInstanceState?.GetInt(TabKey, start) ?? start;
+            _tab = Math.Clamp(savedInstanceState?.GetInt(TabKey, start) ?? start, CharacterTab, SpellsTab);
             if (_setup) _charStep = StepWho;
             BuildShell();
             Render();
@@ -248,8 +247,7 @@ public partial class MainActivity : Activity
         {
             case 0: BuildCharacter(col); break;
             case PlayTab: BuildPlay(col); break;
-            case BattleTab: BuildBattle(col); break;
-            default: BuildSpellbook(col); break;
+            default: BuildSpells(col); break;
         }
         _content.AddView(scroll, new FrameLayout.LayoutParams(Match, Match));
         RenderBar();
@@ -304,13 +302,13 @@ public partial class MainActivity : Activity
     void RenderBar()
     {
         _bar.RemoveAllViews();
-        string[] names = { "Character", "Play", "Battle", "Spells" };
+        string[] names = { "Character", "Play", "Spells" };
         for (int i = 0; i < names.Length; i++)
         {
             int idx = i;
             var chip = Chip(names[i], () => SelectTab(idx), _tab == i);
             chip.Selected = _tab == i;
-            int[] navIcons = { Resource.Drawable.cothik_ic_user, Resource.Drawable.cothik_ic_dice, Resource.Drawable.cothik_ic_dice, Resource.Drawable.cothik_ic_star };
+            int[] navIcons = { Resource.Drawable.cothik_ic_user, Resource.Drawable.cothik_ic_dice, Resource.Drawable.cothik_ic_star };
             SetIcon(chip, navIcons[i], 0);
             if (_tab != i) chip.Background = Surface(Color.Transparent, Tokens.CornerPill);
             var lp = new LinearLayout.LayoutParams(0, Wrap, 1f);
@@ -332,11 +330,9 @@ public partial class MainActivity : Activity
                 case PlayTab:
                     _lastPrompt = null;
                     break;
-                case BattleTab:
-                    _fightPrompt = null;
-                    break;
                 default:
                     _selectedSpell = null;
+                    _castLevel = null;
                     break;
             }
         }
@@ -503,11 +499,10 @@ public partial class MainActivity : Activity
             int step = i;
             Nav(col, StepTitles[i], StepStatus(i), () => Go(() => _charStep = step), i == 0 ? Tokens.SpaceM : Tokens.SpaceS);
         }
-        Nav(col, "Sheet details", "Armour, Armor Class, features, training", () => Go(() => _charStep = DetailsPage), Tokens.SpaceL);
-        Nav(col, "Equipment and coins", "Gear, coins, attuned items", () => Go(() => _charStep = BagPage));
-        Nav(col, "About you", "Alignment, languages, appearance", () => Go(() => _charStep = AboutPage));
+        Nav(col, "Armour, items and coins", StepStatus(GearPage), () => Go(() => _charStep = GearPage), Tokens.SpaceL);
         Nav(col, "Features and traits", StepStatus(FeaturesPage), () => Go(() => _charStep = FeaturesPage));
         Nav(col, "Feats and picks", StepStatus(ChoicesPage), () => Go(() => _charStep = ChoicesPage));
+        Nav(col, "Languages and tools", StepStatus(TrainingPage), () => Go(() => _charStep = TrainingPage));
         Nav(col, "Notes", StepStatus(NotesPage), () => Go(() => _charStep = NotesPage), Tokens.SpaceL);
         Nav(col, "All my numbers", StepStatus(NumbersPage), () => Go(() => _charStep = NumbersPage));
         Nav(col, "Characters and backup", StepStatus(CharactersPage), () => Go(() => _charStep = CharactersPage));
@@ -531,7 +526,6 @@ public partial class MainActivity : Activity
             case StepSkills: BuildSkillsPage(col); break;
             case StepGear: BuildWeapons(col); break;
             case NotesPage: AddTo(Card(col), Edit(_c.Notes, "Backstory, bonds, reminders", v => { _c.Notes = v; Save(); }, multiline: true), 0); break;
-            case DetailsPage: case AboutPage: case BagPage: BuildSheetPage(col, step); break;
             case FeaturesPage: BuildFeaturesPage(col); break;
             case GearPage: BuildGearPage(col); break;
             case TrainingPage: BuildTrainingPage(col); break;
@@ -545,7 +539,6 @@ public partial class MainActivity : Activity
 
     static string PageTitle(int step) => step switch
     {
-        DetailsPage or AboutPage or BagPage => SheetTitle(step),
         NotesPage => "Notes",
         FeaturesPage => "Features and traits",
         GearPage => "Armour, items and coins",
@@ -1124,6 +1117,10 @@ public partial class MainActivity : Activity
     {
         BuildHp(col);
         BuildStatStrip(col);
+        BuildDeathSaves(col);
+        BuildStatus(col);
+        BuildRests(col);
+        BuildLimitedUse(col);
         if (LevelUp.Pending(_c))
         {
             var up = Chip($"Level up available: level {_c.Level + 1}", StartLevelUp, true);
@@ -1148,8 +1145,6 @@ public partial class MainActivity : Activity
             new("Death save", "Death saving throw", () => Show(Advisor.DeathSave(_c))),
             new($"Concentration {Rules.Signed(Rules.SaveBonus(_c, Ability.Con))}", "Concentration check, hurt while concentrating on a spell", () => Show(Advisor.Concentration(_c))),
         }, 2);
-        BuildRests(col);
-        BuildLimitedUse(col);
 
         SectionLabel(col, "Saving throws");
         Grid(col, Abilities.All.Select(a => new QuickRoll(
