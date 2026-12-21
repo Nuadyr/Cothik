@@ -46,7 +46,8 @@ public partial class MainActivity : Activity
 
     const int CharacterTab = 0;
     const int PlayTab = 1;
-    const int SpellsTab = 2;
+    const int BattleTab = 2;
+    const int SpellsTab = 3;
     const string TabKey = "tab";
 
     static string? s_crashPath;
@@ -79,7 +80,6 @@ public partial class MainActivity : Activity
     LinearLayout? _spellRows;
     TextView? _spellCount;
     SpellInfo? _selectedSpell;
-    int _spellListY;
     string _spellClass = "All";
     int _spellLevel = -1;
     string _spellQuery = "";
@@ -247,8 +247,9 @@ public partial class MainActivity : Activity
         switch (_tab)
         {
             case 0: BuildCharacter(col); break;
-            case 1: BuildPlay(col); break;
-            default: BuildSpells(col); break;
+            case PlayTab: BuildPlay(col); break;
+            case BattleTab: BuildBattle(col); break;
+            default: BuildSpellbook(col); break;
         }
         _content.AddView(scroll, new FrameLayout.LayoutParams(Match, Match));
         RenderBar();
@@ -303,13 +304,13 @@ public partial class MainActivity : Activity
     void RenderBar()
     {
         _bar.RemoveAllViews();
-        string[] names = { "Character", "Play", "Spells" };
+        string[] names = { "Character", "Play", "Battle", "Spells" };
         for (int i = 0; i < names.Length; i++)
         {
             int idx = i;
             var chip = Chip(names[i], () => SelectTab(idx), _tab == i);
             chip.Selected = _tab == i;
-            int[] navIcons = { Resource.Drawable.cothik_ic_user, Resource.Drawable.cothik_ic_dice, Resource.Drawable.cothik_ic_star };
+            int[] navIcons = { Resource.Drawable.cothik_ic_user, Resource.Drawable.cothik_ic_dice, Resource.Drawable.cothik_ic_dice, Resource.Drawable.cothik_ic_star };
             SetIcon(chip, navIcons[i], 0);
             if (_tab != i) chip.Background = Surface(Color.Transparent, Tokens.CornerPill);
             var lp = new LinearLayout.LayoutParams(0, Wrap, 1f);
@@ -330,6 +331,9 @@ public partial class MainActivity : Activity
                     break;
                 case PlayTab:
                     _lastPrompt = null;
+                    break;
+                case BattleTab:
+                    _fightPrompt = null;
                     break;
                 default:
                     _selectedSpell = null;
@@ -402,7 +406,7 @@ public partial class MainActivity : Activity
     const int StepWho = 0, StepClass = 1, StepScores = 2, StepSkills = 3, StepGear = 4;
     const int StepCount = 5;
     const int NotesPage = 5, NumbersPage = 6, OverviewPage = -1;
-    const int FeaturesPage = 7, GearPage = 8, TrainingPage = 9, ChoicesPage = 10, CharactersPage = 11;
+    const int FeaturesPage = 10, GearPage = 11, TrainingPage = 12, ChoicesPage = 13, CharactersPage = 14;
     const int DefaultScore = 10;
     const int MinLevel = 1, MaxLevel = 20, MinScore = 1, MaxScore = 30;
     const int HpSmallStep = 1, HpBigStep = 5;
@@ -499,10 +503,11 @@ public partial class MainActivity : Activity
             int step = i;
             Nav(col, StepTitles[i], StepStatus(i), () => Go(() => _charStep = step), i == 0 ? Tokens.SpaceM : Tokens.SpaceS);
         }
-        Nav(col, "Armour, items and coins", StepStatus(GearPage), () => Go(() => _charStep = GearPage), Tokens.SpaceL);
+        Nav(col, "Sheet details", "Armour, Armor Class, features, training", () => Go(() => _charStep = DetailsPage), Tokens.SpaceL);
+        Nav(col, "Equipment and coins", "Gear, coins, attuned items", () => Go(() => _charStep = BagPage));
+        Nav(col, "About you", "Alignment, languages, appearance", () => Go(() => _charStep = AboutPage));
         Nav(col, "Features and traits", StepStatus(FeaturesPage), () => Go(() => _charStep = FeaturesPage));
         Nav(col, "Feats and picks", StepStatus(ChoicesPage), () => Go(() => _charStep = ChoicesPage));
-        Nav(col, "Languages and tools", StepStatus(TrainingPage), () => Go(() => _charStep = TrainingPage));
         Nav(col, "Notes", StepStatus(NotesPage), () => Go(() => _charStep = NotesPage), Tokens.SpaceL);
         Nav(col, "All my numbers", StepStatus(NumbersPage), () => Go(() => _charStep = NumbersPage));
         Nav(col, "Characters and backup", StepStatus(CharactersPage), () => Go(() => _charStep = CharactersPage));
@@ -526,6 +531,7 @@ public partial class MainActivity : Activity
             case StepSkills: BuildSkillsPage(col); break;
             case StepGear: BuildWeapons(col); break;
             case NotesPage: AddTo(Card(col), Edit(_c.Notes, "Backstory, bonds, reminders", v => { _c.Notes = v; Save(); }, multiline: true), 0); break;
+            case DetailsPage: case AboutPage: case BagPage: BuildSheetPage(col, step); break;
             case FeaturesPage: BuildFeaturesPage(col); break;
             case GearPage: BuildGearPage(col); break;
             case TrainingPage: BuildTrainingPage(col); break;
@@ -539,6 +545,7 @@ public partial class MainActivity : Activity
 
     static string PageTitle(int step) => step switch
     {
+        DetailsPage or AboutPage or BagPage => SheetTitle(step),
         NotesPage => "Notes",
         FeaturesPage => "Features and traits",
         GearPage => "Armour, items and coins",
@@ -1117,14 +1124,12 @@ public partial class MainActivity : Activity
     {
         BuildHp(col);
         BuildStatStrip(col);
-        BuildDeathSaves(col);
         if (LevelUp.Pending(_c))
         {
             var up = Chip($"Level up available: level {_c.Level + 1}", StartLevelUp, true);
             up.ContentDescription = $"Level up to level {_c.Level + 1}";
             AddTo(col, up, Tokens.SpaceM);
         }
-        BuildStatus(col);
 
         // Attack: one button per weapon, to-hit on the button. Works with no setup: until the player adds weapons by hand
         // it offers the class's starting weapons. Spells live on their own tab, one tap away on the bar.
@@ -1245,101 +1250,6 @@ public partial class MainActivity : Activity
         if (!p.ExpandDetails)
             LeftChip(card, open ? "Hide the working" : "How this is worked out", () => { _showWhy = !_showWhy; Later(Refresh); }, null, Tokens.SpaceM);
         return card;
-    }
-
-    // ------------------------------------------------------------------ Spells tab
-
-    const int SpellRowLimit = 100;
-    bool _allSpells;
-
-    void BuildSpellBrowser(LinearLayout col)
-    {
-        bool caster = Rules.SpellSaveDc(_c) != null;
-        string intro = _allSpells ? "Showing every spell."
-            : caster ? $"Spells a level {_c.Level} {_c.ClassName} can use{(CharacterBuild.IsThirdCaster(_c) ? " (from the Wizard list)" : "")}. Tap one to see what to roll."
-            : $"The {_c.ClassName} class has no spellcasting of its own. A species, feat or subclass may still give you spells.";
-        AddTo(col, Tx(intro, Tokens.TextBody, Dim), Tokens.SpaceXs);
-
-        LeftChip(col, _allSpells ? "Show my class only" : "Show all spells", () => { _allSpells = !_allSpells; Later(Refresh); }, null, Tokens.SpaceM);
-        if (!caster && !_allSpells) return;
-
-        if (_allSpells)
-        {
-            var classes = new List<string> { "All", "Bard", "Cleric", "Druid", "Paladin", "Ranger", "Sorcerer", "Warlock", "Wizard" };
-            var levels = new List<string> { "Any level", "Cantrip", "1", "2", "3", "4", "5", "6", "7", "8", "9" };
-            string current = _spellLevel < 0 ? levels[0] : _spellLevel == 0 ? levels[1] : _spellLevel.ToString();
-            var left = Col();
-            Field(left, "Class", Drop(classes, _spellClass, v => { _spellClass = v; RefreshSpells(); }));
-            var right = Col();
-            Field(right, "Spell level", Drop(levels, current, v =>
-            {
-                _spellLevel = v == "Any level" ? -1 : v == "Cantrip" ? 0 : int.Parse(v);
-                RefreshSpells();
-            }));
-            var filters = Row();
-            AddW(filters, left);
-            AddW(filters, right);
-            AddTo(col, filters, 0);
-        }
-
-        Field(col, "Search by name", Edit(_spellQuery, "For example, light", v => { _spellQuery = v; RefreshSpells(); }));
-        _spellCount = Tx("", Tokens.TextLabel, Dim);
-        AddTo(col, _spellCount, Tokens.SpaceS);
-        _spellRows = Col();
-        AddTo(col, _spellRows, 0);
-        RefreshSpells();
-    }
-
-    void RefreshSpells()
-    {
-        if (_spellRows == null || _spellCount == null) return;
-        int max = CharacterBuild.MaxSpellLevel(_c);
-        var found = _allSpells
-            ? GameData.SearchSpells(_spellClass, _spellLevel < 0 ? null : _spellLevel, _spellQuery)
-            : GameData.SearchSpells(CharacterBuild.SpellList(_c), null, _spellQuery).Where(x => x.Level <= max);
-        var hits = found.OrderBy(x => x.Level).ThenBy(x => x.Name).ToList();
-        _spellCount.Text = hits.Count == 0 ? "No spells match. Clear the search or change the filter."
-            : hits.Count > SpellRowLimit ? $"{hits.Count} spells, showing {SpellRowLimit}. Search to narrow."
-            : $"{hits.Count} spells";
-        _spellRows.RemoveAllViews();
-        int shown = -1;
-        foreach (var sp in hits.Take(SpellRowLimit))
-        {
-            var spell = sp;
-            if (spell.Level != shown)
-            {
-                shown = spell.Level;
-                Heading(_spellRows, shown == 0 ? "Cantrips: cast as often as you like" : $"Level {shown}: usually uses a spell slot");
-            }
-            var card = NewCard();
-            // The list only needs enough to choose by; school, range and page are on the spell's own page.
-            string detail = $"{spell.CastingTime}{(spell.Concentration ? ", needs concentration" : "")}";
-            AddTo(card, Tx(spell.Name + (spell.NameUncertain ? " (name unverified)" : "") + (SpellBook.IsPrepared(_c, spell) ? " (in my spells)" : ""), Tokens.TextBody, null, true), 0);
-            AddTo(card, Tx(detail, Tokens.TextLabel, Dim), Tokens.SpaceXs);
-            card.Clickable = true;
-            card.Focusable = true;
-            card.Click += (_, _) => ShowSpell(spell);
-            AddTo(_spellRows, card, Tokens.SpaceS);
-        }
-    }
-
-    void ShowSpell(SpellInfo sp)
-    {
-        _spellListY = _scroll?.ScrollY ?? 0;
-        _castLevel = null;
-        _selectedSpell = sp;
-        Later(Render);
-    }
-
-    /// <summary>Back to the list exactly where the player left it.</summary>
-    void CloseSpell()
-    {
-        _selectedSpell = null;
-        _castLevel = null;
-        Render();
-        int y = _spellListY;
-        var s = _scroll;
-        s?.Post(() => s.ScrollTo(0, y));
     }
 
     // ------------------------------------------------------------------ view helpers

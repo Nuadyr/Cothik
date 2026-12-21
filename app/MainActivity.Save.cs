@@ -18,6 +18,8 @@ public partial class MainActivity
     CharacterLibrary _lib = null!;
     string _charId = "";
     string _confirmDelete = "";
+    /// <summary>The character that owns the original spellbook store (the one that was saved before there were several).</summary>
+    string _legacyId = "";
 
     /// <summary>A new, empty character that starts on the first class in the list.</summary>
     static Character NewBlankCharacter() =>
@@ -28,8 +30,21 @@ public partial class MainActivity
     {
         var dir = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(legacyPath) ?? "", "characters");
         _lib = new CharacterLibrary(dir);
-        try { _lib.MigrateLegacy(legacyPath); }
+        string? migrated = null;
+        try { migrated = _lib.MigrateLegacy(legacyPath); }
         catch (IOException) { }
+        // Remember which character owns the original spellbook, so the others do not share it.
+        var meta = GetSharedPreferences("cothik_meta", FileCreationMode.Private)!;
+        string known = meta.GetString("legacy", "") ?? "";
+        if (migrated != null) known = migrated;
+        else if (known.Length == 0) known = _lib.List().LastOrDefault()?.Id ?? "";
+        if (known.Length > 0)
+        {
+            var edit = meta.Edit()!;
+            edit.PutString("legacy", known);
+            edit.Apply();
+        }
+        _legacyId = known;
 
         Character? loaded = null;
         string? id = _lib.CurrentId ?? _lib.List().FirstOrDefault()?.Id;
@@ -72,6 +87,9 @@ public partial class MainActivity
         _lastPrompt = null;
         _undo = null;
         _selectedSpell = null;
+        _fight = null; // the Battle tab reads this character's own saved state next time
+        _fightPrompt = null;
+        _fightNews = "";
         _lvlActive = false;
         _confirmDelete = "";
         _setup = setup;

@@ -27,7 +27,10 @@ public partial class MainActivity
     static readonly int[] PreparedHalf = { 2, 3, 4, 5, 6, 6, 7, 7, 9, 9, 10, 10, 11, 11, 12, 12, 14, 14, 15, 15 };
     static readonly int[] PreparedThird = { 0, 0, 3, 4, 4, 4, 5, 6, 6, 7, 8, 8, 9, 10, 10, 11, 11, 11, 12, 13 };
 
-    ISharedPreferences Book => GetSharedPreferences("spellbook", FileCreationMode.Private)!;
+    /// <summary>Spellbook and battle state belong to one character: the first one keeps the original store, the rest get their own.</summary>
+    string BookName => _charId.Length == 0 || _charId == _legacyId ? "spellbook" : "spellbook_" + _charId;
+
+    ISharedPreferences Book => GetSharedPreferences(BookName, FileCreationMode.Private)!;
 
     List<string> Stored(string key) => (Book.GetString(key, "") ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries).ToList();
 
