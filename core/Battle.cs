@@ -98,6 +98,104 @@ public static class Battle
         _ => 1,
     };
 
+    const string SheetKey = "battle";
+
+    /// <summary>
+    /// The character's fight, saved with the character. Conditions are the character's own list, so the Status card
+    /// and the battle always agree. Speed comes from Gear.Speed, which already counts Exhaustion.
+    /// </summary>
+    public static BattleState For(Character c)
+    {
+        var s = Load(c.Sheet.GetValueOrDefault(SheetKey, ""));
+        s.Conditions = c.Conditions;
+        s.Effects ??= new();
+        s.Exhaustion = 0;
+        s.TempHp = c.TempHp;
+        s.BaseSpeed = Gear.Speed(c);
+        s.Untrained = Gear.FindArmor(c.Armor) is { } a && !Gear.ArmorTrained(c, a)
+            || c.Shield && Gear.ShieldData is { } sh && !Gear.ArmorTrained(c, sh);
+        return s;
+    }
+
+    public static void Store(Character c, BattleState s) => c.Sheet[SheetKey] = Save(s);
+
+    public static void Begin(BattleState s)
+    {
+        s.Active = true;
+        s.Round = 1;
+        s.SurgeUsed = 0;
+        MyTurn(s);
+    }
+
+    /// <summary>Refreshes the turn. Haste gives its extra action again.</summary>
+    public static void MyTurn(BattleState s)
+    {
+        StartTurn(s);
+        if (s.Has("Haste")) s.ExtraActions = 1;
+    }
+
+    /// <summary>Ends the fight and forgets its effects. The character's conditions stay.</summary>
+    public static void End(Character c) => c.Sheet.Remove(SheetKey);
+
+    public static int ActionsLeft(BattleState s) => Math.Max(0, 1 + s.ExtraActions - s.ActionsUsed);
+
+    public static bool UseAction(BattleState s)
+    {
+        if (!CanAct(s) || ActionsLeft(s) == 0) return false;
+        s.ActionsUsed++;
+        s.Attacks = 0;
+        return true;
+    }
+
+    /// <summary>One attack. The first of an Attack action uses the action; Extra Attack covers the rest.</summary>
+    public static bool UseAttack(BattleState s, int perAction)
+    {
+        if (!CanAct(s)) return false;
+        int made = s.Attacks;
+        if (made == 0 && !UseAction(s)) return false;
+        s.Attacks = made + 1 >= perAction ? 0 : made + 1;
+        return true;
+    }
+
+    public static bool CanMove(BattleState s, int cost) => cost <= MovementLeft(s);
+
+    /// <summary>Standing up from Prone costs half your Speed.</summary>
+    public static bool StandUp(BattleState s)
+    {
+        int cost = Speed(s) / 2;
+        if (!s.Has("Prone") || Speed(s) == 0 || !CanMove(s, cost)) return false;
+        s.Moved += cost;
+        s.Conditions.Remove("Prone");
+        return true;
+    }
+
+    public static int ArmorClass(Character c, BattleState s)
+    {
+        int ac = Gear.ArmorClass(c).Ac;
+        if (s.Has("Mage Armor") && Gear.FindArmor(c.Armor) == null)
+        {
+            int shield = c.Shield ? Gear.ShieldData?.BaseAc ?? 0 : 0;
+            ac = Math.Max(ac, 13 + Rules.AbilityBonus(c, Ability.Dex) + shield + c.AcBonus);
+        }
+        if (s.Has("Shield of Faith")) ac += 2;
+        if (s.Has("Haste")) ac += 2;
+        if (s.Has("Slow")) ac -= 2;
+        return ac;
+    }
+
+    /// <summary>During a fight, falling to 0 HP knocks you out and prone; healing from 0 wakes you.</summary>
+    public static void AfterHpChange(Character c, bool wasDown)
+    {
+        if (!For(c).Active) return;
+        bool down = Rules.CurrentHp(c) == 0;
+        if (down && !wasDown)
+        {
+            foreach (var name in new[] { "Unconscious", "Prone" })
+                if (!global::Cothik.Core.Conditions.Has(c, name)) c.Conditions.Add(name);
+        }
+        else if (!down && wasDown) c.Conditions.Remove("Unconscious");
+    }
+
     /// <summary>What changes the player's own attack roll right now.</summary>
     public static string AttackNote(BattleState s)
     {

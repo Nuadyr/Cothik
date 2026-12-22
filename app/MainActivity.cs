@@ -402,7 +402,7 @@ public partial class MainActivity : Activity
     const int StepWho = 0, StepClass = 1, StepScores = 2, StepSkills = 3, StepGear = 4;
     const int StepCount = 5;
     const int NotesPage = 5, NumbersPage = 6, OverviewPage = -1;
-    const int FeaturesPage = 10, GearPage = 11, TrainingPage = 12, ChoicesPage = 13, CharactersPage = 14;
+    const int FeaturesPage = 10, GearPage = 11, TrainingPage = 12, ChoicesPage = 13, CharactersPage = 14, AboutPage = 15;
     const int DefaultScore = 10;
     const int MinLevel = 1, MaxLevel = 20, MinScore = 1, MaxScore = 30;
     const int HpSmallStep = 1, HpBigStep = 5;
@@ -472,6 +472,8 @@ public partial class MainActivity : Activity
                 return Status(_c.Weapons.Count > 0 || _c.StartingKit.Length > 0, "Starting kit and weapons");
             case NotesPage:
                 return "Backstory and reminders";
+            case AboutPage:
+                return "Alignment, faith, looks, personality";
             case FeaturesPage:
                 return "What your class, species and feats give you";
             case GearPage:
@@ -503,7 +505,8 @@ public partial class MainActivity : Activity
         Nav(col, "Features and traits", StepStatus(FeaturesPage), () => Go(() => _charStep = FeaturesPage));
         Nav(col, "Feats and picks", StepStatus(ChoicesPage), () => Go(() => _charStep = ChoicesPage));
         Nav(col, "Languages and tools", StepStatus(TrainingPage), () => Go(() => _charStep = TrainingPage));
-        Nav(col, "Notes", StepStatus(NotesPage), () => Go(() => _charStep = NotesPage), Tokens.SpaceL);
+        Nav(col, "About you", StepStatus(AboutPage), () => Go(() => _charStep = AboutPage), Tokens.SpaceL);
+        Nav(col, "Notes", StepStatus(NotesPage), () => Go(() => _charStep = NotesPage));
         Nav(col, "All my numbers", StepStatus(NumbersPage), () => Go(() => _charStep = NumbersPage));
         Nav(col, "Characters and backup", StepStatus(CharactersPage), () => Go(() => _charStep = CharactersPage));
     }
@@ -531,6 +534,7 @@ public partial class MainActivity : Activity
             case TrainingPage: BuildTrainingPage(col); break;
             case ChoicesPage: BuildChoicesPage(col); break;
             case CharactersPage: BuildCharactersPage(col); break;
+            case AboutPage: BuildAboutPage(col); break;
             default: BuildNumbersPage(col); break;
         }
 
@@ -540,6 +544,7 @@ public partial class MainActivity : Activity
     static string PageTitle(int step) => step switch
     {
         NotesPage => "Notes",
+        AboutPage => "About you",
         FeaturesPage => "Features and traits",
         GearPage => "Armour, items and coins",
         TrainingPage => "Languages and tools",
@@ -1117,6 +1122,7 @@ public partial class MainActivity : Activity
     {
         BuildHp(col);
         BuildStatStrip(col);
+        BuildBattle(col);
         BuildDeathSaves(col);
         BuildStatus(col);
         BuildRests(col);

@@ -102,10 +102,28 @@ public static class LimitedUse
                 if (r.Name == "Celestial Revelation" && c.Level < 3) continue;
                 yield return new Def(r.Name, Pb(c, r.Uses), r.Refresh);
             }
+        foreach (var d in SpeciesExtras(c)) yield return d;
         foreach (var f in Features.AllFeatNames(c).Select(GameData.FindFeat).Where(f => f?.Effects.Resources != null))
             foreach (var r in f!.Effects.Resources!)
                 yield return new Def(r.Name, Pb(c, r.Uses), r.Refresh);
     }
+
+    static IEnumerable<Def> SpeciesExtras(Character c)
+    {
+        int pb = Rules.ProficiencyBonus(c.Level);
+        if (c.Species == "Dwarf") yield return new Def("Stonecunning", pb, "long", "Bonus Action: Tremorsense 60 ft for 10 minutes while touching stone.");
+        if (c.Species == "Dragonborn" && c.Level >= 5) yield return new Def("Draconic Flight", 1, "long", "Bonus Action: fly at your Speed for 10 minutes.");
+        if (c.Species == "Goliath" && c.Level >= 5) yield return new Def("Large Form", 1, "long", "Bonus Action: Large for 10 minutes, +10 ft Speed, advantage on Strength checks.");
+        if (c.Species == "Gnome" && c.SpeciesChoice == "Forest Gnome") yield return new Def("Speak with Animals", pb, "long", "Cast it without a spell slot.");
+        foreach (var name in Effects.Granted(c))
+            if (name != "Speak with Animals" && GameData.FindSpell(name) is { Level: > 0 })
+                yield return new Def(FreeCastName(name), 1, "long", "From your species: cast it without a spell slot.");
+    }
+
+    static string FreeCastName(string spell) => "Free " + spell;
+
+    /// <summary>The counter that pays for casting a species spell without a slot.</summary>
+    public static string FreeCastId(string spell) => Slug(spell == "Speak with Animals" ? spell : FreeCastName(spell));
 
     /// <summary>Every limited-use feature this character has right now, with uses left.</summary>
     public static List<ResourceStatus> For(Character c)

@@ -87,7 +87,7 @@ public partial class MainActivity
         }
 
         Heading(col, "Spells", Tokens.TextHeadline);
-        if (SpellBook.IsCaster(_c))
+        if (SpellBook.IsCaster(_c) || Effects.Granted(_c).Count > 0)
         {
             var tabs = Row();
             AddW(tabs, Chip("My spells", () => { _browse = false; Later(Refresh); }, !_browse));
@@ -136,6 +136,8 @@ public partial class MainActivity
         if (counts.Count > 0)
             AddTo(col, Tx(string.Join(". ", counts) + ". Spells from a feat, species or item don't count against these.", Tokens.TextLabel, Dim), Tokens.SpaceM);
 
+        BuildSpeciesSpells(col);
+
         var mine = SpellBook.MySpells(_c);
         if (mine.Count == 0)
         {
@@ -164,6 +166,51 @@ public partial class MainActivity
             AddW(buttons, cast);
             AddTo(spellCard, buttons, Tokens.SpaceS);
         }
+    }
+
+    /// <summary>Spells the species gives for free: cantrips always, the others once per Long Rest (or with a slot, from Details).</summary>
+    void BuildSpeciesSpells(LinearLayout col)
+    {
+        var granted = Effects.Granted(_c).Select(GameData.FindSpell).Where(s => s != null).Select(s => s!).ToList();
+        if (granted.Count == 0) return;
+        Heading(col, "From your species");
+        foreach (var sp in granted)
+        {
+            var spell = sp;
+            var card = NewCard();
+            AddTo(col, card, Tokens.SpaceS);
+            AddTo(card, Tx(spell.Name, Tokens.TextBody, null, true), 0);
+            int left = spell.Level == 0 ? 0 : LeftOf(LimitedUse.FreeCastId(spell.Name));
+            string uses = spell.Level == 0 ? "Cantrip" : $"Level {spell.Level}, {left} free cast{(left == 1 ? "" : "s")} left";
+            AddTo(card, Tx(uses, Tokens.TextLabel, Dim), Tokens.SpaceXs);
+            var buttons = Row();
+            var info = Chip("Details", () => ShowSpell(spell));
+            info.ContentDescription = $"Details for {spell.Name}";
+            AddW(buttons, info);
+            if (spell.Level == 0 || left > 0)
+            {
+                var cast = Chip(spell.Level == 0 ? "Cast" : "Cast free", () => CastGranted(spell));
+                cast.ContentDescription = $"Cast {spell.Name}";
+                AddW(buttons, cast);
+            }
+            AddTo(card, buttons, Tokens.SpaceS);
+        }
+    }
+
+    void CastGranted(SpellInfo sp)
+    {
+        if (sp.Level == 0)
+        {
+            CastSpell(sp, 0);
+            return;
+        }
+        Changed(() =>
+        {
+            LimitedUse.Spend(_c, LimitedUse.FreeCastId(sp.Name));
+            if (sp.Concentration) PlayState.StartConcentrating(_c, sp.Name);
+            return $"Cast {sp.Name} without a slot.";
+        });
+        ShowSpell(sp);
     }
 
     /// <summary>Casts at the lowest slot that still has one. Cantrips use none.</summary>

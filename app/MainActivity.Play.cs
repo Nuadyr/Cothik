@@ -44,7 +44,7 @@ public partial class MainActivity
             b.ContentDescription = d < 0 ? $"Lose {-d} Hit Points" : $"Regain {d} Hit Points";
             AddW(hpRow, b);
         }
-        AddW(hpRow, Chip("Full", () => { PlayState.Heal(_c, Rules.MaxHp(_c)); Save(); Later(Refresh); }));
+        AddW(hpRow, Chip("Full", () => AdjustHp(Rules.MaxHp(_c))));
         AddTo(nums, hpRow, Tokens.SpaceS);
 
         var amount = Row();
@@ -63,7 +63,9 @@ public partial class MainActivity
 
     void AdjustHp(int delta)
     {
+        bool wasDown = PlayState.IsDown(_c);
         if (delta < 0) PlayState.Damage(_c, -delta); else PlayState.Heal(_c, delta);
+        Battle.AfterHpChange(_c, wasDown);
         if (Rules.CurrentHp(_c) == 0) PlayState.StopConcentrating(_c);
         Save();
         Later(Refresh);
@@ -73,10 +75,12 @@ public partial class MainActivity
     {
         if (!int.TryParse(_hpAmount, out var n) || n <= 0) return;
         _hpAmount = "";
+        bool wasDown = PlayState.IsDown(_c);
         switch (kind)
         {
             case HpDamage:
                 PlayState.Damage(_c, n);
+                Battle.AfterHpChange(_c, wasDown);
                 Save();
                 if (Rules.CurrentHp(_c) == 0) { PlayState.StopConcentrating(_c); Save(); Later(Refresh); }
                 else if (_c.Concentrating.Length > 0) Show(Advisor.Concentration(_c, n));
@@ -89,6 +93,7 @@ public partial class MainActivity
                 PlayState.GiveTempHp(_c, n);
                 break;
         }
+        Battle.AfterHpChange(_c, wasDown);
         Save();
         Later(Refresh);
     }
@@ -113,6 +118,12 @@ public partial class MainActivity
     {
         var (ac, how) = Gear.ArmorClass(_c);
         int speed = Gear.Speed(_c);
+        var fight = Battle.For(_c);
+        if (fight.Active)
+        {
+            ac = Battle.ArmorClass(_c, fight);
+            speed = Battle.Speed(fight);
+        }
         int pb = Rules.ProficiencyBonus(_c.Level);
         var card = NewCard();
         AddTo(col, card, Tokens.SpaceS);
@@ -126,7 +137,13 @@ public partial class MainActivity
             AddTo(card, Tx($"Exhaustion {_c.Exhaustion}: d20 rolls are {2 * _c.Exhaustion} lower and Speed is {5 * _c.Exhaustion} ft lower. Already counted.", Tokens.TextLabel, Accent), Tokens.SpaceS);
     }
 
-    void RecordDeath(DeathSave kind) => Changed(() => PlayState.RecordDeathSave(_c, kind));
+    void RecordDeath(DeathSave kind) => Changed(() =>
+    {
+        bool wasDown = PlayState.IsDown(_c);
+        string message = PlayState.RecordDeathSave(_c, kind);
+        Battle.AfterHpChange(_c, wasDown);
+        return message;
+    });
 
     void BuildDeathSaves(LinearLayout col)
     {
