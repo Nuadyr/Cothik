@@ -84,11 +84,13 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable fun Sheet(core: Core, id: String, back: () -> Unit, delete: () -> Unit) {
-    val sheet = remember(id) { core.call("sheet", mapOf("id" to id)) }
+    var version by remember { mutableStateOf(0) }
+    val sheet = remember(id, version) { core.call("sheet", mapOf("id" to id)) }
     var confirm by remember { mutableStateOf(false) }
     TextButton(back) { Text("Back") }
     Title(sheet.getString("name"))
     sheet.getJSONArray("lines").strings().forEach { Text(it); HorizontalDivider() }
+    LevelSection(core, id, version) { version++ }
     OutlinedButton({ confirm = true }, Modifier.fillMaxWidth()) { Text("Delete character", color = MaterialTheme.colorScheme.error) }
     if (confirm) AlertDialog({ confirm = false },
         title = { Text("Delete ${sheet.getString("name")}?") }, text = { Text("This can't be undone. The character is removed.") },

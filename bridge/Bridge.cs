@@ -41,6 +41,59 @@ public static class Bridge
                 CharacterBuild.Apply(c, scores, picked.Bonus ?? new int[6]);
                 lib.Create(c);
                 break;
+            case "set_xp": {
+                var x = lib.Load(S(r, "id"))!;
+                x.Xp = Math.Max(0, int.Parse(S(r, "xp")));
+                lib.Save(S(r, "id"), x);
+                return new JsonObject();
+            }
+            case "level": {
+                var x = lib.Load(S(r, "id"))!;
+                if (S(r, "subclass") != "") x.Subclass = S(r, "subclass");
+                int to = Math.Min(20, x.Level + 1);
+                var sug = LevelUp.SuggestAsi(x);
+                var feats = (LevelUp.IsEpicBoonLevel(to) ? LevelUp.EpicBoonFeats().Concat(LevelUp.GeneralFeats()) : LevelUp.GeneralFeats()).ToList();
+                var now = SpellBook.RowAt(x, to);
+                var spells = new List<string>();
+                if (LevelUp.GainsSpells(x, to) && now != null) {
+                    spells.Add($"Cantrips {now.Cantrips}, prepared spells {now.Prepared}");
+                    for (int i = 0; i < now.Slots.Length; i++) if (now.Slots[i] > 0) spells.Add($"{now.Slots[i]} slots at level {i + 1}");
+                }
+                return new JsonObject {
+                    ["level"] = x.Level, ["to"] = to, ["die"] = LevelUp.HitDie(x), ["fixed"] = Rules.FixedHpPerLevel(LevelUp.HitDie(x)),
+                    ["xp"] = x.Xp, ["next"] = LevelUp.XpForNext(x),
+                    ["features"] = Arr(LevelUp.Features(x, to).Select(f => $"{f.Name}. {f.Summary}")),
+                    ["asi"] = LevelUp.GetsAsi(x, to), ["epic"] = LevelUp.IsEpicBoonLevel(to),
+                    ["picks"] = Arr(sug.Picks.SelectMany(q => Enumerable.Repeat(q.Ability.Name(), q.Amount))), ["reason"] = sug.Reason,
+                    ["feats"] = Arr(feats), ["raises"] = Arr(feats.Where(f => GameData.FindFeat(f)!.Effects.AsiAny)),
+                    ["subclass"] = LevelUp.NeedsSubclass(lib.Load(S(r, "id"))!, to),
+                    ["subclasses"] = Arr(GameData.FindClass(x.ClassName)?.Subclasses ?? new()),
+                    ["spells"] = Arr(spells), ["undo"] = File.Exists(Path.Combine(S(r, "dir"), S(r, "id") + ".undo")) };
+            }
+            case "level_up": {
+                var x = lib.Load(S(r, "id"))!;
+                if (x.Level >= 20) return new JsonObject();
+                int to = x.Level + 1;
+                File.WriteAllText(Path.Combine(S(r, "dir"), S(r, "id") + ".undo"), CharacterStore.ToJson(x));
+                var feat = S(r, "feat");
+                var info = GameData.FindFeat(feat);
+                var asi = new List<(Ability, int)>();
+                if (LevelUp.GetsAsi(x, to))
+                    foreach (var k in feat == "" ? new[] { "a1", "a2" } : info?.Effects.AsiAny == true ? new[] { "a1" } : Array.Empty<string>())
+                        if (Abilities.FromName(S(r, k)) is Ability a) asi.Add((a, 1));
+                if (feat == "Resilient") feat = $"Resilient ({S(r, "save")})";
+                LevelUp.Apply(x, to, int.TryParse(S(r, "hp"), out var roll) ? roll : null, asi, feat, S(r, "subclass"),
+                    info?.Category == "Epic Boon" ? LevelUp.EpicMaxScore : LevelUp.MaxScore);
+                lib.Save(S(r, "id"), x);
+                return new JsonObject();
+            }
+            case "level_undo": {
+                var f = Path.Combine(S(r, "dir"), S(r, "id") + ".undo");
+                var x = CharacterStore.FromJson(File.ReadAllText(f))!;
+                lib.Save(S(r, "id"), x);
+                File.Delete(f);
+                return new JsonObject();
+            }
             case "delete":
                 lib.Delete(S(r, "id"));
                 break;
