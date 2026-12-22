@@ -13,13 +13,21 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-val abilities = listOf("Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma")
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val core = Core(filesDir.resolve("characters").path)
+        val core = Core(filesDir.resolve("characters")) { name -> assets.open(name).bufferedReader().use { it.readText() } }
+        // Show a startup failure on screen rather than closing.
+        val failure = runCatching { core.call("list") }.exceptionOrNull()
+        if (failure != null) {
+            val message = android.widget.TextView(this).apply {
+                text = failure.stackTraceToString(); setTextIsSelectable(true); setPadding(32, 120, 32, 120)
+            }
+            setContentView(android.widget.ScrollView(this).apply { addView(message) })
+            return
+        }
         setContent { CothikTheme { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             var list by remember { mutableStateOf(core.call("list").getJSONArray("list").objects()) }
             var creating by rememberSaveable { mutableStateOf(false) }
