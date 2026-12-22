@@ -1,0 +1,294 @@
+[
+ {
+  "name": "Aasimar",
+  "size": "Medium or Small",
+  "speed": 30,
+  "darkvision": 60,
+  "traits": [
+   "Celestial Resistance",
+   "Darkvision",
+   "Healing Hands",
+   "Light Bearer",
+   "Celestial Revelation"
+  ],
+  "page": 186,
+  "creature_type": "Humanoid",
+  "effects": {
+   "resistances": [
+    "Necrotic",
+    "Radiant"
+   ]
+  },
+  "choice": {
+   "label": "Celestial Revelation (level 3)",
+   "options": [
+    "Heavenly Wings",
+    "Inner Radiance",
+    "Necrotic Shroud"
+   ]
+  },
+  "resources": [
+   {
+    "name": "Healing Hands",
+    "uses": "1",
+    "refresh": "long"
+   },
+   {
+    "name": "Celestial Revelation",
+    "uses": "1",
+    "refresh": "long"
+   }
+  ]
+ },
+ {
+  "name": "Dragonborn",
+  "size": "Medium",
+  "speed": 30,
+  "darkvision": 60,
+  "traits": [
+   "Draconic Ancestry",
+   "Breath Weapon",
+   "Damage Resistance",
+   "Darkvision",
+   "Draconic Flight"
+  ],
+  "page": 187,
+  "creature_type": "Humanoid",
+  "effects": {},
+  "choice": {
+   "label": "Draconic ancestry",
+   "options": [
+    "Black",
+    "Blue",
+    "Brass",
+    "Bronze",
+    "Copper",
+    "Gold",
+    "Green",
+    "Red",
+    "Silver",
+    "White"
+   ],
+   "resistance": {
+    "Black": "Acid",
+    "Blue": "Lightning",
+    "Brass": "Fire",
+    "Bronze": "Lightning",
+    "Copper": "Acid",
+    "Gold": "Fire",
+    "Green": "Poison",
+    "Red": "Fire",
+    "Silver": "Cold",
+    "White": "Cold"
+   }
+  },
+  "resources": [
+   {
+    "name": "Breath Weapon",
+    "uses": "pb",
+    "refresh": "long"
+   }
+  ]
+ },
+ {
+  "name": "Dwarf",
+  "size": "Medium",
+  "speed": 30,
+  "darkvision": 120,
+  "traits": [
+   "Darkvision",
+   "Dwarven Resilience",
+   "Dwarven Toughness",
+   "Stonecunning"
+  ],
+  "page": 188,
+  "creature_type": "Humanoid",
+  "effects": {
+   "hp_per_level": 1,
+   "resistances": [
+    "Poison"
+   ]
+  },
+  "resources": []
+ },
+ {
+  "name": "Elf",
+  "size": "Medium",
+  "speed": 30,
+  "darkvision": 60,
+  "traits": [
+   "Darkvision",
+   "Elven Lineage",
+   "Fey Ancestry",
+   "Keen Senses",
+   "Trance"
+  ],
+  "page": 190,
+  "creature_type": "Humanoid",
+  "effects": {
+   "skill_options": [
+    "Insight",
+    "Perception",
+    "Survival"
+   ]
+  },
+  "choice": {
+   "label": "Elven lineage",
+   "options": [
+    "Drow",
+    "High Elf",
+    "Wood Elf"
+   ],
+   "speed": {
+    "Wood Elf": 35
+   },
+   "darkvision": {
+    "Drow": 120
+   }
+  },
+  "resources": []
+ },
+ {
+  "name": "Gnome",
+  "size": "Small",
+  "speed": 30,
+  "darkvision": 60,
+  "traits": [
+   "Darkvision",
+   "Gnomish Cunning",
+   "Gnomish Lineage"
+  ],
+  "page": 191,
+  "creature_type": "Humanoid",
+  "effects": {},
+  "choice": {
+   "label": "Gnomish lineage",
+   "options": [
+    "Forest Gnome",
+    "Rock Gnome"
+   ]
+  },
+  "resources": []
+ },
+ {
+  "name": "Goliath",
+  "size": "Medium",
+  "speed": 35,
+  "darkvision": null,
+  "traits": [
+   "Giant Ancestry",
+   "Large Form",
+   "Powerful Build"
+  ],
+  "page": 192,
+  "creature_type": "Humanoid",
+  "effects": {},
+  "choice": {
+   "label": "Giant ancestry",
+   "options": [
+    "Cloud's Jaunt (Cloud Giant)",
+    "Fire's Burn (Fire Giant)",
+    "Frost's Chill (Frost Giant)",
+    "Hill's Tumble (Hill Giant)",
+    "Stone's Endurance (Stone Giant)",
+    "Storm's Thunder (Storm Giant)"
+   ]
+  },
+  "resources": [
+   {
+    "name": "Giant Ancestry power",
+    "uses": "pb",
+    "refresh": "long"
+   }
+  ]
+ },
+ {
+  "name": "Halfling",
+  "size": "Small",
+  "speed": 30,
+  "darkvision": null,
+  "traits": [
+   "Brave",
+   "Halfling Nimbleness",
+   "Luck",
+   "Naturally Stealthy"
+  ],
+  "page": 193,
+  "creature_type": "Humanoid",
+  "effects": {},
+  "resources": []
+ },
+ {
+  "name": "Human",
+  "size": "Medium or Small",
+  "speed": 30,
+  "darkvision": null,
+  "traits": [
+   "Resourceful",
+   "Skillful",
+   "Versatile"
+  ],
+  "page": 194,
+  "creature_type": "Humanoid",
+  "effects": {
+   "any_skills": 1,
+   "origin_feat": true,
+   "heroic_inspiration_on_long_rest": true
+  },
+  "resources": []
+ },
+ {
+  "name": "Orc",
+  "size": "Medium",
+  "speed": 30,
+  "darkvision": 120,
+  "traits": [
+   "Adrenaline Rush",
+   "Darkvision",
+   "Relentless Endurance"
+  ],
+  "page": 195,
+  "creature_type": "Humanoid",
+  "effects": {},
+  "resources": [
+   {
+    "name": "Adrenaline Rush",
+    "uses": "pb",
+    "refresh": "short"
+   },
+   {
+    "name": "Relentless Endurance",
+    "uses": "1",
+    "refresh": "long"
+   }
+  ]
+ },
+ {
+  "name": "Tiefling",
+  "size": "Medium or Small",
+  "speed": 30,
+  "darkvision": 60,
+  "traits": [
+   "Darkvision",
+   "Fiendish Legacy",
+   "Otherworldly Presence"
+  ],
+  "page": 197,
+  "creature_type": "Humanoid",
+  "effects": {},
+  "choice": {
+   "label": "Fiendish legacy",
+   "options": [
+    "Abyssal",
+    "Chthonic",
+    "Infernal"
+   ],
+   "resistance": {
+    "Abyssal": "Poison",
+    "Chthonic": "Necrotic",
+    "Infernal": "Fire"
+   }
+  },
+  "resources": []
+ }
+]
