@@ -156,6 +156,49 @@ public partial class MainActivity
 
     // ------------------------------------------------------------------ Feats and picks
 
+    void BuildClassPicks(LinearLayout g)
+    {
+        foreach (var pick in Picks.For(_c))
+        {
+            var p = pick;
+            var chosen = Picks.Get(_c, p.Key);
+            void Keep(IEnumerable<string> values) { Picks.Set(_c, p.Key, values); Save(); Later(Refresh); }
+
+            if (p.AsList)
+            {
+                SectionLabel(g, p.Label);
+                AddTo(g, Tx($"{chosen.Count} of {p.Count} chosen", Tokens.TextLabel, Dim), Tokens.SpaceXs);
+                foreach (var option in p.Options)
+                {
+                    var o = option;
+                    AddTo(g, Tick($"{o.Name}\n{o.Summary}", chosen.Contains(o.Name), on =>
+                    {
+                        var now = Picks.Get(_c, p.Key);
+                        now.Remove(o.Name);
+                        if (on && now.Count >= p.Count) Offer($"You can have {p.Count}. Untick one first.", () => { });
+                        else if (on) now.Add(o.Name);
+                        Keep(now);
+                    }), Tokens.SpaceXs);
+                }
+                continue;
+            }
+            for (int i = 0; i < p.Count; i++)
+            {
+                int slot = i;
+                string current = slot < chosen.Count ? chosen[slot] : "";
+                var options = p.Options.Select(o => o.Name).Where(n => n == current || !chosen.Contains(n)).ToList();
+                Field(g, p.Count > 1 ? $"{p.Label} {slot + 1}" : p.Label, DropOptional(options, current, "Choose one", v =>
+                {
+                    var now = Picks.Get(_c, p.Key);
+                    if (slot < now.Count) now[slot] = v; else now.Add(v);
+                    Keep(now);
+                }));
+                var about = p.Options.FirstOrDefault(o => o.Name == current)?.Summary;
+                if (!string.IsNullOrEmpty(about)) AddTo(g, Tx(about, Tokens.TextLabel, Dim), Tokens.SpaceXs);
+            }
+        }
+    }
+
     /// <summary>The choice inside a species (ancestry, lineage, legacy) and the Human's extra feat.</summary>
     void BuildSpeciesPicks(LinearLayout g)
     {
@@ -172,6 +215,7 @@ public partial class MainActivity
     void BuildChoicesPage(LinearLayout g)
     {
         BuildSpeciesPicks(g);
+        BuildClassPicks(g);
         var bgFeat = GameData.FindBackground(_c.Background)?.Feat;
         if (!string.IsNullOrEmpty(bgFeat)) AddTo(g, Tx($"Origin feat from your background: {bgFeat}", Tokens.TextBody, null, true), Tokens.SpaceM);
 

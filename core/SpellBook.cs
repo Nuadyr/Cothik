@@ -56,7 +56,7 @@ public static class SpellBook
         return r != null && (r.Slots.Any(s => s > 0) || r.Cantrips > 0 || r.Prepared > 0);
     }
 
-    public static int CantripsAllowed(Character c) => Row(c)?.Cantrips ?? 0;
+    public static int CantripsAllowed(Character c) => Row(c) is { } row ? row.Cantrips + Picks.ExtraCantrips(c) : 0;
 
     public static int PreparedAllowed(Character c) => Row(c)?.Prepared ?? 0;
 
@@ -121,7 +121,7 @@ public static class SpellBook
     }
 
     public static List<SpellInfo> MySpells(Character c) =>
-        c.KnownCantrips.Concat(c.PreparedSpells).Select(GameData.FindSpell).Where(s => s != null).Select(s => s!)
+        c.KnownCantrips.Concat(c.PreparedSpells).Concat(Picks.LandSpells(c)).Distinct(StringComparer.OrdinalIgnoreCase).Select(GameData.FindSpell).Where(s => s != null).Select(s => s!)
             .OrderBy(s => s.Level).ThenBy(s => s.Name).ToList();
 
     // ---- Casting

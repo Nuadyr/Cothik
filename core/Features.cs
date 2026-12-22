@@ -116,6 +116,7 @@ public static class Features
         if (sp.Effects.Resistances != null) list.AddRange(sp.Effects.Resistances);
         var map = sp.Choice?.Resistance;
         if (map != null && map.TryGetValue(c.SpeciesChoice ?? "", out var r)) list.Add(r);
+        if (Picks.Resistance(c) is { } chosen) list.Add(chosen);
         return list.Distinct().ToList();
     }
 
@@ -177,6 +178,10 @@ public static class Features
             if (sf.Count == 0) sf.Add(new FeatureLine("See your Player's Handbook", $"The {sub} features are not in Cothik's data yet.", 0));
             list.Add(new FeatureSection(sub, sf));
         }
+
+        var picked = Picks.For(c).SelectMany(p => Picks.Get(c, p.Key).Select(name =>
+            new FeatureLine($"{p.Label}: {name}", p.Options.FirstOrDefault(o => o.Name == name)?.Summary ?? "", 0))).ToList();
+        if (picked.Count > 0) list.Add(new FeatureSection("Your picks", picked));
 
         var sp = Species(c);
         if (sp != null)

@@ -117,7 +117,7 @@ public static class LimitedUse
         if (c.Species == "Gnome" && c.SpeciesChoice == "Forest Gnome") yield return new Def("Speak with Animals", pb, "long", "Cast it without a spell slot.");
         foreach (var name in Effects.Granted(c))
             if (name != "Speak with Animals" && GameData.FindSpell(name) is { Level: > 0 })
-                yield return new Def(FreeCastName(name), 1, "long", "From your species: cast it without a spell slot.");
+                yield return new Def(FreeCastName(name), 1, "long", "Cast it without a spell slot.");
     }
 
     static string SpeciesNote(Character c, string name)

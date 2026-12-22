@@ -45,8 +45,8 @@ public static class Effects
         return list.Where(x => c.Level >= x.Level).Select(x => x.Name).ToList();
     }
 
-    /// <summary>Spells the character has for free. Species only for now: the Magic Initiate picks have no field on Character yet.</summary>
-    public static List<string> Granted(Character c) => SpeciesSpells(c)
+    /// <summary>Spells the character has for free, from species and Magic Initiate.</summary>
+    public static List<string> Granted(Character c) => SpeciesSpells(c).Concat(Picks.FeatSpells(c))
         .Where(n => n.Length > 0).Distinct().ToList();
 
     // Base AC, most Dexterity that counts, Strength needed, training category.
@@ -60,7 +60,7 @@ public static class Effects
 
     /// <summary>Same rule as Gear.ArmorTrained: the class's armour training list.</summary>
     static bool TrainedIn(Character c, string kind) =>
-        (Features.Class(c)?.ArmorTraining ?? "").Contains(kind, StringComparison.OrdinalIgnoreCase);
+        (Features.Class(c)?.ArmorTraining ?? "").Contains(kind, StringComparison.OrdinalIgnoreCase) || Picks.ExtraArmor(c, kind);
 
     static string Worn(Character c) => c.Armor ?? "";
 

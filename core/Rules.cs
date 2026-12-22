@@ -136,7 +136,7 @@ public static class Rules
         int baseMod = a == null ? 0 : AbilityBonus(c, a.Value);
         int pb = ProficiencyBonus(c.Level);
         int bonus = HasExpertise(c, skill) ? 2 * pb : HasSkill(c, skill) ? pb : Features.JackOfAllTrades(c) ? pb / 2 : 0;
-        return baseMod + bonus + ExhaustionPenalty(c);
+        return baseMod + bonus + Picks.SkillExtra(c, skill) + ExhaustionPenalty(c);
     }
 
     public static bool IsRanged(Weapon w) =>

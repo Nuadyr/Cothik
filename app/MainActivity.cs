@@ -483,7 +483,8 @@ public partial class MainActivity : Activity
             case TrainingPage:
                 return "Languages, tools and training";
             case ChoicesPage:
-                return "Feats, fighting style and other picks";
+                int missing = Picks.Missing(_c);
+                return missing > 0 ? $"{missing} pick{(missing == 1 ? "" : "s")} still to make" : "Class, feat and other picks";
             case CharactersPage:
                 return "Switch character, back up or restore";
             default:
@@ -602,6 +603,7 @@ public partial class MainActivity : Activity
             _c.ClassName = v;
             _c.StartingKit = ""; // each class has its own equipment options
             _c.Subclass = "";
+            Picks.ClearClass(_c);
             _c.CurrentHp = null; // new class starts at full HP
             _c.PreparedSpells.Clear();
             _c.KnownCantrips.Clear();

@@ -68,7 +68,7 @@ public static class Gear
     {
         var text = Features.Class(c)?.ArmorTraining ?? "";
         string word = a.Category == "Shield" ? "Shield" : a.Category;
-        return text.Contains(word, StringComparison.OrdinalIgnoreCase);
+        return text.Contains(word, StringComparison.OrdinalIgnoreCase) || Picks.ExtraArmor(c, a.Category);
     }
 
     /// <summary>Plain warnings about the worn armour and shield. Empty when all is well.</summary>
@@ -158,6 +158,7 @@ public static class Gear
         bool martial = data?.Martial ?? Rules.FindWeapon(weaponName)?.Martial ?? false;
         bool simple = text.Contains("Simple", StringComparison.OrdinalIgnoreCase);
         bool mart = text.Contains("Martial", StringComparison.OrdinalIgnoreCase);
+        if (martial && Picks.MartialTraining(c)) return true;
         if (!(martial ? mart : simple)) return false;
         if (martial && text.Contains("with the", StringComparison.OrdinalIgnoreCase))
         {

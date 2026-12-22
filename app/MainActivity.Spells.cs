@@ -173,7 +173,7 @@ public partial class MainActivity
     {
         var granted = Effects.Granted(_c).Select(GameData.FindSpell).Where(s => s != null).Select(s => s!).ToList();
         if (granted.Count == 0) return;
-        Heading(col, "From your species");
+        Heading(col, "From your species and feats");
         foreach (var sp in granted)
         {
             var spell = sp;
