@@ -100,7 +100,7 @@ public static class LimitedUse
             foreach (var r in sp.Resources)
             {
                 if (r.Name == "Celestial Revelation" && c.Level < 3) continue;
-                yield return new Def(r.Name, Pb(c, r.Uses), r.Refresh);
+                yield return new Def(r.Name, Pb(c, r.Uses), r.Refresh, SpeciesNote(c, r.Name));
             }
         foreach (var d in SpeciesExtras(c)) yield return d;
         foreach (var f in Features.AllFeatNames(c).Select(GameData.FindFeat).Where(f => f?.Effects.Resources != null))
@@ -118,6 +118,16 @@ public static class LimitedUse
         foreach (var name in Effects.Granted(c))
             if (name != "Speak with Animals" && GameData.FindSpell(name) is { Level: > 0 })
                 yield return new Def(FreeCastName(name), 1, "long", "From your species: cast it without a spell slot.");
+    }
+
+    static string SpeciesNote(Character c, string name)
+    {
+        // The Goliath counter has one name; the ability behind it is the chosen ancestry.
+        if (name == "Giant Ancestry power") name = SpeciesData.Choice(c);
+        string text = Effects.SpeciesUses(c).FirstOrDefault(u => u.Name == name)?.Text ?? "";
+        if (name != "Breath Weapon") return text;
+        var type = Features.Species(c)?.Choice?.Resistance?.GetValueOrDefault(c.SpeciesChoice ?? "");
+        return type == null ? "Choose your draconic ancestry to set the damage type. " + text : $"{type} damage. " + text;
     }
 
     static string FreeCastName(string spell) => "Free " + spell;

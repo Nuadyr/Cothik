@@ -460,6 +460,8 @@ public partial class MainActivity : Activity
         switch (step)
         {
             case StepWho:
+                if (Features.Species(_c)?.Choice is { } pick && string.IsNullOrEmpty(_c.SpeciesChoice))
+                    return $"Choose your {pick.Label.ToLowerInvariant()}";
                 return Status(!string.IsNullOrWhiteSpace(_c.Name) && !string.IsNullOrEmpty(_c.Species) && !string.IsNullOrEmpty(_c.Background),
                     "Name, species, background");
             case StepClass:
@@ -577,7 +579,17 @@ public partial class MainActivity : Activity
     void BuildWhoPage(LinearLayout g)
     {
         Field(g, "Name", Edit(_c.Name, "Character name", v => { _c.Name = v; Save(); }));
-        Field(g, "Species (what you are)", DropOptional(Rules.Species, _c.Species, "Choose a species", v => { _c.Species = v; Save(); }));
+        Field(g, "Species (what you are)", DropOptional(Rules.Species, _c.Species, "Choose a species", v =>
+        {
+            if (v == _c.Species) return;
+            _c.Species = v;
+            // Picks belong to the old species.
+            _c.SpeciesChoice = "";
+            _c.SpeciesFeat = "";
+            Save();
+            Later(Refresh);
+        }));
+        BuildSpeciesPicks(g);
         Field(g, "Background (your life before adventuring)", DropOptional(Rules.Backgrounds, _c.Background, "Choose a background", v => { _c.Background = v; Save(); }));
     }
 

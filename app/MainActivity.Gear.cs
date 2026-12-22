@@ -156,19 +156,24 @@ public partial class MainActivity
 
     // ------------------------------------------------------------------ Feats and picks
 
-    void BuildChoicesPage(LinearLayout g)
+    /// <summary>The choice inside a species (ancestry, lineage, legacy) and the Human's extra feat.</summary>
+    void BuildSpeciesPicks(LinearLayout g)
     {
         var sp = Features.Species(_c);
         if (sp?.Choice != null)
             Field(g, sp.Choice.Label, DropOptional(sp.Choice.Options, _c.SpeciesChoice, "Choose one", v => { _c.SpeciesChoice = v; Save(); Later(Refresh); }));
-
-        var bgFeat = GameData.FindBackground(_c.Background)?.Feat;
-        if (!string.IsNullOrEmpty(bgFeat)) AddTo(g, Tx($"Origin feat from your background: {bgFeat}", Tokens.TextBody, null, true), Tokens.SpaceM);
         if (sp?.Effects.OriginFeat == true)
         {
             var origin = GameData.Feats.Where(f => f.Category == "Origin").Select(f => f.Name).ToList();
             Field(g, "Extra Origin feat (Human, Versatile)", DropOptional(origin, _c.SpeciesFeat, "Choose a feat", v => { _c.SpeciesFeat = v; Save(); Later(Refresh); }));
         }
+    }
+
+    void BuildChoicesPage(LinearLayout g)
+    {
+        BuildSpeciesPicks(g);
+        var bgFeat = GameData.FindBackground(_c.Background)?.Feat;
+        if (!string.IsNullOrEmpty(bgFeat)) AddTo(g, Tx($"Origin feat from your background: {bgFeat}", Tokens.TextBody, null, true), Tokens.SpaceM);
 
         int styles = Features.FightingStylesAllowed(_c);
         if (styles > 0)

@@ -74,6 +74,15 @@ public class BattleTests
     }
 
     [Fact]
+    public void SpeciesChoiceShowsInTheAbilityNote()
+    {
+        var dragon = new Character { ClassName = "Fighter", Species = "Dragonborn", SpeciesChoice = "Red" };
+        Assert.Contains("Fire damage", LimitedUse.For(dragon).First(r => r.Id == "breath-weapon").Note);
+        var goliath = new Character { ClassName = "Fighter", Species = "Goliath", SpeciesChoice = "Stone's Endurance (Stone Giant)" };
+        Assert.Contains("less damage", LimitedUse.For(goliath).First(r => r.Id == "giant-ancestry-power").Note);
+    }
+
+    [Fact]
     public void SpeciesAbilitiesAreCounted()
     {
         var drow = new Character { ClassName = "Fighter", Level = 5, Species = "Elf", SpeciesChoice = "Drow" };

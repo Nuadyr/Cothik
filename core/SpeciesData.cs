@@ -37,7 +37,7 @@ public static class SpeciesData
 
     public static Info? Find(Character c) => All.GetValueOrDefault(c.Species.Trim());
 
-    public static string Choice(Character c) => c.SpeciesChoice ?? "";
+    public static string Choice(Character c) => (c.SpeciesChoice ?? "").Split(" (")[0];
 
     public static int Speed(Character c) => Choice(c) == "Wood Elf" && c.Species == "Elf" ? 35 : Find(c)?.Speed ?? 30;
 
