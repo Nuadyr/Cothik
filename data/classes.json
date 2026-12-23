@@ -169,6 +169,96 @@
      "summary": "Bonus Action: frighten creatures near you. Limited uses.",
      "page": 0
     }
+   ],
+   "Path of the Wild Heart": [
+    {
+     "level": 3,
+     "name": "Animal Speaker",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 54
+    },
+    {
+     "level": 3,
+     "name": "Rage of the Wilds",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 54
+    },
+    {
+     "level": 6,
+     "name": "Aspect of the Wilds",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 54
+    },
+    {
+     "level": 10,
+     "name": "Nature Speaker",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 54
+    },
+    {
+     "level": 14,
+     "name": "Power of the Wilds",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 54
+    }
+   ],
+   "Path of the World Tree": [
+    {
+     "level": 3,
+     "name": "Vitality of the Tree",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 55
+    },
+    {
+     "level": 6,
+     "name": "Branches of the Tree",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 55
+    },
+    {
+     "level": 10,
+     "name": "Battering Roots",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 55
+    },
+    {
+     "level": 14,
+     "name": "Travel Along the Tree",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 55
+    }
+   ],
+   "Path of the Zealot": [
+    {
+     "level": 3,
+     "name": "Divine Fury",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 56
+    },
+    {
+     "level": 3,
+     "name": "Warrior of the Gods",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 56
+    },
+    {
+     "level": 6,
+     "name": "Fanatical Focus",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 56
+    },
+    {
+     "level": 10,
+     "name": "Zealous Presence",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 56
+    },
+    {
+     "level": 14,
+     "name": "Rage of the Gods",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 56
+    }
    ]
   }
  },
@@ -286,6 +376,84 @@
      "name": "Peerless Skill",
      "summary": "Spend Bardic Inspiration to boost your own failed check or attack.",
      "page": 0
+    }
+   ],
+   "College of Dance": [
+    {
+     "level": 3,
+     "name": "Dazzling Footwork",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 63
+    },
+    {
+     "level": 6,
+     "name": "Inspiring Movement",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 63
+    },
+    {
+     "level": 6,
+     "name": "Tandem Footwork",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 63
+    },
+    {
+     "level": 14,
+     "name": "Leading Evasion",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 64
+    }
+   ],
+   "College of Glamour": [
+    {
+     "level": 3,
+     "name": "Beguiling Magic",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 64
+    },
+    {
+     "level": 3,
+     "name": "Mantle of Inspiration",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 64
+    },
+    {
+     "level": 6,
+     "name": "Mantle of Majesty",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 64
+    },
+    {
+     "level": 14,
+     "name": "Unbreakable Majesty",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 65
+    }
+   ],
+   "College of Valor": [
+    {
+     "level": 3,
+     "name": "Combat Inspiration",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 66
+    },
+    {
+     "level": 3,
+     "name": "Martial Training",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 66
+    },
+    {
+     "level": 6,
+     "name": "Extra Attack",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 66
+    },
+    {
+     "level": 14,
+     "name": "Battle Magic",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 66
     }
    ]
   }
@@ -410,6 +578,102 @@
      "name": "Supreme Healing",
      "summary": "Healing dice always count as their maximum.",
      "page": 0
+    }
+   ],
+   "Light Domain": [
+    {
+     "level": 3,
+     "name": "Light Domain Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 73
+    },
+    {
+     "level": 3,
+     "name": "Radiance of the Dawn",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 74
+    },
+    {
+     "level": 3,
+     "name": "Warding Flare",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 74
+    },
+    {
+     "level": 6,
+     "name": "Improved Warding Flare",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 0
+    },
+    {
+     "level": 17,
+     "name": "Corona of Light",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 74
+    }
+   ],
+   "Trickery Domain": [
+    {
+     "level": 3,
+     "name": "Blessing of the Trickster",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 74
+    },
+    {
+     "level": 3,
+     "name": "Invoke Duplicity",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 75
+    },
+    {
+     "level": 3,
+     "name": "Trickery Domain Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 75
+    },
+    {
+     "level": 6,
+     "name": "Trickster's Transposition",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 75
+    },
+    {
+     "level": 17,
+     "name": "Improved Duplicity",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 75
+    }
+   ],
+   "War Domain": [
+    {
+     "level": 3,
+     "name": "Guided Strike",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 76
+    },
+    {
+     "level": 3,
+     "name": "War Domain Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 76
+    },
+    {
+     "level": 3,
+     "name": "War Priest",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 76
+    },
+    {
+     "level": 6,
+     "name": "War God's Blessing",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 0
+    },
+    {
+     "level": 17,
+     "name": "Avatar of Battle",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 76
     }
    ]
   }
@@ -549,6 +813,102 @@
      "name": "Nature's Sanctuary",
      "summary": "Spend a Wild Shape use to raise a protective grove of spectral trees and vines.",
      "page": 0
+    }
+   ],
+   "Circle of the Moon": [
+    {
+     "level": 3,
+     "name": "Circle Forms",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 86
+    },
+    {
+     "level": 3,
+     "name": "Circle of the Moon Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 85
+    },
+    {
+     "level": 6,
+     "name": "Improved Circle Forms",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 86
+    },
+    {
+     "level": 10,
+     "name": "Moonlight Step",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 86
+    },
+    {
+     "level": 14,
+     "name": "Lunar Form",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 86
+    }
+   ],
+   "Circle of the Sea": [
+    {
+     "level": 3,
+     "name": "Circle of the Sea Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 86
+    },
+    {
+     "level": 3,
+     "name": "Wrath of the Sea",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 87
+    },
+    {
+     "level": 6,
+     "name": "Aquatic Affinity",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 86
+    },
+    {
+     "level": 10,
+     "name": "Stormborn",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 86
+    },
+    {
+     "level": 14,
+     "name": "Oceanic Gift",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 87
+    }
+   ],
+   "Circle of the Stars": [
+    {
+     "level": 3,
+     "name": "Star Map",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 87
+    },
+    {
+     "level": 3,
+     "name": "Starry Form",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 87
+    },
+    {
+     "level": 6,
+     "name": "Cosmic Omen",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 88
+    },
+    {
+     "level": 10,
+     "name": "Twinkling Constellations",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 88
+    },
+    {
+     "level": 14,
+     "name": "Full of Stars",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 88
     }
    ]
   }
@@ -710,6 +1070,114 @@
      "name": "Survivor",
      "summary": "Advantage on death saves, and regain HP each turn while Bloodied.",
      "page": 0
+    }
+   ],
+   "Battle Master": [
+    {
+     "level": 3,
+     "name": "Combat Superiority",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 92
+    },
+    {
+     "level": 3,
+     "name": "Student of War",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 93
+    },
+    {
+     "level": 7,
+     "name": "Know Your Enemy",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 93
+    },
+    {
+     "level": 10,
+     "name": "Improved Combat Superiority",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 93
+    },
+    {
+     "level": 15,
+     "name": "Relentless",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 93
+    },
+    {
+     "level": 18,
+     "name": "Ultimate Combat Superiority",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 93
+    }
+   ],
+   "Eldritch Knight": [
+    {
+     "level": 3,
+     "name": "Spellcasting",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 97
+    },
+    {
+     "level": 3,
+     "name": "War Bond",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 97
+    },
+    {
+     "level": 7,
+     "name": "War Magic",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 97
+    },
+    {
+     "level": 10,
+     "name": "Eldritch Strike",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 97
+    },
+    {
+     "level": 15,
+     "name": "Arcane Charge",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 97
+    },
+    {
+     "level": 18,
+     "name": "Improved War Magic",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 97
+    }
+   ],
+   "Psi Warrior": [
+    {
+     "level": 3,
+     "name": "Psionic Power",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 97
+    },
+    {
+     "level": 7,
+     "name": "Telekinetic Adept",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 98
+    },
+    {
+     "level": 10,
+     "name": "Guarded Mind",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 98
+    },
+    {
+     "level": 15,
+     "name": "Bulwark of Force",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 98
+    },
+    {
+     "level": 18,
+     "name": "Telekinetic Master",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 98
     }
    ]
   }
@@ -896,6 +1364,102 @@
      "summary": "Spend 4 Focus Points to set lethal vibrations in a creature you hit.",
      "page": 0
     }
+   ],
+   "Warrior of Mercy": [
+    {
+     "level": 3,
+     "name": "Hand of Harm",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 103
+    },
+    {
+     "level": 3,
+     "name": "Hand of Healing",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 103
+    },
+    {
+     "level": 3,
+     "name": "Implements of Mercy",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 103
+    },
+    {
+     "level": 6,
+     "name": "Physician's Touch",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 103
+    },
+    {
+     "level": 11,
+     "name": "Flurry of Healing and Harm",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 103
+    },
+    {
+     "level": 17,
+     "name": "Hand of Ultimate Mercy",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 104
+    }
+   ],
+   "Warrior of Shadow": [
+    {
+     "level": 3,
+     "name": "Shadow Arts",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 104
+    },
+    {
+     "level": 6,
+     "name": "Shadow Step",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 104
+    },
+    {
+     "level": 11,
+     "name": "Improved Shadow Step",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 104
+    },
+    {
+     "level": 17,
+     "name": "Cloak of Shadows",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 104
+    }
+   ],
+   "Warrior of the Elements": [
+    {
+     "level": 3,
+     "name": "Elemental Attunement",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 105
+    },
+    {
+     "level": 3,
+     "name": "Manipulate Elements",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 105
+    },
+    {
+     "level": 6,
+     "name": "Elemental Burst",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 105
+    },
+    {
+     "level": 11,
+     "name": "Stride of the Elements",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 105
+    },
+    {
+     "level": 17,
+     "name": "Elemental Epitome",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 105
+    }
    ]
   }
  },
@@ -1056,6 +1620,108 @@
      "name": "Holy Nimbus",
      "summary": "Bonus Action: a holy aura that burns foes. Once per Long Rest.",
      "page": 0
+    }
+   ],
+   "Oath of Glory": [
+    {
+     "level": 3,
+     "name": "Inspiring Smite",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 113
+    },
+    {
+     "level": 3,
+     "name": "Oath of Glory Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 114
+    },
+    {
+     "level": 3,
+     "name": "Peerless Athlete",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 114
+    },
+    {
+     "level": 7,
+     "name": "Aura of Alacrity",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 114
+    },
+    {
+     "level": 15,
+     "name": "Glorious Defense",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 114
+    },
+    {
+     "level": 20,
+     "name": "Living Legend",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 114
+    }
+   ],
+   "Oath of the Ancients": [
+    {
+     "level": 3,
+     "name": "Nature's Wrath",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 114
+    },
+    {
+     "level": 3,
+     "name": "Oath of the Ancients Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 114
+    },
+    {
+     "level": 7,
+     "name": "Aura of Warding",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 115
+    },
+    {
+     "level": 15,
+     "name": "Undying Sentinel",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 115
+    },
+    {
+     "level": 20,
+     "name": "Elder Champion",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 115
+    }
+   ],
+   "Oath of Vengeance": [
+    {
+     "level": 3,
+     "name": "Oath of Vengeance Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 115
+    },
+    {
+     "level": 3,
+     "name": "Vow of Enmity",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 116
+    },
+    {
+     "level": 7,
+     "name": "Relentless Avenger",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 116
+    },
+    {
+     "level": 15,
+     "name": "Soul of Vengeance",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 116
+    },
+    {
+     "level": 20,
+     "name": "Avenging Angel",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 116
     }
    ]
   }
@@ -1219,6 +1885,108 @@
      "name": "Superior Hunter's Defense",
      "summary": "Reaction: resist the damage you just took until the end of the turn.",
      "page": 0
+    }
+   ],
+   "Beast Master": [
+    {
+     "level": 3,
+     "name": "Primal Companion",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 121
+    },
+    {
+     "level": 7,
+     "name": "Exceptional Training",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 122
+    },
+    {
+     "level": 11,
+     "name": "Bestial Fury",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 122
+    },
+    {
+     "level": 15,
+     "name": "Share Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 122
+    }
+   ],
+   "Fey Wanderer": [
+    {
+     "level": 3,
+     "name": "Dreadful Strikes",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 123
+    },
+    {
+     "level": 3,
+     "name": "Fey Wanderer Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 123
+    },
+    {
+     "level": 3,
+     "name": "Otherworldly Glamour",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 0
+    },
+    {
+     "level": 7,
+     "name": "Beguiling Twist",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 0
+    },
+    {
+     "level": 11,
+     "name": "Fey Reinforcements",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 124
+    },
+    {
+     "level": 15,
+     "name": "Misty Wanderer",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 124
+    }
+   ],
+   "Gloom Stalker": [
+    {
+     "level": 3,
+     "name": "Dread Ambusher",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 125
+    },
+    {
+     "level": 3,
+     "name": "Gloom Stalker Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 125
+    },
+    {
+     "level": 3,
+     "name": "Umbral Sight",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 125
+    },
+    {
+     "level": 7,
+     "name": "Iron Mind",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 125
+    },
+    {
+     "level": 11,
+     "name": "Stalker's Flurry",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 125
+    },
+    {
+     "level": 15,
+     "name": "Shadowy Dodge",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 125
     }
    ]
   }
@@ -1392,6 +2160,102 @@
      "summary": "Take two turns in the first round of combat.",
      "page": 0
     }
+   ],
+   "Arcane Trickster": [
+    {
+     "level": 3,
+     "name": "Spellcasting",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 136
+    },
+    {
+     "level": 3,
+     "name": "Mage Hand Legerdemain",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 132
+    },
+    {
+     "level": 9,
+     "name": "Magical Ambush",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 132
+    },
+    {
+     "level": 13,
+     "name": "Versatile Trickster",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 132
+    },
+    {
+     "level": 17,
+     "name": "Spell Thief",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 132
+    }
+   ],
+   "Assassin": [
+    {
+     "level": 3,
+     "name": "Assassinate",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 133
+    },
+    {
+     "level": 3,
+     "name": "Assassin's Tools",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 133
+    },
+    {
+     "level": 9,
+     "name": "Infiltration Expertise",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 133
+    },
+    {
+     "level": 13,
+     "name": "Envenom Weapons",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 133
+    },
+    {
+     "level": 17,
+     "name": "Death Strike",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 133
+    }
+   ],
+   "Soulknife": [
+    {
+     "level": 3,
+     "name": "Psionic Power",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 134
+    },
+    {
+     "level": 3,
+     "name": "Psychic Blades",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 135
+    },
+    {
+     "level": 9,
+     "name": "Soul Blades",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 135
+    },
+    {
+     "level": 13,
+     "name": "Psychic Veil",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 135
+    },
+    {
+     "level": 17,
+     "name": "Rend Mind",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 135
+    }
    ]
   }
  },
@@ -1511,6 +2375,108 @@
      "summary": "Cast Summon Dragon free once per Long Rest.",
      "page": 0
     }
+   ],
+   "Aberrant Sorcery": [
+    {
+     "level": 3,
+     "name": "Psionic Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 145
+    },
+    {
+     "level": 3,
+     "name": "Telepathic Speech",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 144
+    },
+    {
+     "level": 6,
+     "name": "Psionic Sorcery",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 145
+    },
+    {
+     "level": 6,
+     "name": "Psychic Defenses",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 145
+    },
+    {
+     "level": 14,
+     "name": "Revelation in Flesh",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 145
+    },
+    {
+     "level": 18,
+     "name": "Warping Implosion",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 145
+    }
+   ],
+   "Clockwork Sorcery": [
+    {
+     "level": 3,
+     "name": "Clockwork Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 145
+    },
+    {
+     "level": 3,
+     "name": "Restore Balance",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 145
+    },
+    {
+     "level": 6,
+     "name": "Bastion of Law",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 146
+    },
+    {
+     "level": 14,
+     "name": "Trance of Order",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 146
+    },
+    {
+     "level": 18,
+     "name": "Clockwork Cavalcade",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 146
+    }
+   ],
+   "Wild Magic Sorcery": [
+    {
+     "level": 3,
+     "name": "Wild Magic Surge",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 148
+    },
+    {
+     "level": 3,
+     "name": "Tides of Chaos",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 148
+    },
+    {
+     "level": 6,
+     "name": "Bend Luck",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 148
+    },
+    {
+     "level": 14,
+     "name": "Controlled Chaos",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 148
+    },
+    {
+     "level": 18,
+     "name": "Tamed Surge",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 149
+    }
    ]
   }
  },
@@ -1624,6 +2590,114 @@
      "name": "Hurl Through Hell",
      "summary": "On a hit, send the target away briefly for heavy psychic damage. Once per Long Rest.",
      "page": 0
+    }
+   ],
+   "Archfey Patron": [
+    {
+     "level": 3,
+     "name": "Archfey Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 158
+    },
+    {
+     "level": 3,
+     "name": "Steps of the Fey",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 158
+    },
+    {
+     "level": 6,
+     "name": "Misty Escape",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 158
+    },
+    {
+     "level": 10,
+     "name": "Beguiling Defenses",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 158
+    },
+    {
+     "level": 14,
+     "name": "Bewitching Magic",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 159
+    }
+   ],
+   "Celestial Patron": [
+    {
+     "level": 3,
+     "name": "Celestial Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 159
+    },
+    {
+     "level": 3,
+     "name": "Healing Light",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 159
+    },
+    {
+     "level": 6,
+     "name": "Radiant Soul",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 159
+    },
+    {
+     "level": 10,
+     "name": "Celestial Resilience",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 160
+    },
+    {
+     "level": 14,
+     "name": "Searing Vengeance",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 160
+    }
+   ],
+   "Great Old One Patron": [
+    {
+     "level": 3,
+     "name": "Awakened Mind",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 162
+    },
+    {
+     "level": 3,
+     "name": "Great Old One Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 162
+    },
+    {
+     "level": 3,
+     "name": "Psychic Spells",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 162
+    },
+    {
+     "level": 6,
+     "name": "Clairvoyant Combatant",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 162
+    },
+    {
+     "level": 10,
+     "name": "Eldritch Hex",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 162
+    },
+    {
+     "level": 10,
+     "name": "Thought Shield",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 162
+    },
+    {
+     "level": 14,
+     "name": "Create Thrall",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 162
     }
    ]
   }
@@ -1743,6 +2817,102 @@
      "level": 14,
      "name": "Overchannel",
      "summary": "Max damage on a low-level damage spell, with a cost if you repeat it.",
+     "page": 0
+    }
+   ],
+   "Abjurer": [
+    {
+     "level": 3,
+     "name": "Abjuration Savant",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 171
+    },
+    {
+     "level": 3,
+     "name": "Arcane Ward",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 171
+    },
+    {
+     "level": 6,
+     "name": "Projected Ward",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 171
+    },
+    {
+     "level": 10,
+     "name": "Spell Breaker",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 172
+    },
+    {
+     "level": 14,
+     "name": "Spell Resistance",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 172
+    }
+   ],
+   "Diviner": [
+    {
+     "level": 3,
+     "name": "Divination Savant",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 172
+    },
+    {
+     "level": 3,
+     "name": "Portent",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 172
+    },
+    {
+     "level": 6,
+     "name": "Expert Divination",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 172
+    },
+    {
+     "level": 10,
+     "name": "The Third Eye",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 172
+    },
+    {
+     "level": 14,
+     "name": "Greater Portent",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 172
+    }
+   ],
+   "Illusionist": [
+    {
+     "level": 3,
+     "name": "Illusion Savant",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 174
+    },
+    {
+     "level": 3,
+     "name": "Improved Illusions",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 174
+    },
+    {
+     "level": 6,
+     "name": "Phantasmal Creatures",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 174
+    },
+    {
+     "level": 10,
+     "name": "Illusory Self",
+     "summary": "Summary not yet written; see the handbook.",
+     "page": 174
+    },
+    {
+     "level": 14,
+     "name": "Illusory Reality",
+     "summary": "Summary not yet written; see the handbook.",
      "page": 0
     }
    ]

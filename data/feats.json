@@ -101,7 +101,10 @@
   "page": 202,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Charisma"
+  ]
  },
  {
   "name": "Athlete",
@@ -110,7 +113,11 @@
   "page": 202,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity"
+  ]
  },
  {
   "name": "Charger",
@@ -119,7 +126,11 @@
   "page": 202,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity"
+  ]
  },
  {
   "name": "Chef",
@@ -128,7 +139,11 @@
   "page": 202,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Constitution",
+   "Wisdom"
+  ]
  },
  {
   "name": "Crossbow Expert",
@@ -137,7 +152,10 @@
   "page": 203,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Dexterity"
+  ]
  },
  {
   "name": "Crusher",
@@ -146,7 +164,11 @@
   "page": 203,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Constitution"
+  ]
  },
  {
   "name": "Defensive Duelist",
@@ -155,7 +177,10 @@
   "page": 203,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Dexterity"
+  ]
  },
  {
   "name": "Dual Wielder",
@@ -164,7 +189,11 @@
   "page": 203,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity"
+  ]
  },
  {
   "name": "Durable",
@@ -173,7 +202,11 @@
   "page": 203,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Constitution"
+  ]
  },
  {
   "name": "Elemental Adept",
@@ -182,7 +215,12 @@
   "page": 203,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Intelligence",
+   "Wisdom",
+   "Charisma"
+  ]
  },
  {
   "name": "Fey-Touched",
@@ -191,7 +229,12 @@
   "page": 204,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Intelligence",
+   "Wisdom",
+   "Charisma"
+  ]
  },
  {
   "name": "Grappler",
@@ -200,7 +243,11 @@
   "page": 204,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity"
+  ]
  },
  {
   "name": "Great Weapon Master",
@@ -209,7 +256,10 @@
   "page": 204,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength"
+  ]
  },
  {
   "name": "Heavily Armored",
@@ -218,7 +268,11 @@
   "page": 204,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Constitution",
+   "Strength"
+  ]
  },
  {
   "name": "Heavy Armor Master",
@@ -227,7 +281,11 @@
   "page": 204,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Constitution",
+   "Strength"
+  ]
  },
  {
   "name": "Inspiring Leader",
@@ -236,7 +294,11 @@
   "page": 204,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Wisdom",
+   "Charisma"
+  ]
  },
  {
   "name": "Keen Mind",
@@ -245,7 +307,10 @@
   "page": 205,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Intelligence"
+  ]
  },
  {
   "name": "Lightly Armored",
@@ -254,7 +319,12 @@
   "page": 205,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity",
+   "Wisdom"
+  ]
  },
  {
   "name": "Mage Slayer",
@@ -263,7 +333,11 @@
   "page": 205,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity"
+  ]
  },
  {
   "name": "Martial Weapon Training",
@@ -272,7 +346,11 @@
   "page": 205,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity"
+  ]
  },
  {
   "name": "Medium Armor Master",
@@ -281,7 +359,11 @@
   "page": 205,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Intelligence",
+   "Wisdom"
+  ]
  },
  {
   "name": "Moderately Armored",
@@ -290,7 +372,12 @@
   "page": 205,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity",
+   "Wisdom"
+  ]
  },
  {
   "name": "Mounted Combatant",
@@ -299,7 +386,12 @@
   "page": 205,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity",
+   "Wisdom"
+  ]
  },
  {
   "name": "Observant",
@@ -308,7 +400,11 @@
   "page": 205,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Intelligence",
+   "Wisdom"
+  ]
  },
  {
   "name": "Piercer",
@@ -317,7 +413,11 @@
   "page": 206,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity"
+  ]
  },
  {
   "name": "Poisoner",
@@ -326,7 +426,11 @@
   "page": 206,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Dexterity",
+   "Intelligence"
+  ]
  },
  {
   "name": "Polearm Master",
@@ -335,7 +439,11 @@
   "page": 206,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity"
+  ]
  },
  {
   "name": "Resilient",
@@ -345,7 +453,15 @@
   "effects": {
    "save_choice": true,
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity",
+   "Constitution",
+   "Intelligence",
+   "Wisdom",
+   "Charisma"
+  ]
  },
  {
   "name": "Ritual Caster",
@@ -354,7 +470,12 @@
   "page": 206,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Intelligence",
+   "Wisdom",
+   "Charisma"
+  ]
  },
  {
   "name": "Sentinel",
@@ -363,7 +484,11 @@
   "page": 207,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity"
+  ]
  },
  {
   "name": "Shadow-Touched",
@@ -372,7 +497,12 @@
   "page": 207,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Intelligence",
+   "Wisdom",
+   "Charisma"
+  ]
  },
  {
   "name": "Sharpshooter",
@@ -381,7 +511,10 @@
   "page": 207,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Dexterity"
+  ]
  },
  {
   "name": "Shield Master",
@@ -390,7 +523,10 @@
   "page": 207,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength"
+  ]
  },
  {
   "name": "Skill Expert",
@@ -399,7 +535,10 @@
   "page": 207,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Dexterity"
+  ]
  },
  {
   "name": "Skulker",
@@ -408,7 +547,10 @@
   "page": 208,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Dexterity"
+  ]
  },
  {
   "name": "Slasher",
@@ -417,7 +559,11 @@
   "page": 208,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Wisdom",
+   "Charisma"
+  ]
  },
  {
   "name": "Speedy",
@@ -427,7 +573,11 @@
   "effects": {
    "speed": 10,
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Dexterity",
+   "Constitution"
+  ]
  },
  {
   "name": "Spell Sniper",
@@ -436,7 +586,10 @@
   "page": 208,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Dexterity"
+  ]
  },
  {
   "name": "Telekinetic",
@@ -445,7 +598,12 @@
   "page": 208,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Intelligence",
+   "Wisdom",
+   "Charisma"
+  ]
  },
  {
   "name": "Telepathic",
@@ -454,7 +612,12 @@
   "page": 208,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Intelligence",
+   "Wisdom",
+   "Charisma"
+  ]
  },
  {
   "name": "Weapon Master",
@@ -463,7 +626,11 @@
   "page": 209,
   "effects": {
    "asi_any": true
-  }
+  },
+  "asi_abilities": [
+   "Strength",
+   "Dexterity"
+  ]
  },
  {
   "name": "Archery",
