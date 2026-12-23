@@ -35,3 +35,9 @@ fun Core.setDetail(id: String, key: String, value: String) {
     else c.put("Details", (c.optJSONObject("Details") ?: JSONObject()).put(key, value))
     save(id, c)
 }
+
+/** The app never rolls: it says what to roll with your own dice. */
+fun rollText(bonus: Int, mode: Int): String {
+    val dice = when (mode) { 1 -> "Roll two d20s, use the higher"; 2 -> "Roll two d20s, use the lower"; else -> "Roll one d20" }
+    return dice + when { bonus > 0 -> ", add +$bonus"; bonus < 0 -> ", subtract ${-bonus}"; else -> "" }
+}

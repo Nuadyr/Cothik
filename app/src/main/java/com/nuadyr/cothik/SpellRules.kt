@@ -12,7 +12,8 @@ fun Core.magic(id: String): Magic? {
     val third = lv >= 3 && ((name == "Fighter" && sub == "Eldritch Knight") || (name == "Rogue" && sub == "Arcane Trickster"))
     val row = progression.optJSONArray(if (third) sub else name)?.getJSONObject(lv - 1) ?: return null
     val total = row.getJSONArray("slots").strings().map { it.toInt() }
-    val cantrips = row.optInt("cantrips") + if (picked(c, "order").any { it == "Thaumaturge" || it == "Magician" }) 1 else 0; val prepared = row.optInt("prepared")
+    val cantrips = row.optInt("cantrips") + (if (picked(c, "order").any { it == "Thaumaturge" || it == "Magician" }) 1 else 0) +
+        (if (third && name == "Rogue") 1 else 0); val prepared = row.optInt("prepared")
     if (total.all { it == 0 } && cantrips == 0 && prepared == 0) return null
     val ability = when { third || name == "Wizard" -> 3; name in listOf("Cleric", "Druid", "Ranger") -> 4; else -> 5 }
     val list = if (third) "Wizard" else name
@@ -28,7 +29,7 @@ fun Core.magic(id: String): Magic? {
     val known = c.optJSONArray("Spells")?.strings() ?: emptyList()
     val used = c.optJSONArray("SlotsUsed")
     return Magic(8 + prof(lv) + mod(c, ability), prof(lv) + mod(c, ability), total, List(9) { used?.optInt(it) ?: 0 }, cantrips, prepared,
-        all.map { it.first }.filter { it.name in known || it.name in landSpells(c) }, all.filter { list in it.second && it.first.level <= highest }.map { it.first }, lv)
+        all.map { it.first }.filter { it.name in known || it.name in landSpells(c) || (third && name == "Rogue" && it.name == "Mage Hand") }, all.filter { list in it.second && it.first.level <= highest }.map { it.first }, lv)
 }
 
 /** Damage for a cantrip at this character level, or a spell in this slot. */

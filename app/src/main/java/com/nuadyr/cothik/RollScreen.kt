@@ -9,20 +9,13 @@ import androidx.compose.ui.unit.dp
     val checks = remember(id, version) { core.checks(id) }
     var chosen by remember { mutableStateOf("Initiative") }
     var mode by remember { mutableStateOf(0) }
-    var result by remember { mutableStateOf("") }
     val check = checks.first { it.name == chosen }
-    Picker("Roll", chosen, checks.map { it.name }) { chosen = it; result = "" }
+    Picker("Roll", chosen, checks.map { it.name }) { chosen = it }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf("Normal", "Advantage", "Disadvantage").forEachIndexed { i, n -> FilterChip(mode == i, { mode = i }, { Text(n) }) }
     }
-    Title("d20 ${if (check.bonus >= 0) "+" else ""}${check.bonus}")
+    Title(rollText(check.bonus, mode))
     check.notes.forEach { Text(it) }
-    Button({
-        val a = (1..20).random(); val b = (1..20).random()
-        val die = when (mode) { 1 -> maxOf(a, b); 2 -> minOf(a, b); else -> a }
-        result = "${die + check.bonus}  (rolled $die" + (if (mode != 0) " from $a and $b" else "") + ")"
-    }, Modifier.fillMaxWidth()) { Text("Roll") }
-    if (result.isNotEmpty()) Title(result)
 }
 
 @Composable fun AboutSection(core: Core, id: String, changed: () -> Unit) {
