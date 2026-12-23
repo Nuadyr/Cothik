@@ -42,4 +42,5 @@ import androidx.compose.ui.unit.dp
     Detail("Languages", "Languages")
     Detail("Tools", "Tool proficiencies")
     Detail("Notes", "Backstory and notes", 6)
+    BackupButton(core, id)
 }

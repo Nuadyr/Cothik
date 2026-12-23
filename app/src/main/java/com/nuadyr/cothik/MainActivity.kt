@@ -11,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
 
@@ -40,14 +41,18 @@ class MainActivity : ComponentActivity() {
                     open != "" -> Sheet(core, open, { open = "" }) { val id = open; open = ""; list = core.call("delete", mapOf("id" to id)).getJSONArray("list").objects() }
                     else -> {
                         Title("Your characters")
-                        if (list.isEmpty()) Text("No characters yet. Create one to get started.")
+                        if (list.isEmpty()) {
+                            Icon(painterResource(R.drawable.cothik_ic_dice), null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("No characters yet. Create one to get started.")
+                        }
                         list.forEach { ch -> OutlinedCard({ open = ch.getString("id") }, Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp)) {
                                 Text(ch.getString("name"), style = MaterialTheme.typography.titleMedium)
                                 Text(ch.getString("about"))
                             }
                         } }
-                        Button({ creating = true }, Modifier.fillMaxWidth().height(48.dp)) { Text("Create character") }
+                        Button({ creating = true }, Modifier.fillMaxWidth().height(48.dp)) { Icon(painterResource(R.drawable.ic_plus), null, Modifier.padding(end = 8.dp)); Text("Create character") }
+                        RestoreButton(core) { list = core.call("list").getJSONArray("list").objects() }
                     }
                 }
             }
@@ -85,18 +90,33 @@ class MainActivity : ComponentActivity() {
     Picker("Background", bg, backgrounds) { bg = it }
     Title("Ability scores")
     Picker("Bonus", bonus, bonuses) { bonus = it }
-    abilities.forEachIndexed { i, a -> Picker(a, scores[i], listOf("15", "14", "13", "12", "10", "8")) { v ->
-        val l = scores.toMutableList(); val j = l.indexOf(v); l[j] = l[i]; l[i] = v; scores = l
+    var method by rememberSaveable { mutableStateOf("Standard set") }
+    val cost = mapOf("8" to 0, "9" to 1, "10" to 2, "11" to 3, "12" to 4, "13" to 5, "14" to 7, "15" to 9)
+    Picker("Method", method, listOf("Standard set", "Point buy", "My own numbers")) {
+        method = it
+        scores = if (it == "Point buy") List(6) { "8" } else hint.getJSONArray("scores").strings()
+    }
+    val spent = if (method == "Point buy") scores.sumOf { cost[it] ?: 0 } else 0
+    if (method == "Point buy") Text("${27 - spent} of 27 points left")
+    val choices = when (method) {
+        "Point buy" -> cost.keys.toList()
+        "My own numbers" -> (18 downTo 3).map { it.toString() }
+        else -> listOf("15", "14", "13", "12", "10", "8")
+    }
+    abilities.forEachIndexed { i, a -> Picker(a, scores[i], choices) { v ->
+        val l = scores.toMutableList()
+        if (method == "Standard set") l[l.indexOf(v)] = l[i]
+        l[i] = v; scores = l
     } }
     Button({ done(mapOf("name" to name.trim(), "class" to cls, "species" to sp, "background" to bg, "bonus" to bonus, "scores" to scores)) },
-        Modifier.fillMaxWidth().height(48.dp), enabled = name.isNotBlank()) { Text("Save character") }
+        Modifier.fillMaxWidth().height(48.dp), enabled = name.isNotBlank() && spent <= 27) { Text("Save character") }
 }
 
 @Composable fun Sheet(core: Core, id: String, back: () -> Unit, delete: () -> Unit) {
     var version by remember { mutableStateOf(0) }
     val sheet = remember(id, version) { core.call("sheet", mapOf("id" to id)) }
     var confirm by remember { mutableStateOf(false) }
-    TextButton(back) { Text("Back") }
+    IconButton(back) { Icon(painterResource(R.drawable.ic_back), "Back to your characters") }
     Title(sheet.getString("name"))
     var tab by rememberSaveable { mutableStateOf(0) }
     ScrollableTabRow(tab, edgePadding = 0.dp) {
@@ -116,9 +136,5 @@ class MainActivity : ComponentActivity() {
             OutlinedButton({ confirm = true }, Modifier.fillMaxWidth()) { Text("Delete character", color = MaterialTheme.colorScheme.error) }
         }
     }
-    if (confirm) AlertDialog({ confirm = false },
-        title = { Text("Delete ${sheet.getString("name")}?") }, text = { Text("This can't be undone. The character is removed.") },
-        confirmButton = { Button(delete, colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error, MaterialTheme.colorScheme.onError)) { Text("Delete") } },
-        dismissButton = { OutlinedButton({ confirm = false }) { Text("Cancel") } },
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
+    if (confirm) ConfirmDelete(sheet.getString("name"), delete) { confirm = false }
 }

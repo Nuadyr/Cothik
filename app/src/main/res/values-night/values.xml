@@ -1,1 +1,1 @@
-<resources><style name="Theme.Cothik" parent="android:Theme.Material.NoActionBar"/></resources>
+<resources><color name="window_bg">#111213</color><style name="Theme.Cothik" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/window_bg</item><item name="android:statusBarColor">@android:color/transparent</item></style></resources>
