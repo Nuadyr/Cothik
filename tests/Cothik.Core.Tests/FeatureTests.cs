@@ -14,17 +14,16 @@ public class FeatureTests
     }
 
     [Fact]
-    public void SubclassFeaturesAreListedForTheSrdSubclasses()
+    public void SubclassFeaturesAreListedForEverySubclass()
     {
         var fighter = GameData.FindClass("Fighter")!;
         Assert.Equal(6, fighter.SubclassFeatures!["Champion"].Count);
-        Assert.Equal(12, GameData.Classes.Sum(k => k.SubclassFeatures!.Count));
+        Assert.Equal(48, GameData.Classes.Sum(k => k.SubclassFeatures!.Count));
         var c = new Character { ClassName = "Fighter", Level = 10, Subclass = "Champion" };
         Assert.Contains(Features.SubclassFeatures(c), f => f.Name == "Heroic Warrior");
         Assert.False(Features.SubclassFeatures(c).Any(f => f.Name == "Superior Critical")); // level 15
-        // A subclass we have no data for shows a pointer to the book instead of nothing.
         var psi = new Character { ClassName = "Fighter", Level = 10, Subclass = "Psi Warrior" };
-        Assert.Contains(Features.Sections(psi), s => s.Lines.Any(l => l.Name.Contains("Player's Handbook")));
+        Assert.Contains(Features.SubclassFeatures(psi), f => f.Name == "Telekinetic Adept");
     }
 
     [Fact]
