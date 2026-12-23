@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity() {
             var list by remember { mutableStateOf(core.call("list").getJSONArray("list").objects()) }
             var creating by rememberSaveable { mutableStateOf(false) }
             var open by rememberSaveable { mutableStateOf("") }
+            LaunchedEffect(open) { list = core.call("list").getJSONArray("list").objects() }
             BackHandler(creating || open != "") { creating = false; open = "" }
             Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 when {
@@ -99,13 +100,15 @@ class MainActivity : ComponentActivity() {
     Title(sheet.getString("name"))
     var tab by rememberSaveable { mutableStateOf(0) }
     ScrollableTabRow(tab, edgePadding = 0.dp) {
-        listOf("Sheet", "Play", "Battle", "Spells", "Gear").forEachIndexed { i, n -> Tab(tab == i, { tab = i }, text = { Text(n) }) }
+        listOf("Sheet", "Play", "Battle", "Spells", "Gear", "Roll", "About").forEachIndexed { i, n -> Tab(tab == i, { tab = i }, text = { Text(n) }) }
     }
     when (tab) {
         1 -> PlaySection(core, id, version) { version++ }
         2 -> BattleSection(core, id, version) { version++ }
         3 -> { if (core.magic(id) == null) Text("This character has no spells."); SpellSection(core, id, version) { version++ } }
         4 -> GearSection(core, id, version) { version++ }
+        5 -> RollSection(core, id, version)
+        6 -> AboutSection(core, id) { version++ }
         else -> {
             sheet.getJSONArray("lines").strings().forEach { Text(it); HorizontalDivider() }
             PickSection(core, id, version) { version++ }

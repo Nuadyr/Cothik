@@ -46,7 +46,7 @@ class Core(private val dir: File, private val data: (String) -> String) {
         return maxOf(base, 1) + perLevel * level
     }
 
-    private fun sheet(c: JSONObject): List<String> {
+    fun sheet(c: JSONObject): List<String> {
         val level = c.getInt("Level"); val name = c.getString("ClassName"); val pb = prof(level)
         val bg = backgrounds[c.getString("Background")]
         val trained = (bg?.list("skill_proficiencies") ?: emptyList()) + c.list("SkillProficiencies") + picked(c, "skills")
