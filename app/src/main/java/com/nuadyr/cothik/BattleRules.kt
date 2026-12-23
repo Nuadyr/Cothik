@@ -19,13 +19,13 @@ fun Core.fight(id: String): Fight {
         "Barbarian", "Monk", "Paladin", "Ranger" -> if (lv >= 5) 2 else 1
         else -> 1
     }
-    val training = cls(c).optString("weapon_training")
+    val training = cls(c).optString("weapon_proficiencies")
     val str = mod(c, 0); val dex = mod(c, 1); val pb = prof(lv)
     val weapons = equipment.getJSONArray("weapons").objects()
     val attacks = k.weapons.mapNotNull { n -> weapons.firstOrNull { it.getString("name") == n } }.map { w ->
         val tags = w.getJSONArray("properties").strings()
         val m = if ("Finesse" in tags) maxOf(str, dex) else if (w.optBoolean("ranged")) dex else str
-        val trained = !w.optBoolean("martial") || training.contains("Martial", true)
+        val trained = !w.optBoolean("martial") || training.contains("Martial", true) || picked(c, "order").any { it == "Protector" || it == "Warden" }
         val bonus = if (m == 0) "" else if (m > 0) "+$m" else "$m"
         Attack(w.getString("name"), m + if (trained) pb else 0, "${w.getString("dice")}$bonus ${w.getString("damage_type")}",
             tags.joinToString())

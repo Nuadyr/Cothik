@@ -108,6 +108,7 @@ class MainActivity : ComponentActivity() {
         4 -> GearSection(core, id, version) { version++ }
         else -> {
             sheet.getJSONArray("lines").strings().forEach { Text(it); HorizontalDivider() }
+            PickSection(core, id, version) { version++ }
             LevelSection(core, id, version) { version++ }
             OutlinedButton({ confirm = true }, Modifier.fillMaxWidth()) { Text("Delete character", color = MaterialTheme.colorScheme.error) }
         }

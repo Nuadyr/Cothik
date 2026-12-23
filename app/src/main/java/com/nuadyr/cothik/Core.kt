@@ -18,10 +18,11 @@ private val skills = ("Acrobatics:1,Animal Handling:4,Arcana:3,Athletics:0,Decep
 class Core(private val dir: File, private val data: (String) -> String) {
     private fun table(n: String) = JSONArray(data("$n.json")).objects().associateBy { it.getString("name") }
     val spells by lazy { JSONArray(data("spells.json")).objects() }
+    val pickData by lazy { JSONObject(data("picks.json")) }
     val equipment by lazy { JSONObject(data("equipment.json")) }
-    private val classes by lazy { table("classes") }
+    val classes by lazy { table("classes") }
     val species by lazy { table("species") }
-    private val backgrounds by lazy { table("backgrounds") }
+    val backgrounds by lazy { table("backgrounds") }
     val feats by lazy { table("feats") }
     val progression by lazy { JSONObject(data("progression.json")) }
 
@@ -48,9 +49,9 @@ class Core(private val dir: File, private val data: (String) -> String) {
     private fun sheet(c: JSONObject): List<String> {
         val level = c.getInt("Level"); val name = c.getString("ClassName"); val pb = prof(level)
         val bg = backgrounds[c.getString("Background")]
-        val trained = (bg?.list("skill_proficiencies") ?: emptyList()) + c.list("SkillProficiencies")
+        val trained = (bg?.list("skill_proficiencies") ?: emptyList()) + c.list("SkillProficiencies") + picked(c, "skills")
         fun skill(k: Pair<String, Int>) = mod(c, k.second) +
-            if (k.first in trained) pb else if (name == "Bard" && level >= 2) pb / 2 else 0
+            if (k.first in picked(c, "expertise")) pb * 2 else if (k.first in trained) pb else if (name == "Bard" && level >= 2) pb / 2 else 0
         val aura = if (name == "Paladin" && level >= 6) maxOf(1, mod(c, 5)) else 0
         val init = mod(c, 1) + if (c.list("Feats").any { effects(it)?.optBoolean("initiative_pb") == true }) pb else 0
         val saves = cls(c).list("saving_throws") + c.list("ExtraSaves")

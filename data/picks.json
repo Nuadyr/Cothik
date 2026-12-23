@@ -1,0 +1,264 @@
+{
+ "DivineOrders": [
+  {
+   "name": "Protector",
+   "summary": "Martial weapons and Heavy armour."
+  },
+  {
+   "name": "Thaumaturge",
+   "summary": "One more cantrip. Wisdom added to Arcana and Religion."
+  }
+ ],
+ "PrimalOrders": [
+  {
+   "name": "Magician",
+   "summary": "One more cantrip. Wisdom added to Arcana and Nature."
+  },
+  {
+   "name": "Warden",
+   "summary": "Martial weapons and Medium armour."
+  }
+ ],
+ "BlessedStrikes": [
+  {
+   "name": "Divine Strike",
+   "summary": "Extra 1d8 damage on a weapon hit, once per turn."
+  },
+  {
+   "name": "Potent Spellcasting",
+   "summary": "Add Wisdom to Cleric cantrip damage."
+  }
+ ],
+ "ElementalFury": [
+  {
+   "name": "Potent Spellcasting",
+   "summary": "Add Wisdom to Druid cantrip damage."
+  },
+  {
+   "name": "Primal Strike",
+   "summary": "Extra 1d8 elemental damage on a hit, once per turn."
+  }
+ ],
+ "Prey": [
+  {
+   "name": "Colossus Slayer",
+   "summary": "Extra 1d8 against a wounded creature, once per turn."
+  },
+  {
+   "name": "Horde Breaker",
+   "summary": "An extra attack on a second creature nearby, once per turn."
+  }
+ ],
+ "Defences": [
+  {
+   "name": "Escape the Horde",
+   "summary": "Opportunity Attacks against you have Disadvantage."
+  },
+  {
+   "name": "Multiattack Defense",
+   "summary": "A creature that hits you has Disadvantage on its other attacks this turn."
+  }
+ ],
+ "Lands": [
+  {
+   "name": "Arid",
+   "summary": "Blur, Burning Hands, Fire Bolt and more."
+  },
+  {
+   "name": "Polar",
+   "summary": "Fog Cloud, Hold Person, Ray of Frost and more."
+  },
+  {
+   "name": "Temperate",
+   "summary": "Misty Step, Shocking Grasp, Sleep and more."
+  },
+  {
+   "name": "Tropical",
+   "summary": "Acid Splash, Ray of Sickness, Web and more."
+  }
+ ],
+ "Metamagic": [
+  {
+   "name": "Careful Spell",
+   "summary": "Chosen creatures succeed on your spell's save."
+  },
+  {
+   "name": "Distant Spell",
+   "summary": "Double the range, or make Touch 30 ft."
+  },
+  {
+   "name": "Empowered Spell",
+   "summary": "Reroll some damage dice."
+  },
+  {
+   "name": "Extended Spell",
+   "summary": "Double the duration."
+  },
+  {
+   "name": "Heightened Spell",
+   "summary": "One target has Disadvantage on the save."
+  },
+  {
+   "name": "Quickened Spell",
+   "summary": "Cast an action spell as a Bonus Action."
+  },
+  {
+   "name": "Seeking Spell",
+   "summary": "Reroll a missed spell attack."
+  },
+  {
+   "name": "Subtle Spell",
+   "summary": "No words or gestures needed."
+  },
+  {
+   "name": "Transmuted Spell",
+   "summary": "Change the damage type."
+  },
+  {
+   "name": "Twinned Spell",
+   "summary": "Raise the slot level for an extra target."
+  }
+ ],
+ "Invocations": [
+  {
+   "level": 1,
+   "name": "Armor of Shadows",
+   "summary": "Cast Mage Armor on yourself freely."
+  },
+  {
+   "level": 1,
+   "name": "Eldritch Mind",
+   "summary": "Advantage on saves to keep Concentration."
+  },
+  {
+   "level": 1,
+   "name": "Pact of the Blade",
+   "summary": "Conjure or bond a pact weapon that uses Charisma."
+  },
+  {
+   "level": 1,
+   "name": "Pact of the Chain",
+   "summary": "Find Familiar, with special forms."
+  },
+  {
+   "level": 1,
+   "name": "Pact of the Tome",
+   "summary": "A book with extra cantrips and rituals."
+  },
+  {
+   "level": 2,
+   "name": "Agonizing Blast",
+   "summary": "Add Charisma to a damage cantrip."
+  },
+  {
+   "level": 2,
+   "name": "Devil's Sight",
+   "summary": "See in normal and magical darkness."
+  },
+  {
+   "level": 2,
+   "name": "Eldritch Spear",
+   "summary": "Longer range for a damage cantrip."
+  },
+  {
+   "level": 2,
+   "name": "Fiendish Vigor",
+   "summary": "Cast False Life on yourself freely."
+  },
+  {
+   "level": 2,
+   "name": "Lessons of the First Ones",
+   "summary": "Gain an Origin feat."
+  },
+  {
+   "level": 2,
+   "name": "Mask of Many Faces",
+   "summary": "Cast Disguise Self freely."
+  },
+  {
+   "level": 2,
+   "name": "Misty Visions",
+   "summary": "Cast Silent Image freely."
+  },
+  {
+   "level": 2,
+   "name": "Otherworldly Leap",
+   "summary": "Cast Jump on yourself freely."
+  },
+  {
+   "level": 2,
+   "name": "Repelling Blast",
+   "summary": "A damage cantrip pushes the target."
+  },
+  {
+   "level": 5,
+   "name": "Ascendant Step",
+   "summary": "Cast Levitate on yourself freely."
+  },
+  {
+   "level": 5,
+   "name": "Eldritch Smite",
+   "summary": "Spend a Pact slot for extra force damage."
+  },
+  {
+   "level": 5,
+   "name": "Gaze of Two Minds",
+   "summary": "Sense through another creature."
+  },
+  {
+   "level": 5,
+   "name": "Gift of the Depths",
+   "summary": "Breathe underwater and swim."
+  },
+  {
+   "level": 5,
+   "name": "Investment of the Chain Master",
+   "summary": "A stronger familiar."
+  },
+  {
+   "level": 5,
+   "name": "Master of Myriad Forms",
+   "summary": "Cast Alter Self freely."
+  },
+  {
+   "level": 5,
+   "name": "One with Shadows",
+   "summary": "Turn Invisible in dim light or darkness."
+  },
+  {
+   "level": 5,
+   "name": "Thirsting Blade",
+   "summary": "Extra Attack with your pact weapon."
+  },
+  {
+   "level": 7,
+   "name": "Whispers of the Grave",
+   "summary": "Cast Speak with Dead freely."
+  },
+  {
+   "level": 9,
+   "name": "Gift of the Protectors",
+   "summary": "Names in your Tome are saved from dropping to 0."
+  },
+  {
+   "level": 9,
+   "name": "Lifedrinker",
+   "summary": "Extra damage and healing with your pact weapon."
+  },
+  {
+   "level": 9,
+   "name": "Visions of Distant Realms",
+   "summary": "Cast Arcane Eye freely."
+  },
+  {
+   "level": 12,
+   "name": "Devouring Blade",
+   "summary": "A second extra attack with your pact weapon."
+  },
+  {
+   "level": 15,
+   "name": "Witch Sight",
+   "summary": "Truesight."
+  }
+ ]
+}
