@@ -18,6 +18,7 @@ private val skills = ("Acrobatics:1,Animal Handling:4,Arcana:3,Athletics:0,Decep
 class Core(private val dir: File, private val data: (String) -> String) {
     private fun table(n: String) = JSONArray(data("$n.json")).objects().associateBy { it.getString("name") }
     val spells by lazy { JSONArray(data("spells.json")).objects() }
+    val equipment by lazy { JSONObject(data("equipment.json")) }
     private val classes by lazy { table("classes") }
     val species by lazy { table("species") }
     private val backgrounds by lazy { table("backgrounds") }
@@ -28,7 +29,7 @@ class Core(private val dir: File, private val data: (String) -> String) {
     fun load(id: String) = JSONObject(file(id).readText())
     fun save(id: String, c: JSONObject) { dir.mkdirs(); file(id, "tmp").apply { writeText(c.toString()); renameTo(file(id)) } }
 
-    private fun score(c: JSONObject, i: Int) = c.getJSONArray("Scores").getInt(i)
+    fun score(c: JSONObject, i: Int) = c.getJSONArray("Scores").getInt(i)
     fun mod(c: JSONObject, i: Int) = Math.floorDiv(score(c, i) - 10, 2)
     fun prof(level: Int) = 2 + (level - 1) / 4
     fun cls(c: JSONObject) = classes.getValue(c.getString("ClassName"))

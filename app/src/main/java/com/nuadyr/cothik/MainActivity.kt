@@ -99,6 +99,7 @@ class MainActivity : ComponentActivity() {
     Title(sheet.getString("name"))
     PlaySection(core, id, version) { version++ }
     SpellSection(core, id, version) { version++ }
+    GearSection(core, id, version) { version++ }
     sheet.getJSONArray("lines").strings().forEach { Text(it); HorizontalDivider() }
     LevelSection(core, id, version) { version++ }
     OutlinedButton({ confirm = true }, Modifier.fillMaxWidth()) { Text("Delete character", color = MaterialTheme.colorScheme.error) }
