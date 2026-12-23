@@ -87,6 +87,15 @@ class MainActivity : ComponentActivity() {
     OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text("Name") }, singleLine = true)
     Picker("Class", cls, classes) { cls = it }
     Picker("Species", sp, species) { sp = it }
+    val info = remember(sp) { core.call("species_info", mapOf("species" to sp)) }
+    val options = info.getJSONArray("options").strings()
+    val sizes = info.getJSONArray("sizes").strings()
+    var choice by remember(sp) { mutableStateOf(options.firstOrNull() ?: "") }
+    var size by remember(sp) { mutableStateOf(sizes[0]) }
+    if (options.isNotEmpty()) Picker(info.getString("label"), choice, options) { choice = it }
+    if (sizes.size > 1) Picker("Size", size, sizes) { size = it }
+    info.optJSONObject("gives")?.optString(choice)?.takeIf { it.isNotEmpty() }?.let { Text(it) }
+    info.getJSONArray("traits").strings().forEach { Text(it) }
     Picker("Background", bg, backgrounds) { bg = it }
     Title("Ability scores")
     Picker("Bonus", bonus, bonuses) { bonus = it }
@@ -108,7 +117,7 @@ class MainActivity : ComponentActivity() {
         if (method == "Standard set") l[l.indexOf(v)] = l[i]
         l[i] = v; scores = l
     } }
-    Button({ done(mapOf("name" to name.trim(), "class" to cls, "species" to sp, "background" to bg, "bonus" to bonus, "scores" to scores)) },
+    Button({ done(mapOf("name" to name.trim(), "class" to cls, "species" to sp, "choice" to choice, "size" to size, "background" to bg, "bonus" to bonus, "scores" to scores)) },
         Modifier.fillMaxWidth().height(48.dp), enabled = name.isNotBlank() && spent <= 27) { Text("Save character") }
 }
 

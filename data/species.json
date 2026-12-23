@@ -38,6 +38,12 @@
     "uses": "1",
     "refresh": "long"
    }
+  ],
+  "trait_summaries": [
+   "Celestial Resistance: resist Necrotic and Radiant damage.",
+   "Healing Hands: Magic action, touch a creature, roll d4s equal to Proficiency Bonus to heal it. Once per Long Rest.",
+   "Light Bearer: you know Light (Charisma).",
+   "Celestial Revelation (level 3): Bonus Action, 1 minute: wings, radiance or shroud. Once per Long Rest."
   ]
  },
  {
@@ -80,6 +86,18 @@
     "Red": "Fire",
     "Silver": "Cold",
     "White": "Cold"
+   },
+   "gives": {
+    "Black": "Acid breath weapon and resistance.",
+    "Blue": "Lightning breath weapon and resistance.",
+    "Brass": "Fire breath weapon and resistance.",
+    "Bronze": "Lightning breath weapon and resistance.",
+    "Copper": "Acid breath weapon and resistance.",
+    "Gold": "Fire breath weapon and resistance.",
+    "Green": "Poison breath weapon and resistance.",
+    "Red": "Fire breath weapon and resistance.",
+    "Silver": "Cold breath weapon and resistance.",
+    "White": "Cold breath weapon and resistance."
    }
   },
   "resources": [
@@ -88,6 +106,11 @@
     "uses": "pb",
     "refresh": "long"
    }
+  ],
+  "trait_summaries": [
+   "Breath Weapon: replace one attack with a 15 ft Cone or 30 ft Line. Dexterity save, DC 8 + Constitution + Proficiency Bonus. 1d10, rising at levels 5, 11 and 17.",
+   "Damage Resistance: to your ancestry’s damage type.",
+   "Draconic Flight (level 5): Bonus Action, fly for 10 minutes. Once per Long Rest."
   ]
  },
  {
@@ -109,7 +132,12 @@
     "Poison"
    ]
   },
-  "resources": []
+  "resources": [],
+  "trait_summaries": [
+   "Dwarven Resilience: resist Poison; Advantage against Poisoned.",
+   "Dwarven Toughness: 1 extra Hit Point per level.",
+   "Stonecunning: Bonus Action, Tremorsense 60 ft on stone for 10 minutes. Proficiency Bonus uses per Long Rest."
+  ]
  },
  {
   "name": "Elf",
@@ -144,9 +172,19 @@
    },
    "darkvision": {
     "Drow": 120
+   },
+   "gives": {
+    "Drow": "Dancing Lights; Faerie Fire at 3; Darkness at 5.",
+    "High Elf": "Prestidigitation; Detect Magic at 3; Misty Step at 5.",
+    "Wood Elf": "Speed 35 ft; Druidcraft; Longstrider at 3; Pass without Trace at 5."
    }
   },
-  "resources": []
+  "resources": [],
+  "trait_summaries": [
+   "Fey Ancestry: Advantage against Charmed.",
+   "Keen Senses: proficiency in Insight, Perception or Survival.",
+   "Trance: a Long Rest takes 4 hours and magic cannot put you to sleep."
+  ]
  },
  {
   "name": "Gnome",
@@ -166,9 +204,16 @@
    "options": [
     "Forest Gnome",
     "Rock Gnome"
-   ]
+   ],
+   "gives": {
+    "Forest Gnome": "Minor Illusion; Speak with Animals.",
+    "Rock Gnome": "Mending and Prestidigitation; tiny clockwork devices."
+   }
   },
-  "resources": []
+  "resources": [],
+  "trait_summaries": [
+   "Gnomish Cunning: Advantage on Intelligence, Wisdom and Charisma saves."
+  ]
  },
  {
   "name": "Goliath",
@@ -200,6 +245,11 @@
     "uses": "pb",
     "refresh": "long"
    }
+  ],
+  "trait_summaries": [
+   "Giant Ancestry: one giant power, Proficiency Bonus uses per Long Rest.",
+   "Large Form (level 5): Bonus Action, become Large for 10 minutes. Once per Long Rest.",
+   "Powerful Build: Advantage to end Grappled; count as one size larger when carrying."
   ]
  },
  {
@@ -216,7 +266,13 @@
   "page": 193,
   "creature_type": "Humanoid",
   "effects": {},
-  "resources": []
+  "resources": [],
+  "trait_summaries": [
+   "Brave: Advantage against Frightened.",
+   "Halfling Nimbleness: move through the space of larger creatures.",
+   "Luck: reroll a 1 on a D20 Test.",
+   "Naturally Stealthy: hide behind a creature at least one size larger."
+  ]
  },
  {
   "name": "Human",
@@ -235,7 +291,12 @@
    "origin_feat": true,
    "heroic_inspiration_on_long_rest": true
   },
-  "resources": []
+  "resources": [],
+  "trait_summaries": [
+   "Resourceful: Heroic Inspiration after each Long Rest.",
+   "Skillful: one extra skill.",
+   "Versatile: one extra Origin feat."
+  ]
  },
  {
   "name": "Orc",
@@ -261,6 +322,10 @@
     "uses": "1",
     "refresh": "long"
    }
+  ],
+  "trait_summaries": [
+   "Adrenaline Rush: Dash as a Bonus Action and gain Temporary Hit Points. Proficiency Bonus uses per Short or Long Rest.",
+   "Relentless Endurance: drop to 1 Hit Point instead of 0, once per Long Rest."
   ]
  },
  {
@@ -287,8 +352,16 @@
     "Abyssal": "Poison",
     "Chthonic": "Necrotic",
     "Infernal": "Fire"
+   },
+   "gives": {
+    "Abyssal": "Resist Poison; Poison Spray; Ray of Sickness at 3; Hold Person at 5.",
+    "Chthonic": "Resist Necrotic; Chill Touch; False Life at 3; Ray of Enfeeblement at 5.",
+    "Infernal": "Resist Fire; Fire Bolt; Hellish Rebuke at 3; Darkness at 5."
    }
   },
-  "resources": []
+  "resources": [],
+  "trait_summaries": [
+   "Otherworldly Presence: you know Thaumaturgy."
+  ]
  }
 ]

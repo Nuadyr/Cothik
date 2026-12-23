@@ -146,6 +146,16 @@ class Core(private val dir: File, private val data: (String) -> String) {
         val id = arg("id")
         when (op) {
             "options" -> return JSONObject().put("classes", arr(classes.keys)).put("species", arr(species.keys)).put("backgrounds", arr(backgrounds.keys))
+            "species_info" -> {
+                val s = species.getValue(arg("species"))
+                // Aasimar pick their revelation on each use, not at creation.
+                val c = s.optJSONObject("choice")?.takeUnless { arg("species") == "Aasimar" }
+                return JSONObject().put("label", c?.getString("label") ?: "")
+                    .put("options", c?.getJSONArray("options") ?: JSONArray())
+                    .put("gives", c?.optJSONObject("gives") ?: JSONObject())
+                    .put("sizes", arr(s.getString("size").split(" or ")))
+                    .put("traits", s.getJSONArray("trait_summaries"))
+            }
             "suggest" -> {
                 val order = (primary(arg("class")) + listOf(2, 1, 4, 5, 3, 0).map { abilities[it] }).distinct()
                 val array = listOf(15, 14, 13, 12, 10, 8)
@@ -156,7 +166,8 @@ class Core(private val dir: File, private val data: (String) -> String) {
                 val bonus = bonuses(arg("class"), arg("background")).firstOrNull { it.first == arg("bonus") }?.second
                 val scores = (args["scores"] as List<*>).mapIndexed { i, v -> v.toString().toInt() + (bonus?.get(i) ?: 0) }
                 save("c" + System.currentTimeMillis(), JSONObject().put("Name", arg("name")).put("ClassName", arg("class"))
-                    .put("Species", arg("species")).put("Background", arg("background")).put("Level", 1).put("Xp", 0).put("Subclass", "")
+                    .put("Species", arg("species")).put("Size", arg("size"))
+                    .put("Picks", JSONObject().apply { if (arg("choice").isNotEmpty()) put("species", arr(listOf(arg("choice")))) }).put("Background", arg("background")).put("Level", 1).put("Xp", 0).put("Subclass", "")
                     .put("Scores", arr(scores)).put("HpRolls", JSONArray()).put("Feats", JSONArray())
                     .put("ExtraSaves", JSONArray()).put("SkillProficiencies", JSONArray()))
             }
