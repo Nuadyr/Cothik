@@ -18,22 +18,22 @@ private val skills = ("Acrobatics:1,Animal Handling:4,Arcana:3,Athletics:0,Decep
 class Core(private val dir: File, private val data: (String) -> String) {
     private fun table(n: String) = JSONArray(data("$n.json")).objects().associateBy { it.getString("name") }
     private val classes by lazy { table("classes") }
-    private val species by lazy { table("species") }
+    val species by lazy { table("species") }
     private val backgrounds by lazy { table("backgrounds") }
-    private val feats by lazy { table("feats") }
-    private val progression by lazy { JSONObject(data("progression.json")) }
+    val feats by lazy { table("feats") }
+    val progression by lazy { JSONObject(data("progression.json")) }
 
     private fun file(id: String, ext: String = "json") = File(dir, "$id.$ext")
-    private fun load(id: String) = JSONObject(file(id).readText())
-    private fun save(id: String, c: JSONObject) { dir.mkdirs(); file(id, "tmp").apply { writeText(c.toString()); renameTo(file(id)) } }
+    fun load(id: String) = JSONObject(file(id).readText())
+    fun save(id: String, c: JSONObject) { dir.mkdirs(); file(id, "tmp").apply { writeText(c.toString()); renameTo(file(id)) } }
 
     private fun score(c: JSONObject, i: Int) = c.getJSONArray("Scores").getInt(i)
-    private fun mod(c: JSONObject, i: Int) = Math.floorDiv(score(c, i) - 10, 2)
-    private fun prof(level: Int) = 2 + (level - 1) / 4
-    private fun cls(c: JSONObject) = classes.getValue(c.getString("ClassName"))
+    fun mod(c: JSONObject, i: Int) = Math.floorDiv(score(c, i) - 10, 2)
+    fun prof(level: Int) = 2 + (level - 1) / 4
+    fun cls(c: JSONObject) = classes.getValue(c.getString("ClassName"))
     private fun effects(name: String) = feats[name.substringBefore(" (")]?.optJSONObject("effects")
 
-    private fun maxHp(c: JSONObject): Int {
+    fun maxHp(c: JSONObject): Int {
         val die = cls(c).getInt("hit_die"); val con = mod(c, 2); val level = c.getInt("Level")
         val rolls = c.getJSONArray("HpRolls")
         val base = die + con + (2..level).sumOf { rolls.optInt(it - 2, die / 2 + 1) + con }
@@ -112,7 +112,7 @@ class Core(private val dir: File, private val data: (String) -> String) {
     }
 
     private fun levelUp(id: String, a: Map<String, Any>) {
-        val c = load(id); val to = c.getInt("Level") + 1
+        val c = load(id); val to = c.getInt("Level") + 1; val hpBefore = maxHp(c)
         if (to > 20) return
         file(id, "undo").writeText(c.toString())
         fun arg(k: String) = a[k]?.toString() ?: ""
@@ -133,7 +133,9 @@ class Core(private val dir: File, private val data: (String) -> String) {
             "Barbarian" -> listOf("Strength", "Constitution").forEach { raise(it, 4, 25) }
             "Monk" -> listOf("Dexterity", "Wisdom").forEach { raise(it, 4, 25) }
         }
-        save(id, c.put("Level", to).put("Xp", maxOf(c.optInt("Xp"), xpFor[to - 1])))
+        c.put("Level", to).put("Xp", maxOf(c.optInt("Xp"), xpFor[to - 1]))
+        if (c.optInt("Hp") > 0) c.put("Hp", c.getInt("Hp") + maxHp(c) - hpBefore)
+        save(id, c)
     }
 
     fun call(op: String, args: Map<String, Any> = emptyMap()): JSONObject {
