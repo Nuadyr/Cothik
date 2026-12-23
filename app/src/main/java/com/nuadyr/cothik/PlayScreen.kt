@@ -15,10 +15,9 @@ private val conditionNames = listOf("Blinded", "Charmed", "Deafened", "Frightene
         items.forEach { (label, run) -> FilledTonalButton(run, Modifier.weight(1f)) { Text(label) } }
     }
 
-@Composable fun PlaySection(core: Core, id: String, version: Int) {
-    var tick by remember { mutableStateOf(0) }
-    val s = remember(id, version, tick) { core.play(id) }
-    fun act(a: String, v: String = "") { core.act(id, a, v); tick++ }
+@Composable fun PlaySection(core: Core, id: String, version: Int, changed: () -> Unit) {
+    val s = remember(id, version) { core.play(id) }
+    fun act(a: String, v: String = "") { core.act(id, a, v); changed() }
     var amount by remember { mutableStateOf("") }
     var conditions by remember { mutableStateOf(false) }
     Title("Hit points ${s.hp} of ${s.max}" + if (s.temp > 0) " (+${s.temp} temporary)" else "")

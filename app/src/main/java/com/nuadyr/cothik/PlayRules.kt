@@ -88,10 +88,12 @@ fun Core.act(id: String, action: String, value: String = "") {
         "hitdie" -> if (s.dice > 0 && hp < s.max) { c.put("HitDiceSpent", c.optInt("HitDiceSpent") + 1); heal(maxOf(1, (if (n > 0) minOf(n, s.die) else s.die / 2 + 1) + mod(c, 2))) }
         "use", "restore" -> s.uses.firstOrNull { it.id == value }?.let { used.put(value, (it.used + if (action == "use") 1 else -1).coerceIn(0, it.max)) }
         "short" -> {
+            if (c.getString("ClassName") == "Warlock") c.remove("SlotsUsed")
             s.uses.forEach { if (it.refresh == "short") used.remove(it.id) else if (it.refresh == "short1" && it.used > 0) used.put(it.id, it.used - 1) }
             if (c.getString("ClassName") == "Ranger" && c.getInt("Level") >= 10) c.put("Exhaustion", maxOf(0, s.exhaustion - 1))
         }
         "long" -> {
+            c.remove("SlotsUsed")
             hp = s.max; temp = 0; clear(); c.put("HitDiceSpent", 0).put("Exhaustion", maxOf(0, s.exhaustion - 1))
             s.uses.forEach { used.remove(it.id) }
             if (species[c.getString("Species")]?.optJSONObject("effects")?.optBoolean("heroic_inspiration_on_long_rest") == true) c.put("Inspiration", true)

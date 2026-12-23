@@ -17,6 +17,7 @@ private val skills = ("Acrobatics:1,Animal Handling:4,Arcana:3,Athletics:0,Decep
 /** Rules and storage. One JSON file per character. */
 class Core(private val dir: File, private val data: (String) -> String) {
     private fun table(n: String) = JSONArray(data("$n.json")).objects().associateBy { it.getString("name") }
+    val spells by lazy { JSONArray(data("spells.json")).objects() }
     private val classes by lazy { table("classes") }
     val species by lazy { table("species") }
     private val backgrounds by lazy { table("backgrounds") }
