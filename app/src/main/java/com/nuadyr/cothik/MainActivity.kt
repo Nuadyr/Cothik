@@ -97,12 +97,21 @@ class MainActivity : ComponentActivity() {
     var confirm by remember { mutableStateOf(false) }
     TextButton(back) { Text("Back") }
     Title(sheet.getString("name"))
-    PlaySection(core, id, version) { version++ }
-    SpellSection(core, id, version) { version++ }
-    GearSection(core, id, version) { version++ }
-    sheet.getJSONArray("lines").strings().forEach { Text(it); HorizontalDivider() }
-    LevelSection(core, id, version) { version++ }
-    OutlinedButton({ confirm = true }, Modifier.fillMaxWidth()) { Text("Delete character", color = MaterialTheme.colorScheme.error) }
+    var tab by rememberSaveable { mutableStateOf(0) }
+    ScrollableTabRow(tab, edgePadding = 0.dp) {
+        listOf("Sheet", "Play", "Battle", "Spells", "Gear").forEachIndexed { i, n -> Tab(tab == i, { tab = i }, text = { Text(n) }) }
+    }
+    when (tab) {
+        1 -> PlaySection(core, id, version) { version++ }
+        2 -> BattleSection(core, id, version) { version++ }
+        3 -> { if (core.magic(id) == null) Text("This character has no spells."); SpellSection(core, id, version) { version++ } }
+        4 -> GearSection(core, id, version) { version++ }
+        else -> {
+            sheet.getJSONArray("lines").strings().forEach { Text(it); HorizontalDivider() }
+            LevelSection(core, id, version) { version++ }
+            OutlinedButton({ confirm = true }, Modifier.fillMaxWidth()) { Text("Delete character", color = MaterialTheme.colorScheme.error) }
+        }
+    }
     if (confirm) AlertDialog({ confirm = false },
         title = { Text("Delete ${sheet.getString("name")}?") }, text = { Text("This can't be undone. The character is removed.") },
         confirmButton = { Button(delete, colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error, MaterialTheme.colorScheme.onError)) { Text("Delete") } },
