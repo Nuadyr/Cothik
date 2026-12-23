@@ -103,4 +103,35 @@ class RulesTest {
         assertTrue(core.sheet(JSONObject(core.backup(id))).any { it.startsWith("Strength 16 (+3) · Save +1") })
         assertEquals(1, core.checks(id).first { it.name == "Strength save" }.bonus)
     }
+
+    @Test fun zeroHitPointsKnocksOutAndEndsConcentration() {
+        val id = make("Wizard")
+        core.act(id, "concentrate", "Bless")
+        core.act(id, "damage", "${core.play(id).max}")
+        assertTrue(core.play(id).conditions.contains("Unconscious"))
+        assertEquals("", core.play(id).focus)
+        core.act(id, "heal", "1")
+        assertEquals(listOf("Prone"), core.play(id).conditions)
+    }
+
+    @Test fun damageWhileConcentratingAsksForASave() {
+        val id = make("Fighter", 20)
+        core.act(id, "concentrate", "Bless")
+        core.act(id, "damage", "7")
+        assertEquals(10, core.play(id).saveDc)
+        core.act(id, "damage", "30")
+        assertEquals(15, core.play(id).saveDc)
+        core.act(id, "lost")
+        assertEquals(0, core.play(id).saveDc)
+    }
+
+    @Test fun generalFeatRaisesOnlyItsOwnAbilities() {
+        val id = make("Fighter", 3)
+        val info = core.call("level", mapOf("id" to id)).getJSONObject("allowed")
+        val feat = info.keys().asSequence().first { info.getJSONArray(it).length() < 6 }
+        val wrong = abilities.first { it !in info.getJSONArray(feat).strings() }
+        val before = JSONObject(core.backup(id)).getJSONArray("Scores").toString()
+        core.call("level_up", mapOf("id" to id, "feat" to feat, "a1" to wrong))
+        assertEquals(before, JSONObject(core.backup(id)).getJSONArray("Scores").toString())
+    }
 }

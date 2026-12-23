@@ -110,6 +110,8 @@ class Core(private val dir: File, private val data: (String) -> String) {
         return JSONObject().put("level", level).put("die", die).put("fixed", die / 2 + 1).put("xp", c.optInt("Xp"))
             .put("next", if (level < 20) xpFor[level] else 0).put("features", arr(features)).put("asi", to in asiLevels).put("epic", epic)
             .put("picks", arr(picks.filter { it.isNotEmpty() })).put("reason", "Suggested from your class's main abilities.")
+            .put("saves", arr(k.list("saving_throws") + c.list("ExtraSaves")))
+            .put("allowed", JSONObject().also { o -> names.forEach { n -> feats[n]?.optJSONArray("asi_abilities")?.let { o.put(n, it) } } })
             .put("feats", arr(names)).put("raises", arr(names.filter { effects(it)?.optBoolean("asi_any") == true }))
             .put("subclass", to >= k.optInt("subclass_level", 3).let { if (it <= 0) 3 else it } && load(id).optString("Subclass").isBlank())
             .put("subclasses", arr(k.list("subclasses"))).put("spells", arr(spells)).put("undo", file(id, "undo").exists())
@@ -129,7 +131,8 @@ class Core(private val dir: File, private val data: (String) -> String) {
         val scores = c.getJSONArray("Scores")
         fun raise(n: String, by: Int, max: Int) { val i = abilities.indexOf(n); if (i >= 0 && scores.getInt(i) < max) scores.put(i, minOf(max, scores.getInt(i) + by)) }
         val asiKeys = if (feat.isEmpty()) listOf("a1", "a2") else if (info?.optJSONObject("effects")?.optBoolean("asi_any") == true) listOf("a1") else emptyList()
-        if (levelInfo(id, "").getBoolean("asi")) asiKeys.forEach { raise(arg(it), 1, cap) }
+        val allowed = info?.list("asi_abilities") ?: emptyList()
+        if (levelInfo(id, "").getBoolean("asi")) asiKeys.forEach { if (allowed.isEmpty() || arg(it) in allowed) raise(arg(it), 1, cap) }
         if (feat == "Resilient") { feat = "Resilient (${arg("save")})"; c.getJSONArray("ExtraSaves").put(arg("save")) }
         if (feat.isNotEmpty()) c.getJSONArray("Feats").put(feat)
         if (arg("subclass").isNotBlank()) c.put("Subclass", arg("subclass").trim())
