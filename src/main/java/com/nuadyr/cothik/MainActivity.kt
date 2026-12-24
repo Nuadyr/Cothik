@@ -33,11 +33,13 @@ class MainActivity : ComponentActivity() {
             var list by remember { mutableStateOf(core.call("list").getJSONArray("list").objects()) }
             var creating by rememberSaveable { mutableStateOf(false) }
             var open by rememberSaveable { mutableStateOf("") }
+            var setup by rememberSaveable { mutableStateOf(false) }
             LaunchedEffect(open) { list = core.call("list").getJSONArray("list").objects() }
-            BackHandler(creating || open != "") { creating = false; open = "" }
+            BackHandler(creating || open != "") { creating = false; open = ""; setup = false }
             Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 when {
-                    creating -> Create(core) { list = core.call("create", it).getJSONArray("list").objects(); creating = false }
+                    creating -> Create(core) { list = core.call("create", it).getJSONArray("list").objects(); creating = false; open = list[0].getString("id"); setup = true }
+                    open != "" && setup -> SetupScreen(core, open) { setup = false }
                     open != "" -> Sheet(core, open, { open = "" }) { val id = open; open = ""; list = core.call("delete", mapOf("id" to id)).getJSONArray("list").objects() }
                     else -> {
                         Title("Your characters")

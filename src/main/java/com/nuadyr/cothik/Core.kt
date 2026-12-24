@@ -10,7 +10,7 @@ private fun JSONObject.list(k: String) = optJSONArray(k)?.strings() ?: emptyList
 private fun arr(l: Collection<*>) = JSONArray(l)
 private fun signed(n: Int) = if (n >= 0) "+$n" else "$n"
 private val xpFor = listOf(0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000)
-private val skills = ("Acrobatics:1,Animal Handling:4,Arcana:3,Athletics:0,Deception:5,History:3,Insight:4,Intimidation:5,Investigation:3," +
+val skills = ("Acrobatics:1,Animal Handling:4,Arcana:3,Athletics:0,Deception:5,History:3,Insight:4,Intimidation:5,Investigation:3," +
     "Medicine:4,Nature:3,Perception:4,Performance:5,Persuasion:5,Religion:3,Sleight of Hand:1,Stealth:1,Survival:4")
     .split(",").map { it.substringBefore(':') to it.substringAfter(':').toInt() }
 
@@ -41,7 +41,7 @@ class Core(private val dir: File, private val data: (String) -> String) {
         val rolls = c.getJSONArray("HpRolls")
         val base = die + con + (2..level).sumOf { rolls.optInt(it - 2, die / 2 + 1) + con }
         val perLevel = (species[c.getString("Species")]?.optJSONObject("effects")?.optInt("hp_per_level") ?: 0) +
-            c.list("Feats").sumOf { effects(it)?.optInt("hp_per_level") ?: 0 } +
+            allFeats(c).sumOf { effects(it)?.optInt("hp_per_level") ?: 0 } +
             if (c.getString("ClassName") == "Sorcerer" && level >= 3 && c.optString("Subclass") == "Draconic Sorcery") 1 else 0
         return maxOf(base, 1) + perLevel * level
     }
@@ -49,12 +49,12 @@ class Core(private val dir: File, private val data: (String) -> String) {
     fun sheet(c: JSONObject): List<String> {
         val level = c.getInt("Level"); val name = c.getString("ClassName"); val pb = prof(level)
         val bg = backgrounds[c.getString("Background")]
-        val trained = (bg?.list("skill_proficiencies") ?: emptyList()) + c.list("SkillProficiencies") + picked(c, "skills")
+        val trained = (bg?.list("skill_proficiencies") ?: emptyList()) + c.list("SkillProficiencies") + picked(c, "skills") + picked(c, "humanSkill") + picked(c, "elfSkill") + picked(c, "skilled")
         val tired = 2 * c.optInt("Exhaustion")
         fun skill(k: Pair<String, Int>) = mod(c, k.second) - tired +
             if (k.first in picked(c, "expertise")) pb * 2 else if (k.first in trained) pb else if (name == "Bard" && level >= 2) pb / 2 else 0
         val aura = if (name == "Paladin" && level >= 6) maxOf(1, mod(c, 5)) else 0
-        val init = mod(c, 1) - tired + if (c.list("Feats").any { effects(it)?.optBoolean("initiative_pb") == true }) pb else 0
+        val init = mod(c, 1) - tired + if (allFeats(c).any { effects(it)?.optBoolean("initiative_pb") == true }) pb else 0
         val saves = cls(c).list("saving_throws") + c.list("ExtraSaves")
         return listOf("Level $level ${c.getString("Species")} $name, ${c.getString("Background")}",
             "Hit points ${maxHp(c)} · Proficiency +$pb",
@@ -64,7 +64,9 @@ class Core(private val dir: File, private val data: (String) -> String) {
                 "$a ${score(c, i)} (${signed(mod(c, i))}) · Save ${signed(mod(c, i) + (if (p) pb else 0) + aura - tired)}${if (p) " proficient" else ""}"
             } + skills.map { "${it.first} ${signed(skill(it))}${if (it.first in trained) " proficient" else ""}" } +
             listOf("Traits: " + (species[c.getString("Species")]?.list("traits")?.joinToString() ?: ""),
-                "Feats: " + (listOfNotNull(bg?.optString("feat")) + c.list("Feats")).joinToString())
+                "Feats: " + allFeats(c).joinToString(),
+                "Languages: " + (listOf("Common") + picked(c, "languages")).joinToString(),
+                "Magic Initiate: " + (picked(c, "miCantrips") + picked(c, "miSpell")).joinToString().ifEmpty { "none" })
     }
 
     private fun primary(className: String): List<String> {

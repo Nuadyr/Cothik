@@ -164,4 +164,19 @@ class RulesTest {
         assertEquals(0, gain("Wizard"))
         assertEquals(2, gain("Fighter"))
     }
+
+    @Test fun humanSetupAsksForSkillFeatAndLanguages() {
+        val id = make("Fighter") { put("Species", "Human") }
+        assertTrue(core.picks(id).map { it.key }.containsAll(listOf("languages", "humanSkill", "humanFeat", "skills", "style", "mastery")))
+        val feat = core.picks(id).first { it.key == "humanFeat" }
+        val before = core.play(id).max
+        core.togglePick(id, feat, "Tough")
+        assertEquals(before + 2, core.play(id).max)
+    }
+
+    @Test fun backgroundFeatCounts() {
+        assertEquals(core.play(make("Fighter")).max + 2, core.play(make("Fighter") { put("Background", "Farmer") }).max)
+        val acolyte = make("Fighter") { put("Background", "Acolyte") }
+        assertEquals(2, core.picks(acolyte).first { it.key == "miCantrips" }.count)
+    }
 }

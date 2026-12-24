@@ -38,7 +38,7 @@ private fun Core.uses(c: JSONObject): List<Use> {
     }
     val sp = species[c.getString("Species")]
     val data = listOfNotNull(sp?.optJSONArray("resources") ?: sp?.optJSONObject("effects")?.optJSONArray("resources")) +
-        c.getJSONArray("Feats").strings().mapNotNull { feats[it.substringBefore(" (")]?.optJSONObject("effects")?.optJSONArray("resources") }
+        allFeats(c).mapNotNull { feats[it.substringBefore(" (")]?.optJSONObject("effects")?.optJSONArray("resources") }
     data.flatMap { it.objects() }.forEach {
         val n = it.getString("name")
         add(n, it.optString("uses").let { u -> if (u.equals("pb", true)) prof(lv) else u.toIntOrNull() ?: 1 },
