@@ -38,7 +38,8 @@ fun Core.picks(id: String): List<Pick> {
         add("miCantrips", "Magic Initiate cantrips", list(0), 2)
         add("miSpell", "Magic Initiate level 1 spell", list(1))
     }
-    add("skills", "Class skills", names(k.optJSONArray("skill_options")?.strings() ?: emptyList()), k.optInt("skill_choices"))
+    add("skills", "Class skills", names((k.optJSONArray("skill_options")?.strings() ?: emptyList()).ifEmpty { allSkills } -
+        (backgrounds[c.getString("Background")]?.optJSONArray("skill_proficiencies")?.strings() ?: emptyList()).toSet()), k.optInt("skill_choices"))
     val trained = picked(c, "skills") + (backgrounds[c.getString("Background")]?.optJSONArray("skill_proficiencies")?.strings() ?: emptyList())
     add("expertise", "Expertise", names(trained.distinct()), when (name) {
         "Rogue" -> if (lv >= 6) 4 else 2

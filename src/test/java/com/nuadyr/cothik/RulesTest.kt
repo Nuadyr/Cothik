@@ -179,4 +179,17 @@ class RulesTest {
         val acolyte = make("Fighter") { put("Background", "Acolyte") }
         assertEquals(2, core.picks(acolyte).first { it.key == "miCantrips" }.count)
     }
+
+    @Test fun creationOffersSkillsForEveryClass() {
+        core.call("options").getJSONArray("classes").strings().forEach { cls ->
+            val ask = core.preview(cls, "Human", "Soldier", emptyMap()).asks.first { it.key == "skills" }
+            assertTrue(cls, ask.options.size >= ask.count && "Athletics" !in ask.options)
+        }
+    }
+
+    @Test fun chosenSkillsReachTheSheet() {
+        val id = make("Bard")
+        core.savePicks(id, mapOf("skills" to listOf("Stealth")))
+        assertTrue(core.sheet(JSONObject(core.backup(id))).any { it.startsWith("Stealth") && it.endsWith("proficient") })
+    }
 }
