@@ -134,4 +134,15 @@ class RulesTest {
         core.call("level_up", mapOf("id" to id, "feat" to feat, "a1" to wrong))
         assertEquals(before, JSONObject(core.backup(id)).getJSONArray("Scores").toString())
     }
+
+    @Test fun ritualCastingUsesNoSlot() {
+        val id = make("Wizard")
+        val spell = core.magic(id)!!.available.first { it.ritual && it.level == 1 }
+        core.cast(id, spell, 0)
+        assertEquals(0, core.magic(id)!!.used.sum())
+    }
+
+    @Test fun featPrerequisitesAreOffered() {
+        assertTrue(core.call("level", mapOf("id" to make("Fighter", 3))).getJSONObject("needs").length() > 30)
+    }
 }

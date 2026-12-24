@@ -112,6 +112,7 @@ class Core(private val dir: File, private val data: (String) -> String) {
             .put("picks", arr(picks.filter { it.isNotEmpty() })).put("reason", "Suggested from your class's main abilities.")
             .put("saves", arr(k.list("saving_throws") + c.list("ExtraSaves")))
             .put("allowed", JSONObject().also { o -> names.forEach { n -> feats[n]?.optJSONArray("asi_abilities")?.let { o.put(n, it) } } })
+            .put("needs", JSONObject().also { o -> names.forEach { n -> feats[n]?.let { if (!it.isNull("prerequisite")) o.put(n, it.optString("prerequisite")) } } })
             .put("feats", arr(names)).put("raises", arr(names.filter { effects(it)?.optBoolean("asi_any") == true }))
             .put("subclass", to >= k.optInt("subclass_level", 3).let { if (it <= 0) 3 else it } && load(id).optString("Subclass").isBlank())
             .put("subclasses", arr(k.list("subclasses"))).put("spells", arr(spells)).put("undo", file(id, "undo").exists())

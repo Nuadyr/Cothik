@@ -41,6 +41,7 @@ private const val SCORES = "Raise ability scores"
     if (asi) {
         Title("Scores or feat")
         Picker("Choice", choice, listOf(SCORES) + list("feats")) { choice = it; if (it != SCORES) a1 = "" }
+        info.getJSONObject("needs").optString(choice).takeIf { it.isNotEmpty() }?.let { Text("Requires: $it. Check you meet this.") }
         if (choice == SCORES) {
             Text(info.getString("reason"))
             Picker("First +1", a1, abilities) { a1 = it }
