@@ -7,13 +7,15 @@ fun Core.checks(id: String): List<Check> {
     val c = load(id); val lines = sheet(c)
     val tired = c.optInt("Exhaustion")
     val cond = c.optJSONArray("Conditions")?.strings() ?: emptyList()
-    fun check(name: String, bonus: Int, extra: List<String> = emptyList()) = Check(name, bonus - 2 * tired,
+    fun check(name: String, bonus: Int, extra: List<String> = emptyList()) = Check(name, bonus,
         extra + if (tired > 0) listOf("Exhaustion is already taken off.") else emptyList())
     val poor = cond.filter { it == "Poisoned" || it == "Frightened" }.map { "Disadvantage: $it." }
     val saves = lines.mapNotNull { Regex("^(\\w+) \\d+ \\(([+-]\\d+)\\) · Save ([+-]\\d+)").find(it)?.destructured }
     val skillLines = lines.mapNotNull { Regex("^([A-Za-z ]+) ([+-]\\d+)( proficient)?$").find(it)?.destructured }
     val init = lines.firstNotNullOf { Regex("^Initiative ([+-]\\d+)").find(it) }.groupValues[1].toInt()
-    return listOf(check("Initiative", init, poor), check("Death save", 0, listOf("10 or higher succeeds.")),
+    val slow = cond.filter { it in listOf("Incapacitated", "Paralyzed", "Petrified", "Stunned", "Unconscious") }.map { "Disadvantage: $it." }
+    val quick = if ("Invisible" in cond) listOf("Advantage: Invisible.") else emptyList()
+    return listOf(check("Initiative", init, poor + slow + quick), check("Death save", -2 * tired, listOf("10 or higher succeeds.")),
         check("Concentration", saves.first { it.component1() == "Constitution" }.component3().toInt(), listOf("DC is 10 or half the damage, whichever is higher, up to 30."))) +
         saves.map { (a, _, save) ->
             val physical = a == "Strength" || a == "Dexterity"

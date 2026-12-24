@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
         OutlinedCard({ expanded = if (expanded == s.name) "" else s.name }, Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Text(s.name, style = MaterialTheme.typography.titleMedium)
-                Text(if (s.level == 0) "Cantrip" else "Level ${s.level}")
+                Text((if (s.level == 0) "Cantrip" else "Level ${s.level}") + if (s.ritual) " · Ritual" else "")
                 if (expanded == s.name) {
                     Text(s.info + if (s.concentration) " · Concentration" else "")
                     val slots = (s.level..9).filter { it > 0 && m.total[it - 1] > m.used[it - 1] }
@@ -38,6 +38,10 @@ import androidx.compose.ui.unit.dp
                         Button({ core.cast(id, s, l); changed() }, Modifier.fillMaxWidth()) {
                             Text("Cast at level $l" + if (s.damage.isEmpty()) "" else " · ${s.damageAt(m.level, l)}")
                         }
+                    }
+                    if (s.ritual && s.level > 0) {
+                        Text("As a ritual it uses no slot, but takes 10 minutes longer.")
+                        OutlinedButton({ core.cast(id, s, 0); changed() }, Modifier.fillMaxWidth()) { Text("Cast as a ritual") }
                     }
                     TextButton({ core.toggleSpell(id, s.name); changed() }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
                 }

@@ -24,6 +24,12 @@ private val conditionNames = listOf("Blinded", "Charmed", "Deafened", "Frightene
     LinearProgressIndicator({ s.hp.toFloat() / s.max }, Modifier.fillMaxWidth(), trackColor = MaterialTheme.colorScheme.outline)
     NumberField("Amount or Hit Die roll", amount) { amount = it }
     Actions("Damage" to { act("damage", amount) }, "Heal" to { act("heal", amount) }, "Temp" to { act("temp", amount) })
+    if (s.exhaustion >= 6) Text("Dead: Exhaustion level 6.", color = MaterialTheme.colorScheme.error)
+    if (s.saveDc > 0) {
+        val bonus = core.checks(id).first { it.name == "Concentration" }.bonus
+        Text("Keep concentrating on ${s.focus}? Constitution save, DC ${s.saveDc}. ${rollText(bonus, 0)}.")
+        Actions("Kept it" to { act("held") }, "Lost it" to { act("lost") })
+    }
     if (s.hp == 0) {
         Text(if (s.fails >= 3) "Dead" else if (s.stable) "Stable" else "Dying: ${s.wins} successes, ${s.fails} failures")
         Actions("Success" to { act("success") }, "Failure" to { act("failure") })
@@ -31,7 +37,8 @@ private val conditionNames = listOf("Blinded", "Charmed", "Deafened", "Frightene
     }
     Text("Hit Dice: ${s.dice} d${s.die} left")
     Actions("Spend Hit Die" to { act("hitdie", amount); amount = "" })
-    Actions("Short rest" to { act("short") }, "Long rest" to { act("long") })
+    if (s.hp > 0) Actions("Short rest" to { act("short") }, "Long rest" to { act("long") })
+    else Text("You need at least 1 Hit Point to rest.")
     Actions((if (s.inspired) "Inspired ✓" else "Inspiration") to { act("inspiration") })
     Text("Exhaustion ${s.exhaustion}")
     Actions("Less" to { act("exhaustion", "-1") }, "More" to { act("exhaustion", "1") })
@@ -40,6 +47,7 @@ private val conditionNames = listOf("Blinded", "Charmed", "Deafened", "Frightene
         Actions("Use" to { act("use", u.id) }, "Restore" to { act("restore", u.id) })
     }
     OutlinedTextField(s.focus, { act("concentrate", it) }, Modifier.fillMaxWidth(), label = { Text("Concentrating on") }, singleLine = true)
+    s.conditions.forEach { Text("$it: ${conditionText(it)}") }
     TextButton({ conditions = !conditions }) { Text("Conditions: " + s.conditions.joinToString().ifEmpty { "none" }) }
     if (conditions) conditionNames.forEach { n ->
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(n in s.conditions) { act("condition", n) }, verticalAlignment = Alignment.CenterVertically) {
