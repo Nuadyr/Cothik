@@ -1,7 +1,7 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
 android {
     namespace = "com.nuadyr.cothik"; compileSdk = 35
-    defaultConfig { applicationId = "com.nuadyr.cothik.preview"; minSdk = 26; targetSdk = 35; versionCode = 3; versionName = "0.3.0" }
+    defaultConfig { applicationId = "com.nuadyr.cothik.preview"; minSdk = 26; targetSdk = 35; versionCode = 2; versionName = "0.2.0" }
     val ks = System.getenv("KS_FILE")
     if (ks != null) signingConfigs.create("ci") { storeFile = file(ks); storePassword = System.getenv("KS_PASS"); keyAlias = System.getenv("KS_ALIAS"); keyPassword = System.getenv("KS_PASS") }
     buildTypes.getByName("release") { signingConfig = signingConfigs.findByName("ci") ?: signingConfigs.getByName("debug") }

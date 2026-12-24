@@ -61,8 +61,7 @@ fun Core.fight(id: String): Fight {
             notes.filter { it.isNotEmpty() }.joinToString(". "))
     } + Attack("Unarmed Strike", pb - tired + if (name == "Monk") maxOf(str, dex) else str,
         if (name == "Monk") "1d${progression.getJSONArray(name).getJSONObject(lv - 1).optJSONObject("extra")?.optInt("martial_arts_die", 6)}+${maxOf(str, dex)} Bludgeoning"
-        else "${maxOf(0, 1 + str)} Bludgeoning",
-        "Or grapple or shove instead: the target saves against DC ${8 + pb + if (name == "Monk") maxOf(str, dex) else str}")
+        else "${maxOf(0, 1 + str)} Bludgeoning", "")
     val canAct = conditions.none { it in listOf("Incapacitated", "Paralyzed", "Petrified", "Stunned", "Unconscious") }
     val actions = 1 + (if ("Haste" in effects) 1 else 0) + b.optInt("extra") - b.optInt("acted")
     return Fight(b.optBoolean("active"), b.optInt("round", 1), maxOf(0, speed * (1 + b.optInt("dashes")) - b.optInt("moved")),

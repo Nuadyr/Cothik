@@ -3,7 +3,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 data class Spell(val name: String, val level: Int, val info: String, val concentration: Boolean, val damage: String,
-    val upcast: String, val scales: Boolean, val ritual: Boolean)
+    val upcast: String, val scales: Boolean)
 data class Magic(val dc: Int, val attack: Int, val total: List<Int>, val used: List<Int>, val cantrips: Int, val prepared: Int,
     val mine: List<Spell>, val available: List<Spell>, val level: Int)
 
@@ -24,7 +24,7 @@ fun Core.magic(id: String): Magic? {
             (if (s.isNull("spell_attack")) "" else " · spell attack") + " · page ${s.optInt("page")}"
         fun text(k: String) = if (s.isNull(k)) "" else s.optString(k)
         Spell(s.getString("name"), s.getInt("level"), info, s.optBoolean("concentration"), text("damage"), text("upcast"),
-            s.optBoolean("cantrip_scaling"), s.optBoolean("ritual")) to s.getJSONArray("classes").strings()
+            s.optBoolean("cantrip_scaling")) to s.getJSONArray("classes").strings()
     }.sortedWith(compareBy({ it.first.level }, { it.first.name }))
     val known = c.optJSONArray("Spells")?.strings() ?: emptyList()
     val used = c.optJSONArray("SlotsUsed")

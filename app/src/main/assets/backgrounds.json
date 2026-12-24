@@ -1,0 +1,398 @@
+[
+ {
+  "name": "Acolyte",
+  "ability_scores": [
+   "Intelligence",
+   "Wisdom",
+   "Charisma"
+  ],
+  "feat": "Magic Initiate (Cleric)",
+  "skill_proficiencies": [
+   "Insight",
+   "Religion"
+  ],
+  "tool_proficiency": "Calligrapher's Supplies",
+  "equipment_a": [
+   "Calligrapher's Supplies",
+   "Book (prayers)",
+   "Holy Symbol",
+   "Parchment (10 sheets)",
+   "Robe"
+  ],
+  "gold_a": 8,
+  "gold_b": 50,
+  "page": 178
+ },
+ {
+  "name": "Artisan",
+  "ability_scores": [
+   "Strength",
+   "Dexterity",
+   "Intelligence"
+  ],
+  "feat": "Crafter",
+  "skill_proficiencies": [
+   "Investigation",
+   "Persuasion"
+  ],
+  "tool_proficiency": {
+   "choose_one_of": "Artisan's Tools"
+  },
+  "equipment_a": [
+   "Artisan's Tools (same as above)",
+   "2 Pouches",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 32,
+  "gold_b": 50,
+  "page": 178
+ },
+ {
+  "name": "Charlatan",
+  "ability_scores": [
+   "Dexterity",
+   "Constitution",
+   "Charisma"
+  ],
+  "feat": "Skilled",
+  "skill_proficiencies": [
+   "Deception",
+   "Sleight of Hand"
+  ],
+  "tool_proficiency": "Forgery Kit",
+  "equipment_a": [
+   "Forgery Kit",
+   "Costume",
+   "Fine Clothes"
+  ],
+  "gold_a": 15,
+  "gold_b": 50,
+  "page": 179
+ },
+ {
+  "name": "Criminal",
+  "ability_scores": [
+   "Dexterity",
+   "Constitution",
+   "Intelligence"
+  ],
+  "feat": "Alert",
+  "skill_proficiencies": [
+   "Sleight of Hand",
+   "Stealth"
+  ],
+  "tool_proficiency": "Thieves' Tools",
+  "equipment_a": [
+   "2 Daggers",
+   "Thieves' Tools",
+   "Crowbar",
+   "2 Pouches",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 16,
+  "gold_b": 50,
+  "page": 179
+ },
+ {
+  "name": "Entertainer",
+  "ability_scores": [
+   "Strength",
+   "Dexterity",
+   "Charisma"
+  ],
+  "feat": "Musician",
+  "skill_proficiencies": [
+   "Acrobatics",
+   "Performance"
+  ],
+  "tool_proficiency": {
+   "choose_one_of": "Musical Instrument"
+  },
+  "equipment_a": [
+   "Musical Instrument (same as above)",
+   "2 Costumes",
+   "Mirror",
+   "Perfume",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 11,
+  "gold_b": 50,
+  "page": 180
+ },
+ {
+  "name": "Farmer",
+  "ability_scores": [
+   "Strength",
+   "Constitution",
+   "Wisdom"
+  ],
+  "feat": "Tough",
+  "skill_proficiencies": [
+   "Animal Handling",
+   "Nature"
+  ],
+  "tool_proficiency": "Carpenter's Tools",
+  "equipment_a": [
+   "Sickle",
+   "Carpenter's Tools",
+   "Healer's Kit",
+   "Iron Pot",
+   "Shovel",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 30,
+  "gold_b": 50,
+  "page": 180
+ },
+ {
+  "name": "Guard",
+  "ability_scores": [
+   "Strength",
+   "Intelligence",
+   "Wisdom"
+  ],
+  "feat": "Alert",
+  "skill_proficiencies": [
+   "Athletics",
+   "Perception"
+  ],
+  "tool_proficiency": {
+   "choose_one_of": "Gaming Set"
+  },
+  "equipment_a": [
+   "Spear",
+   "Light Crossbow",
+   "20 Bolts",
+   "Gaming Set (same as above)",
+   "Hooded Lantern",
+   "Manacles",
+   "Quiver",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 12,
+  "gold_b": 50,
+  "page": 181
+ },
+ {
+  "name": "Guide",
+  "ability_scores": [
+   "Dexterity",
+   "Constitution",
+   "Wisdom"
+  ],
+  "feat": "Magic Initiate (Druid)",
+  "skill_proficiencies": [
+   "Stealth",
+   "Survival"
+  ],
+  "tool_proficiency": "Cartographer's Tools",
+  "equipment_a": [
+   "Shortbow",
+   "20 Arrows",
+   "Cartographer's Tools",
+   "Bedroll",
+   "Quiver",
+   "Tent",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 3,
+  "gold_b": 50,
+  "page": 181
+ },
+ {
+  "name": "Hermit",
+  "ability_scores": [
+   "Constitution",
+   "Wisdom",
+   "Charisma"
+  ],
+  "feat": "Healer",
+  "skill_proficiencies": [
+   "Medicine",
+   "Religion"
+  ],
+  "tool_proficiency": "Herbalism Kit",
+  "equipment_a": [
+   "Quarterstaff",
+   "Herbalism Kit",
+   "Bedroll",
+   "Book (philosophy)",
+   "Lamp",
+   "Oil (3 flasks)",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 16,
+  "gold_b": 50,
+  "page": 182
+ },
+ {
+  "name": "Merchant",
+  "ability_scores": [
+   "Constitution",
+   "Intelligence",
+   "Charisma"
+  ],
+  "feat": "Lucky",
+  "skill_proficiencies": [
+   "Animal Handling",
+   "Persuasion"
+  ],
+  "tool_proficiency": "Navigator's Tools",
+  "equipment_a": [
+   "Navigator's Tools",
+   "2 Pouches",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 22,
+  "gold_b": 50,
+  "page": 182
+ },
+ {
+  "name": "Noble",
+  "ability_scores": [
+   "Strength",
+   "Intelligence",
+   "Charisma"
+  ],
+  "feat": "Skilled",
+  "skill_proficiencies": [
+   "History",
+   "Persuasion"
+  ],
+  "tool_proficiency": {
+   "choose_one_of": "Gaming Set"
+  },
+  "equipment_a": [
+   "Gaming Set (same as above)",
+   "Fine Clothes",
+   "Perfume"
+  ],
+  "gold_a": 29,
+  "gold_b": 50,
+  "page": 183
+ },
+ {
+  "name": "Sage",
+  "ability_scores": [
+   "Constitution",
+   "Intelligence",
+   "Wisdom"
+  ],
+  "feat": "Magic Initiate (Wizard)",
+  "skill_proficiencies": [
+   "Arcana",
+   "History"
+  ],
+  "tool_proficiency": "Calligrapher's Supplies",
+  "equipment_a": [
+   "Quarterstaff",
+   "Calligrapher's Supplies",
+   "Book (history)",
+   "Parchment (8 sheets)",
+   "Robe"
+  ],
+  "gold_a": 8,
+  "gold_b": 50,
+  "page": 183
+ },
+ {
+  "name": "Sailor",
+  "ability_scores": [
+   "Strength",
+   "Dexterity",
+   "Wisdom"
+  ],
+  "feat": "Tavern Brawler",
+  "skill_proficiencies": [
+   "Acrobatics",
+   "Perception"
+  ],
+  "tool_proficiency": "Navigator's Tools",
+  "equipment_a": [
+   "Dagger",
+   "Navigator's Tools",
+   "Rope",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 20,
+  "gold_b": 50,
+  "page": 184
+ },
+ {
+  "name": "Scribe",
+  "ability_scores": [
+   "Dexterity",
+   "Intelligence",
+   "Wisdom"
+  ],
+  "feat": "Skilled",
+  "skill_proficiencies": [
+   "Investigation",
+   "Perception"
+  ],
+  "tool_proficiency": "Calligrapher's Supplies",
+  "equipment_a": [
+   "Calligrapher's Supplies",
+   "Fine Clothes",
+   "Lamp",
+   "Oil (3 flasks)",
+   "Parchment (12 sheets)"
+  ],
+  "gold_a": 23,
+  "gold_b": 50,
+  "page": 184
+ },
+ {
+  "name": "Soldier",
+  "ability_scores": [
+   "Strength",
+   "Dexterity",
+   "Constitution"
+  ],
+  "feat": "Savage Attacker",
+  "skill_proficiencies": [
+   "Athletics",
+   "Intimidation"
+  ],
+  "tool_proficiency": {
+   "choose_one_of": "Gaming Set"
+  },
+  "equipment_a": [
+   "Spear",
+   "Shortbow",
+   "20 Arrows",
+   "Gaming Set (same as above)",
+   "Healer's Kit",
+   "Quiver",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 14,
+  "gold_b": 50,
+  "page": 185
+ },
+ {
+  "name": "Wayfarer",
+  "ability_scores": [
+   "Dexterity",
+   "Wisdom",
+   "Charisma"
+  ],
+  "feat": "Lucky",
+  "skill_proficiencies": [
+   "Insight",
+   "Stealth"
+  ],
+  "tool_proficiency": "Thieves' Tools",
+  "equipment_a": [
+   "2 Daggers",
+   "Thieves' Tools",
+   "Gaming Set (any)",
+   "Bedroll",
+   "2 Pouches",
+   "Traveler's Clothes"
+  ],
+  "gold_a": 16,
+  "gold_b": 50,
+  "page": 185
+ }
+]
