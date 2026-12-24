@@ -53,6 +53,25 @@ private fun Core.uses(c: JSONObject): List<Use> {
     return out.map { (n, max, r) -> Use(n, n, max, (used?.optInt(n) ?: 0).coerceIn(0, max), r) }
 }
 
+/** What each condition does, in the app's own words. */
+fun conditionText(name: String) = when (name) {
+    "Blinded" -> "You can't see and fail checks that need sight. Attacks against you have Advantage; yours have Disadvantage."
+    "Charmed" -> "You can't attack or harm the charmer, who has Advantage on social checks with you."
+    "Deafened" -> "You can't hear and fail checks that need hearing."
+    "Frightened" -> "Disadvantage on checks and attacks while the source is in sight. You can't willingly move closer to it."
+    "Grappled" -> "Speed 0. Disadvantage attacking anyone but the grappler, who can drag you."
+    "Incapacitated" -> "No actions, Bonus Actions, Reactions or speech. Concentration ends. Disadvantage on Initiative."
+    "Invisible" -> "Effects needing sight can't target you. Advantage on your attacks and Initiative; Disadvantage on attacks against you."
+    "Paralyzed" -> "Incapacitated, Speed 0, fail Strength and Dexterity saves. Attacks have Advantage and are critical hits from within 5 ft."
+    "Petrified" -> "Turned to stone: Incapacitated, Speed 0, fail Strength and Dexterity saves. Attacks have Advantage. Resist all damage; immune to Poisoned."
+    "Poisoned" -> "Disadvantage on attacks and ability checks."
+    "Prone" -> "Crawl, or spend half your Speed to stand. Your attacks have Disadvantage. Attacks from within 5 ft have Advantage, from further Disadvantage."
+    "Restrained" -> "Speed 0. Your attacks and Dexterity saves have Disadvantage; attacks against you have Advantage."
+    "Stunned" -> "Incapacitated and fail Strength and Dexterity saves. Attacks against you have Advantage."
+    "Unconscious" -> "Incapacitated and Prone, Speed 0, fail Strength and Dexterity saves. Attacks have Advantage and are critical hits from within 5 ft."
+    else -> ""
+}
+
 fun Core.play(id: String): Play {
     val c = load(id); val max = maxHp(c)
     return Play(c.optInt("Hp", max).coerceIn(0, max), max, c.optInt("TempHp"), c.optInt("Successes"), c.optInt("Failures"),
@@ -90,12 +109,12 @@ fun Core.act(id: String, action: String, value: String = "") {
         "concentrate" -> c.put("Concentration", value)
         "hitdie" -> if (s.dice > 0 && hp < s.max) { c.put("HitDiceSpent", c.optInt("HitDiceSpent") + 1); heal(maxOf(1, (if (n > 0) minOf(n, s.die) else s.die / 2 + 1) + mod(c, 2))) }
         "use", "restore" -> s.uses.firstOrNull { it.id == value }?.let { used.put(value, (it.used + if (action == "use") 1 else -1).coerceIn(0, it.max)) }
-        "short" -> {
+        "short" -> if (hp > 0) {
             if (c.getString("ClassName") == "Warlock") c.remove("SlotsUsed")
             s.uses.forEach { if (it.refresh == "short") used.remove(it.id) else if (it.refresh == "short1" && it.used > 0) used.put(it.id, it.used - 1) }
             if (c.getString("ClassName") == "Ranger" && c.getInt("Level") >= 10) c.put("Exhaustion", maxOf(0, s.exhaustion - 1))
         }
-        "long" -> {
+        "long" -> if (hp > 0) {
             c.remove("SlotsUsed")
             hp = s.max; temp = 0; clear(); c.put("HitDiceSpent", 0).put("Exhaustion", maxOf(0, s.exhaustion - 1))
             s.uses.forEach { used.remove(it.id) }

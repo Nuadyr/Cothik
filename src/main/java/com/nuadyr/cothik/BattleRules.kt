@@ -6,6 +6,19 @@ data class Attack(val name: String, val hit: Int, val damage: String, val note: 
 data class Fight(val active: Boolean, val round: Int, val movement: Int, val actions: Int, val strikes: Int, val perAction: Int,
     val bonus: Boolean, val reaction: Boolean, val canAct: Boolean, val effects: List<String>, val attacks: List<Attack>)
 
+/** What each Weapon Mastery does, in the app's own words. */
+fun masteryText(mastery: String, mod: Int, pb: Int) = when (mastery) {
+    "Cleave" -> "after a melee hit, attack a second creature within 5 ft of the first and in your reach; leave your modifier off its damage unless negative. Once a turn"
+    "Graze" -> if (mod > 0) "on a miss, still deal $mod damage of the weapon's type" else "no damage on a miss, as your modifier isn't above 0"
+    "Nick" -> "make the Light weapon's extra attack as part of the Attack action, not a Bonus Action. Once a turn"
+    "Push" -> "on a hit, push a Large or smaller creature up to 10 ft straight away"
+    "Sap" -> "on a hit, the creature has Disadvantage on its next attack roll before your next turn starts"
+    "Slow" -> "on a hit that deals damage, its Speed drops 10 ft until your next turn starts (this doesn't stack)"
+    "Topple" -> "on a hit, you can force a Constitution save, DC ${8 + mod + pb}; on a failure it falls Prone"
+    "Vex" -> "on a hit that deals damage, you have Advantage on your next attack roll against it before your next turn ends"
+    else -> ""
+}
+
 fun Core.fight(id: String): Fight {
     val c = load(id); val k = kit(id); val name = c.getString("ClassName"); val lv = c.getInt("Level")
     val b = c.optJSONObject("Battle") ?: JSONObject()
@@ -38,7 +51,7 @@ fun Core.fight(id: String): Fight {
         val notes = mutableListOf(tags.joinToString())
         val two = if (w.isNull("versatile")) "" else w.optString("versatile")
         if (two.isNotEmpty()) notes += "Two hands: $two"
-        if (w.getString("name") in picked(c, "mastery")) notes += "Mastery: ${w.optString("mastery")}"
+        if (w.getString("name") in picked(c, "mastery")) notes += "Mastery, ${w.optString("mastery")}: ${masteryText(w.optString("mastery"), m, pb)}"
         if (name == "Rogue" && (ranged || "Finesse" in tags)) notes += "Sneak Attack once a turn: +${extra?.optInt("sneak_attack_dice")}d6"
         if (name == "Barbarian" && !ranged && m == str) notes += "While raging: +${extra?.optInt("rage_damage")} damage"
         if (per > 1) notes += "$per attacks per action"
@@ -48,7 +61,8 @@ fun Core.fight(id: String): Fight {
             notes.filter { it.isNotEmpty() }.joinToString(". "))
     } + Attack("Unarmed Strike", pb - tired + if (name == "Monk") maxOf(str, dex) else str,
         if (name == "Monk") "1d${progression.getJSONArray(name).getJSONObject(lv - 1).optJSONObject("extra")?.optInt("martial_arts_die", 6)}+${maxOf(str, dex)} Bludgeoning"
-        else "${maxOf(0, 1 + str)} Bludgeoning", "")
+        else "${maxOf(0, 1 + str)} Bludgeoning",
+        "Or grapple or shove instead: the target saves against DC ${8 + pb + if (name == "Monk") maxOf(str, dex) else str}")
     val canAct = conditions.none { it in listOf("Incapacitated", "Paralyzed", "Petrified", "Stunned", "Unconscious") }
     val actions = 1 + (if ("Haste" in effects) 1 else 0) + b.optInt("extra") - b.optInt("acted")
     return Fight(b.optBoolean("active"), b.optInt("round", 1), maxOf(0, speed * (1 + b.optInt("dashes")) - b.optInt("moved")),

@@ -13,7 +13,9 @@ fun Core.checks(id: String): List<Check> {
     val saves = lines.mapNotNull { Regex("^(\\w+) \\d+ \\(([+-]\\d+)\\) · Save ([+-]\\d+)").find(it)?.destructured }
     val skillLines = lines.mapNotNull { Regex("^([A-Za-z ]+) ([+-]\\d+)( proficient)?$").find(it)?.destructured }
     val init = lines.firstNotNullOf { Regex("^Initiative ([+-]\\d+)").find(it) }.groupValues[1].toInt()
-    return listOf(check("Initiative", init, poor), check("Death save", -2 * tired, listOf("10 or higher succeeds.")),
+    val slow = cond.filter { it in listOf("Incapacitated", "Paralyzed", "Petrified", "Stunned", "Unconscious") }.map { "Disadvantage: $it." }
+    val quick = if ("Invisible" in cond) listOf("Advantage: Invisible.") else emptyList()
+    return listOf(check("Initiative", init, poor + slow + quick), check("Death save", -2 * tired, listOf("10 or higher succeeds.")),
         check("Concentration", saves.first { it.component1() == "Constitution" }.component3().toInt(), listOf("DC is 10 or half the damage, whichever is higher, up to 30."))) +
         saves.map { (a, _, save) ->
             val physical = a == "Strength" || a == "Dexterity"

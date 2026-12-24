@@ -145,4 +145,23 @@ class RulesTest {
     @Test fun featPrerequisitesAreOffered() {
         assertTrue(core.call("level", mapOf("id" to make("Fighter", 3))).getJSONObject("needs").length() > 30)
     }
+
+    @Test fun noRestingAtZeroHitPoints() {
+        val id = make("Fighter")
+        core.act(id, "damage", "${core.play(id).max}")
+        core.act(id, "long")
+        assertEquals(0, core.play(id).hp)
+    }
+
+    @Test fun grappleDcAndConditionText() {
+        assertTrue(core.fight(make("Fighter")).attacks.last().note.endsWith("DC 13"))
+        listOf("Blinded", "Prone", "Stunned", "Unconscious").forEach { assertTrue(conditionText(it).isNotEmpty()) }
+    }
+
+    @Test fun untrainedShieldAddsNothing() {
+        fun gain(cls: String): Int { val id = make(cls); core.setGear(id, "Armor", "None")
+            core.setGear(id, "Shield", false); val bare = core.kit(id).ac; core.setGear(id, "Shield", true); return core.kit(id).ac - bare }
+        assertEquals(0, gain("Wizard"))
+        assertEquals(2, gain("Fighter"))
+    }
 }
