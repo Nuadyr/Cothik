@@ -16,37 +16,9 @@ fun Core.picks(id: String): List<Pick> {
     fun table(key: String) = JSONArray().let { _ -> pickData.getJSONArray(key).objects().map { it.getString("name") to it.getString("summary") } }
     species[c.getString("Species")]?.optJSONObject("choice")?.let { add("species", it.getString("label"), names(it.getJSONArray("options").strings())) }
     val k = cls(c)
-    add("languages", "Languages, besides Common", names(listOf("Common Sign Language", "Draconic", "Dwarvish", "Elvish",
-        "Giant", "Gnomish", "Goblin", "Halfling", "Orc")), 2)
-    val allSkills = skills.map { it.first }
-    val background = backgrounds[c.getString("Background")]?.optString("feat") ?: ""
-    when (c.getString("Species")) {
-        "Elf" -> add("elfSkill", "Keen Senses skill", names(listOf("Insight", "Perception", "Survival")))
-        "Human" -> {
-            add("humanSkill", "Skillful: extra skill", names(allSkills))
-            add("humanFeat", "Versatile: Origin feat", names(feats.values.filter { it.getString("category") == "Origin" }
-                .map { it.getString("name") }.filter { it != background || it == "Skilled" }.sorted()))
-        }
-    }
-    val origin = listOf(background) + picked(c, "humanFeat")
-    if (origin.any { it.startsWith("Skilled") }) add("skilled", "Skilled: three skills", names(allSkills), 3)
-    if (origin.any { it.startsWith("Magic Initiate") }) {
-        val given = background.substringAfter('(', "").removeSuffix(")")
-        if (given.isEmpty()) add("miClass", "Magic Initiate spell list", names(listOf("Cleric", "Druid", "Wizard")))
-        val from = given.ifEmpty { picked(c, "miClass").firstOrNull() ?: "" }
-        fun list(level: Int) = names(spells.filter { it.getInt("level") == level && from in it.getJSONArray("classes").strings() }.map { it.getString("name") })
-        add("miCantrips", "Magic Initiate cantrips", list(0), 2)
-        add("miSpell", "Magic Initiate level 1 spell", list(1))
-    }
-    add("skills", "Class skills", names((k.optJSONArray("skill_options")?.strings() ?: emptyList()).ifEmpty { allSkills } -
-        (backgrounds[c.getString("Background")]?.optJSONArray("skill_proficiencies")?.strings() ?: emptyList()).toSet()), k.optInt("skill_choices"))
+    add("skills", "Class skills", names(k.optJSONArray("skill_options")?.strings() ?: emptyList()), k.optInt("skill_choices"))
     val trained = picked(c, "skills") + (backgrounds[c.getString("Background")]?.optJSONArray("skill_proficiencies")?.strings() ?: emptyList())
-    add("expertise", "Expertise", names(trained.distinct()), when (name) {
-        "Rogue" -> if (lv >= 6) 4 else 2
-        "Bard" -> if (lv >= 9) 4 else if (lv >= 2) 2 else 0
-        "Ranger" -> if (lv >= 9) 2 else 0
-        else -> 0
-    })
+    add("expertise", "Expertise", names(expertiseOptions(name, trained)), expertiseAllowed(name, lv))
     if (name == "Fighter" || (name in listOf("Paladin", "Ranger") && lv >= 2))
         add("style", "Fighting Style", feats.values.filter { it.getString("category") == "Fighting Style" }.map { it.getString("name") to "" })
     val row = progression.optJSONArray(name)?.getJSONObject(lv - 1)?.optJSONObject("extra")
@@ -80,15 +52,4 @@ fun landSpells(c: JSONObject): List<String> {
         else -> return emptyList()
     }
     return rows.filterIndexed { i, _ -> c.getInt("Level") >= listOf(3, 5, 7, 9)[i] }.flatMap { it.split(",") }
-}
-
-/** Feats from levelling, the Human choice and the background. */
-fun Core.allFeats(c: JSONObject): List<String> = (c.getJSONArray("Feats").strings() + picked(c, "humanFeat") +
-    listOfNotNull(backgrounds[c.getString("Background")]?.optString("feat"))).distinct()
-
-fun Core.unfinished(id: String): List<String> {
-    val choices = picks(id).filter { it.chosen.size < it.count }.map { it.label }
-    val m = magic(id) ?: return choices
-    val cantrips = m.mine.count { it.level == 0 }
-    return choices + listOfNotNull("cantrips".takeIf { cantrips < m.cantrips }, "prepared spells".takeIf { m.mine.size - cantrips < m.prepared })
 }
