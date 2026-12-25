@@ -2,10 +2,10 @@ package com.nuadyr.cothik
 import org.json.JSONArray
 import org.json.JSONObject
 
-data class Use(val id: String, val name: String, val max: Int, val used: Int, val refresh: String)
+data class Use(val id: String, val name: String, val max: Int, val used: Int, val refresh: String, val note: String = "")
 data class Play(val hp: Int, val max: Int, val temp: Int, val wins: Int, val fails: Int, val stable: Boolean,
     val inspired: Boolean, val exhaustion: Int, val conditions: List<String>, val focus: String,
-    val dice: Int, val die: Int, val uses: List<Use>, val saveDc: Int)
+    val dice: Int, val die: Int, val uses: List<Use>)
 
 private fun Core.uses(c: JSONObject): List<Use> {
     val name = c.getString("ClassName"); val lv = c.getInt("Level"); val sub = c.optString("Subclass")
@@ -38,7 +38,7 @@ private fun Core.uses(c: JSONObject): List<Use> {
     }
     val sp = species[c.getString("Species")]
     val data = listOfNotNull(sp?.optJSONArray("resources") ?: sp?.optJSONObject("effects")?.optJSONArray("resources")) +
-        allFeats(c).mapNotNull { feats[it.substringBefore(" (")]?.optJSONObject("effects")?.optJSONArray("resources") }
+        c.getJSONArray("Feats").strings().mapNotNull { feats[it.substringBefore(" (")]?.optJSONObject("effects")?.optJSONArray("resources") }
     data.flatMap { it.objects() }.forEach {
         val n = it.getString("name")
         add(n, it.optString("uses").let { u -> if (u.equals("pb", true)) prof(lv) else u.toIntOrNull() ?: 1 },
@@ -49,27 +49,10 @@ private fun Core.uses(c: JSONObject): List<Use> {
         "Dragonborn" -> add("Draconic Flight", 1, from = 5)
         "Goliath" -> add("Large Form", 1, from = 5)
     }
+    if ("Forest Gnome" in picked(c, "species")) add("Speak with Animals", prof(lv))
+    freeCasts(c).forEach { add(it, 1) }
     val used = c.optJSONObject("Used")
-    return out.map { (n, max, r) -> Use(n, n, max, (used?.optInt(n) ?: 0).coerceIn(0, max), r) }
-}
-
-/** What each condition does, in the app's own words. */
-fun conditionText(name: String) = when (name) {
-    "Blinded" -> "You can't see and fail checks that need sight. Attacks against you have Advantage; yours have Disadvantage."
-    "Charmed" -> "You can't attack or harm the charmer, who has Advantage on social checks with you."
-    "Deafened" -> "You can't hear and fail checks that need hearing."
-    "Frightened" -> "Disadvantage on checks and attacks while the source is in sight. You can't willingly move closer to it."
-    "Grappled" -> "Speed 0. Disadvantage attacking anyone but the grappler, who can drag you."
-    "Incapacitated" -> "No actions, Bonus Actions, Reactions or speech. Concentration ends. Disadvantage on Initiative."
-    "Invisible" -> "Effects needing sight can't target you. Advantage on your attacks and Initiative; Disadvantage on attacks against you."
-    "Paralyzed" -> "Incapacitated, Speed 0, fail Strength and Dexterity saves. Attacks have Advantage and are critical hits from within 5 ft."
-    "Petrified" -> "Turned to stone: Incapacitated, Speed 0, fail Strength and Dexterity saves. Attacks have Advantage. Resist all damage; immune to Poisoned."
-    "Poisoned" -> "Disadvantage on attacks and ability checks."
-    "Prone" -> "Crawl, or spend half your Speed to stand. Your attacks have Disadvantage. Attacks from within 5 ft have Advantage, from further Disadvantage."
-    "Restrained" -> "Speed 0. Your attacks and Dexterity saves have Disadvantage; attacks against you have Advantage."
-    "Stunned" -> "Incapacitated and fail Strength and Dexterity saves. Attacks against you have Advantage."
-    "Unconscious" -> "Incapacitated and Prone, Speed 0, fail Strength and Dexterity saves. Attacks have Advantage and are critical hits from within 5 ft."
-    else -> ""
+    return out.map { (n, max, r) -> Use(n, n, max, (used?.optInt(n) ?: 0).coerceIn(0, max), r, useNote(c, n)) }
 }
 
 fun Core.play(id: String): Play {
@@ -77,7 +60,7 @@ fun Core.play(id: String): Play {
     return Play(c.optInt("Hp", max).coerceIn(0, max), max, c.optInt("TempHp"), c.optInt("Successes"), c.optInt("Failures"),
         c.optBoolean("Stable"), c.optBoolean("Inspiration"), c.optInt("Exhaustion"),
         c.optJSONArray("Conditions")?.strings() ?: emptyList(), c.optString("Concentration"),
-        c.getInt("Level") - c.optInt("HitDiceSpent"), cls(c).getInt("hit_die"), uses(c), c.optInt("ConcentrationDc"))
+        c.getInt("Level") - c.optInt("HitDiceSpent"), cls(c).getInt("hit_die"), uses(c))
 }
 
 fun Core.act(id: String, action: String, value: String = "") {
@@ -88,7 +71,6 @@ fun Core.act(id: String, action: String, value: String = "") {
     fun heal(by: Int) { if (by > 0 && fails < 3) { if (hp == 0) clear(); hp = minOf(s.max, hp + by) } }
     when (action) {
         "damage", "critical" -> if (n > 0) {
-            if (s.focus.isNotBlank()) c.put("ConcentrationDc", (n / 2).coerceIn(10, 30))
             if (hp == 0) { stable = false; fails = minOf(3, fails + if (action == "critical") 2 else 1) }
             else {
                 val rest = n - minOf(temp, n); temp -= minOf(temp, n)
@@ -96,8 +78,6 @@ fun Core.act(id: String, action: String, value: String = "") {
             }
         }
         "heal" -> heal(n)
-        "held" -> c.remove("ConcentrationDc")
-        "lost" -> c.remove("Concentration")
         "temp" -> temp = maxOf(temp, n)
         "success" -> if (hp == 0) { wins++; if (wins >= 3) { clear(); stable = true } }
         "failure" -> if (hp == 0) fails = minOf(3, fails + 1)
@@ -109,25 +89,21 @@ fun Core.act(id: String, action: String, value: String = "") {
         "concentrate" -> c.put("Concentration", value)
         "hitdie" -> if (s.dice > 0 && hp < s.max) { c.put("HitDiceSpent", c.optInt("HitDiceSpent") + 1); heal(maxOf(1, (if (n > 0) minOf(n, s.die) else s.die / 2 + 1) + mod(c, 2))) }
         "use", "restore" -> s.uses.firstOrNull { it.id == value }?.let { used.put(value, (it.used + if (action == "use") 1 else -1).coerceIn(0, it.max)) }
-        "short" -> if (hp > 0) {
+        "short" -> {
             if (c.getString("ClassName") == "Warlock") c.remove("SlotsUsed")
             s.uses.forEach { if (it.refresh == "short") used.remove(it.id) else if (it.refresh == "short1" && it.used > 0) used.put(it.id, it.used - 1) }
             if (c.getString("ClassName") == "Ranger" && c.getInt("Level") >= 10) c.put("Exhaustion", maxOf(0, s.exhaustion - 1))
         }
-        "long" -> if (hp > 0) {
+        "long" -> {
             c.remove("SlotsUsed")
             hp = s.max; temp = 0; clear(); c.put("HitDiceSpent", 0).put("Exhaustion", maxOf(0, s.exhaustion - 1))
             s.uses.forEach { used.remove(it.id) }
             if (species[c.getString("Species")]?.optJSONObject("effects")?.optBoolean("heroic_inspiration_on_long_rest") == true) c.put("Inspiration", true)
         }
     }
-    // 0 Hit Points knocks you Unconscious; regaining any wakes you, still Prone.
-    var conditions = c.optJSONArray("Conditions")?.strings() ?: emptyList()
-    if (hp == 0 && s.hp > 0) conditions = (conditions + "Unconscious" + "Prone").distinct()
-    if (hp > 0 && s.hp == 0) conditions = conditions - "Unconscious"
-    c.put("Conditions", JSONArray(conditions))
-    val dead = fails >= 3 || c.optInt("Exhaustion") >= 6
-    if (hp == 0 || dead || conditions.any { it in listOf("Incapacitated", "Paralyzed", "Petrified", "Stunned", "Unconscious") }) c.remove("Concentration")
-    if (c.optString("Concentration").isBlank()) c.remove("ConcentrationDc")
+    if (action != "condition") {
+        val next = knockOut(c, s.hp, hp, s.conditions)
+        if (next != s.conditions) c.put("Conditions", JSONArray(next))
+    }
     save(id, c.put("Hp", hp).put("TempHp", temp).put("Successes", wins).put("Failures", fails).put("Stable", stable).put("Used", used))
 }

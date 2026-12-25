@@ -4,7 +4,8 @@ import org.json.JSONObject
 
 data class Attack(val name: String, val hit: Int, val damage: String, val note: String)
 data class Fight(val active: Boolean, val round: Int, val movement: Int, val actions: Int, val strikes: Int, val perAction: Int,
-    val bonus: Boolean, val reaction: Boolean, val canAct: Boolean, val effects: List<String>, val attacks: List<Attack>)
+    val bonus: Boolean, val reaction: Boolean, val canAct: Boolean, val effects: List<String>, val attacks: List<Attack>,
+    val ac: Int, val canStand: Boolean, val rollNote: String, val saveNotes: List<Pair<String, String>>)
 
 /** What each Weapon Mastery does, in the app's own words. */
 fun masteryText(mastery: String, mod: Int, pb: Int) = when (mastery) {
@@ -24,7 +25,7 @@ fun Core.fight(id: String): Fight {
     val b = c.optJSONObject("Battle") ?: JSONObject()
     val effects = b.optJSONArray("effects")?.strings() ?: emptyList()
     val conditions = c.optJSONArray("Conditions")?.strings() ?: emptyList()
-    var speed = if (k.speed == 0 || "Unconscious" in conditions) 0 else k.speed + if ("Longstrider" in effects) 10 else 0
+    var speed = if (k.speed == 0 || "Unconscious" in conditions) 0 else k.speed + listOf("Longstrider", "Large Form").count { it in effects } * EFFECT_STRIDE
     if ("Haste" in effects) speed *= 2
     if ("Slow" in effects) speed /= 2
     val per = when (name) {
@@ -64,16 +65,29 @@ fun Core.fight(id: String): Fight {
         else "${maxOf(0, 1 + str)} Bludgeoning", "")
     val canAct = conditions.none { it in listOf("Incapacitated", "Paralyzed", "Petrified", "Stunned", "Unconscious") }
     val actions = 1 + (if ("Haste" in effects) 1 else 0) + b.optInt("extra") - b.optInt("acted")
+    val untrained = k.warnings.any { it.startsWith("Not trained") }
+    val tiredness = c.optInt("Exhaustion")
+    val canStand = "Prone" in conditions && speed > 0 && speed * (1 + b.optInt("dashes")) - b.optInt("moved") >= speed / 2
+    val saveNotes = listOf("Strength", "Dexterity").map { it to saveNote(conditions, effects, tiredness, untrained, it) }
     return Fight(b.optBoolean("active"), b.optInt("round", 1), maxOf(0, speed * (1 + b.optInt("dashes")) - b.optInt("moved")),
-        maxOf(0, actions), b.optInt("strikes"), per, b.optBoolean("bonus"), b.optBoolean("reaction"), canAct, effects, attacks)
+        maxOf(0, actions), b.optInt("strikes"), per, b.optBoolean("bonus"), b.optBoolean("reaction"), canAct, effects, attacks,
+        battleAc(id, effects), canStand, attackNote(conditions, effects, tiredness, untrained), saveNotes)
 }
 
 fun Core.turn(id: String, action: String, value: String = "") {
     val c = load(id); val f = fight(id)
     var b = c.optJSONObject("Battle") ?: JSONObject()
-    fun newTurn() = listOf("moved", "dashes", "acted", "extra", "strikes").forEach { b.put(it, 0) }.also { b.put("bonus", false).put("reaction", false) }
+    fun newTurn() = listOf("moved", "dashes", "acted", "extra", "strikes").forEach { b.put(it, 0) }.also {
+        b.put("bonus", false).put("reaction", false)
+        b.optJSONArray("effects")?.let { e -> b.put("effects", JSONArray(e.strings() - setOf("Dodging", "Disengaged"))) }
+    }
     fun useAction() { b.put("acted", b.optInt("acted") + 1).put("strikes", 0) }
     when (action) {
+        "stand" -> if (f.canStand) {
+            val speed = f.movement + b.optInt("moved")
+            b.put("moved", b.optInt("moved") + speed / (1 + b.optInt("dashes")) / 2)
+            c.put("Conditions", JSONArray(c.getJSONArray("Conditions").strings() - "Prone"))
+        }
         "start" -> { b = JSONObject().put("active", true).put("round", 1) }
         "end" -> b = JSONObject()
         "next" -> { newTurn(); b.put("round", f.round + 1) }
