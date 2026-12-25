@@ -22,10 +22,8 @@ fun Core.kit(id: String): Kit {
         if (name == "Barbarian") mod(c, 2) else 0,
         if (name == "Monk" && !shield) mod(c, 4) else 0,
         if (name == "Sorcerer" && lv >= 3 && c.optString("Subclass") == "Draconic Sorcery") mod(c, 5) else 0)
-    // A Shield only adds to Armour Class if you're trained with it.
-    val shieldTrained = cls(c).optString("armor_training").contains("Shield", true) ||
-        "Lightly Armored" in c.getJSONArray("Feats").strings()
-    if (shield && shieldTrained) ac += shieldData?.getInt("base_ac") ?: 2
+    ac += c.optInt("AcBonus")
+    if (shield) ac += shieldData?.getInt("base_ac") ?: 2
     val heavy = worn?.getString("category") == "Heavy"
     val weak = worn != null && worn.optInt("strength_minimum") > score(c, 0)
     val lineage = picked(c, "species").firstOrNull() ?: ""
@@ -34,12 +32,12 @@ fun Core.kit(id: String): Kit {
     if (!heavy && ((name == "Barbarian" && lv >= 5) || (name == "Ranger" && lv >= 6))) speed += 10
     if (name == "Monk" && worn == null && !shield)
         speed += progression.getJSONArray(name).getJSONObject(lv - 1).optJSONObject("extra")?.optInt("unarmored_movement_bonus") ?: 0
-    speed += feat.sumOf { it.optInt("speed") } - (if (weak) 10 else 0) - 5 * c.optInt("Exhaustion")
+    speed += c.optInt("SpeedBonus") + feat.sumOf { it.optInt("speed") } - (if (weak) 10 else 0) - 5 * c.optInt("Exhaustion")
     if ((c.optJSONArray("Conditions")?.strings() ?: emptyList()).any { it in listOf("Grappled", "Restrained", "Paralyzed", "Petrified") }) speed = 0
     val training = cls(c).optString("armor_training")
     val warnings = mutableListOf<String>()
     listOfNotNull(worn, if (shield) shieldData else null).filter { val kind = it.getString("category"); val order = picked(c, "order").firstOrNull()
-        !training.contains(kind, true) && !(kind == "Shield" && shieldTrained) && !(order == "Protector" && kind == "Heavy") && !(order == "Warden" && kind == "Medium") }.forEach {
+        !training.contains(kind, true) && !(order == "Protector" && kind == "Heavy") && !(order == "Warden" && kind == "Medium") }.forEach {
         warnings += "Not trained with ${it.getString("name")}: disadvantage on Strength and Dexterity tests, and no spellcasting."
     }
     if (worn?.optBoolean("stealth_disadvantage") == true) warnings += "This armour gives disadvantage on Stealth checks."

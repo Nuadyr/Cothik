@@ -33,7 +33,6 @@ fun Core.fight(id: String): Fight {
         "Barbarian", "Monk", "Paladin", "Ranger" -> if (lv >= 5) 2 else 1
         else -> 1
     }
-    val training = cls(c).optString("weapon_proficiencies")
     val extra = progression.optJSONArray(name)?.getJSONObject(lv - 1)?.optJSONObject("extra")
     val tired = 2 * c.optInt("Exhaustion")
     val str = mod(c, 0); val dex = mod(c, 1); val pb = prof(lv)
@@ -43,22 +42,20 @@ fun Core.fight(id: String): Fight {
         val ranged = w.optBoolean("ranged")
         val monk = name == "Monk" && !ranged && (!w.optBoolean("martial") || "Light" in tags)
         val m = if ("Finesse" in tags || monk) maxOf(str, dex) else if (ranged) dex else str
-        val limited = "property" in training
-        val trained = !w.optBoolean("martial") || (training.contains("Martial", true) &&
-            (!limited || "Light" in tags || (training.contains("Finesse") && "Finesse" in tags))) ||
-            picked(c, "order").any { it == "Protector" || it == "Warden" }
-        val own = w.getString("dice"); val die = extra?.optInt("martial_arts_die") ?: 0
+        val wn = w.getString("name"); val magic = magicBonus(c, wn)
+        val trained = weaponTrained(c, w)
+        val versatile = if (w.isNull("versatile_dice")) "" else w.optString("versatile_dice")
+        val own = if (twoHanded(c, wn) && versatile.isNotEmpty()) versatile else w.getString("dice"); val die = extra?.optInt("martial_arts_die") ?: 0
         val dice = if (monk && die > (own.substringAfter('d', "0").toIntOrNull() ?: 0)) "1d$die" else own
         val notes = mutableListOf(tags.joinToString())
-        val two = if (w.isNull("versatile")) "" else w.optString("versatile")
-        if (two.isNotEmpty()) notes += "Two hands: $two"
+        if (versatile.isNotEmpty()) notes += if (twoHanded(c, wn)) "Held in two hands" else "Two hands: $versatile"
         if (w.getString("name") in picked(c, "mastery")) notes += "Mastery, ${w.optString("mastery")}: ${masteryText(w.optString("mastery"), m, pb)}"
         if (name == "Rogue" && (ranged || "Finesse" in tags)) notes += "Sneak Attack once a turn: +${extra?.optInt("sneak_attack_dice")}d6"
         if (name == "Barbarian" && !ranged && m == str) notes += "While raging: +${extra?.optInt("rage_damage")} damage"
         if (per > 1) notes += "$per attacks per action"
         val archery = if (ranged && "Archery" in picked(c, "style")) 2 else 0
-        Attack(w.getString("name"), m + (if (trained) pb else 0) + archery - tired,
-            "$dice${if (m > 0) "+$m" else if (m < 0) "$m" else ""} ${w.getString("damage_type")}",
+        Attack(w.getString("name"), m + (if (trained) pb else 0) + archery + magic - tired,
+            "$dice${if (m + magic > 0) "+${m + magic}" else if (m + magic < 0) "${m + magic}" else ""} ${w.getString("damage_type")}",
             notes.filter { it.isNotEmpty() }.joinToString(". "))
     } + Attack("Unarmed Strike", pb - tired + if (name == "Monk") maxOf(str, dex) else str,
         if (name == "Monk") "1d${progression.getJSONArray(name).getJSONObject(lv - 1).optJSONObject("extra")?.optInt("martial_arts_die", 6)}+${maxOf(str, dex)} Bludgeoning"

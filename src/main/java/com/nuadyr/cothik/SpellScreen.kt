@@ -10,8 +10,16 @@ import androidx.compose.ui.unit.dp
     var expanded by remember { mutableStateOf("") }
     var adding by remember { mutableStateOf(false) }
     var search by remember { mutableStateOf("") }
-    val cantrips = m.mine.count { it.level == 0 }
-    val leveled = m.mine.size - cantrips
+    var notice by remember { mutableStateOf("") }
+    val own = m.mine.filter { it.name !in m.granted }
+    val cantrips = own.count { it.level == 0 }
+    val leveled = own.size - cantrips
+    val free = core.play(id).uses.filter { it.used < it.max }.map { it.id }
+    fun cast(s: Spell, level: Int) {
+        val ended = core.cast(id, s, level)
+        notice = if (ended.isEmpty()) "" else "You stopped concentrating on $ended."
+        changed()
+    }
     Title("Spells")
     Text("Save DC ${m.dc} · Spell attack +${m.attack}".replace("+-", "-"))
     m.total.forEachIndexed { i, total ->
@@ -26,28 +34,28 @@ import androidx.compose.ui.unit.dp
         OutlinedCard({ expanded = if (expanded == s.name) "" else s.name }, Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Text(s.name, style = MaterialTheme.typography.titleMedium)
-                Text((if (s.level == 0) "Cantrip" else "Level ${s.level}") + if (s.ritual) " · Ritual" else "")
+                Text(if (s.level == 0) "Cantrip" else "Level ${s.level}")
                 if (expanded == s.name) {
                     Text(s.info + if (s.concentration) " · Concentration" else "")
                     val slots = (s.level..9).filter { it > 0 && m.total[it - 1] > m.used[it - 1] }
                     if (s.level == 0) {
                         if (s.damage.isNotEmpty()) Text("Damage ${s.damageAt(m.level, 0)}")
-                        Button({ core.cast(id, s, 0); changed() }) { Text("Cast") }
+                        Button({ cast(s, 0) }) { Text("Cast") }
                     } else if (slots.isEmpty()) Text("No slots left for this spell.")
                     else slots.forEach { l ->
-                        Button({ core.cast(id, s, l); changed() }, Modifier.fillMaxWidth()) {
-                            Text("Cast at level $l" + if (s.damage.isEmpty()) "" else " · ${s.damageAt(m.level, l)}")
+                        Button({ cast(s, l) }, Modifier.fillMaxWidth()) {
+                            Text("Cast at level $l" + (if (s.damage.isEmpty()) "" else " · ${s.damageAt(m.level, l)}") +
+                                (if (s.healing.isEmpty()) "" else " · heals ${s.healingAt(l, m.modifier)}"))
                         }
                     }
-                    if (s.ritual && s.level > 0) {
-                        Text("As a ritual it uses no slot, but takes 10 minutes longer.")
-                        OutlinedButton({ core.cast(id, s, 0); changed() }, Modifier.fillMaxWidth()) { Text("Cast as a ritual") }
-                    }
-                    TextButton({ core.toggleSpell(id, s.name); changed() }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+                    val freeId = listOf("Free ${s.name}", s.name).firstOrNull { it in free }
+                    if (freeId != null) OutlinedButton({ cast(s, 0); core.act(id, "use", freeId); changed() }) { Text("Cast free") }
+                    if (s.name !in m.granted) TextButton({ core.toggleSpell(id, s.name); changed() }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
                 }
             }
         }
     }
+    if (notice.isNotEmpty()) Text(notice)
     OutlinedButton({ adding = !adding }, Modifier.fillMaxWidth()) { Text(if (adding) "Done adding" else "Add spells") }
     if (!adding) return
     OutlinedTextField(search, { search = it }, Modifier.fillMaxWidth(), label = { Text("Search spells") }, singleLine = true)

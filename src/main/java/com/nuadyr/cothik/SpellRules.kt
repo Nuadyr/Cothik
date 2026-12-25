@@ -3,9 +3,10 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 data class Spell(val name: String, val level: Int, val info: String, val concentration: Boolean, val damage: String,
-    val upcast: String, val scales: Boolean)
+    val upcast: String, val scales: Boolean, val healing: String = "", val beams: Boolean = false)
 data class Magic(val dc: Int, val attack: Int, val total: List<Int>, val used: List<Int>, val cantrips: Int, val prepared: Int,
-    val mine: List<Spell>, val available: List<Spell>, val level: Int)
+    val mine: List<Spell>, val available: List<Spell>, val level: Int,
+    val granted: Set<String>, val modifier: Int)
 
 fun Core.magic(id: String): Magic? {
     val c = load(id); val name = c.getString("ClassName"); val lv = c.getInt("Level"); val sub = c.optString("Subclass")
@@ -24,22 +25,14 @@ fun Core.magic(id: String): Magic? {
             (if (s.isNull("spell_attack")) "" else " · spell attack") + " · page ${s.optInt("page")}"
         fun text(k: String) = if (s.isNull(k)) "" else s.optString(k)
         Spell(s.getString("name"), s.getInt("level"), info, s.optBoolean("concentration"), text("damage"), text("upcast"),
-            s.optBoolean("cantrip_scaling")) to s.getJSONArray("classes").strings()
+            s.optBoolean("cantrip_scaling"), text("healing"), s.optBoolean("beams")) to s.getJSONArray("classes").strings()
     }.sortedWith(compareBy({ it.first.level }, { it.first.name }))
     val known = c.optJSONArray("Spells")?.strings() ?: emptyList()
     val used = c.optJSONArray("SlotsUsed")
+    val granted = (landSpells(c) + speciesSpells(c) + featSpells(c) +
+        if (third && name == "Rogue") listOf("Mage Hand") else emptyList()).toSet()
     return Magic(8 + prof(lv) + mod(c, ability), prof(lv) + mod(c, ability), total, List(9) { used?.optInt(it) ?: 0 }, cantrips, prepared,
-        all.map { it.first }.filter { it.name in known || it.name in landSpells(c) || it.name in speciesSpells(c) || (third && name == "Rogue" && it.name == "Mage Hand") }, all.filter { list in it.second && it.first.level <= highest }.map { it.first }, lv)
-}
-
-/** Damage for a cantrip at this character level, or a spell in this slot. */
-fun Spell.damageAt(characterLevel: Int, slot: Int): String {
-    val m = Regex("^(\\d+)d(\\d+)(.*)$").find(damage) ?: return damage
-    var count = m.groupValues[1].toInt()
-    if (level == 0 && scales) count *= 1 + listOf(5, 11, 17).count { characterLevel >= it }
-    val up = Regex("^\\+(\\d+)d(\\d+) for each slot level above (\\d+)$").find(upcast)
-    if (up != null && up.groupValues[2] == m.groupValues[2]) count += up.groupValues[1].toInt() * maxOf(0, slot - up.groupValues[3].toInt())
-    return "${count}d${m.groupValues[2]}${m.groupValues[3]}"
+        all.map { it.first }.filter { it.name in known || it.name in granted }, all.filter { list in it.second && it.first.level <= highest }.map { it.first }, lv, granted, mod(c, ability))
 }
 
 fun Core.toggleSpell(id: String, spell: String) {
@@ -54,7 +47,11 @@ fun Core.slot(id: String, level: Int, by: Int) {
     save(id, load(id).put("SlotsUsed", JSONArray(used)))
 }
 
-fun Core.cast(id: String, s: Spell, level: Int) {
+/** Returns the spell whose concentration this one ended, or "". */
+fun Core.cast(id: String, s: Spell, level: Int): String {
     if (level > 0) slot(id, level, 1)
-    if (s.concentration) save(id, load(id).put("Concentration", s.name))
+    if (!s.concentration) return ""
+    val was = load(id).optString("Concentration")
+    save(id, load(id).put("Concentration", s.name))
+    return was.takeIf { it != s.name }.orEmpty()
 }

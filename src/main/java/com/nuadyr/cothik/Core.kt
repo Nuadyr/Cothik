@@ -50,8 +50,12 @@ class Core(private val dir: File, private val data: (String) -> String) {
         val level = c.getInt("Level"); val name = c.getString("ClassName"); val pb = prof(level)
         val bg = backgrounds[c.getString("Background")]
         val trained = (bg?.list("skill_proficiencies") ?: emptyList()) + c.list("SkillProficiencies") + picked(c, "skills")
-        fun skill(k: Pair<String, Int>) = mod(c, k.second) +
-            if (k.first in picked(c, "expertise")) pb * 2 else if (k.first in trained) pb else if (name == "Bard" && level >= 2) pb / 2 else 0
+        fun skill(k: Pair<String, Int>) = mod(c, k.second) + skillExtra(c, k.first) + when {
+            k.first in picked(c, "expertise") -> pb * 2
+            k.first in trained -> pb
+            name == "Bard" && level >= 2 -> pb / 2
+            else -> 0
+        }
         val aura = if (name == "Paladin" && level >= 6 && c.optJSONArray("Conditions")?.strings()?.contains("Incapacitated") != true) maxOf(1, mod(c, 5)) else 0
         val init = mod(c, 1) + if (c.list("Feats").any { effects(it)?.optBoolean("initiative_pb") == true }) pb else 0
         val saves = cls(c).list("saving_throws") + c.list("ExtraSaves")
@@ -64,6 +68,14 @@ class Core(private val dir: File, private val data: (String) -> String) {
             } + skills.map { "${it.first} ${signed(skill(it))}${if (it.first in trained) " proficient" else ""}" } +
             listOf("Traits: " + (species[c.getString("Species")]?.list("traits")?.joinToString() ?: ""),
                 "Feats: " + (listOfNotNull(bg?.optString("feat")) + c.list("Feats")).joinToString())
+    }
+
+    /** Thaumaturge and Magician add Wisdom (at least 1) to two knowledge skills. */
+    private fun skillExtra(c: JSONObject, skill: String): Int {
+        val order = picked(c, "order")
+        val applies = ("Thaumaturge" in order && skill in listOf("Arcana", "Religion")) ||
+            ("Magician" in order && skill in listOf("Arcana", "Nature"))
+        return if (applies) maxOf(1, mod(c, 4)) else 0
     }
 
     private fun primary(className: String): List<String> {

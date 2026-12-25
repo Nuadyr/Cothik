@@ -117,6 +117,6 @@ fun Core.useNote(c: JSONObject, name: String): String {
 
 /** Species spells of level 1 or higher get one free cast each. */
 fun Core.freeCasts(c: JSONObject): List<String> {
-    val levelled = speciesSpells(c).filter { n -> spells.any { it.getString("name") == n && it.getInt("level") > 0 } }
+    val levelled = (speciesSpells(c) + featSpells(c)).distinct().filter { n -> spells.any { it.getString("name") == n && it.getInt("level") > 0 } }
     return levelled.filter { it != "Speak with Animals" }.map { "Free $it" }
 }

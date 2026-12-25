@@ -4,6 +4,9 @@ import org.json.JSONObject
 
 data class Pick(val key: String, val label: String, val count: Int, val options: List<Pair<String, String>>, val chosen: List<String>)
 
+private val damageTypes = listOf("Acid", "Bludgeoning", "Cold", "Fire", "Lightning", "Necrotic", "Piercing", "Poison",
+    "Psychic", "Radiant", "Slashing", "Thunder")
+
 fun picked(c: JSONObject, key: String) = c.optJSONObject("Picks")?.optJSONArray(key)?.strings() ?: emptyList()
 
 fun Core.picks(id: String): List<Pick> {
@@ -22,7 +25,7 @@ fun Core.picks(id: String): List<Pick> {
     if (name == "Fighter" || (name in listOf("Paladin", "Ranger") && lv >= 2))
         add("style", "Fighting Style", feats.values.filter { it.getString("category") == "Fighting Style" }.map { it.getString("name") to "" })
     val row = progression.optJSONArray(name)?.getJSONObject(lv - 1)?.optJSONObject("extra")
-    add("mastery", "Weapon Mastery", equipment.getJSONArray("weapons").objects().map { it.getString("name") to it.getString("mastery") },
+    add("mastery", "Weapon Mastery", masteryChoices(c),
         row?.optInt("weapon_mastery") ?: 0)
     when (name) {
         "Cleric" -> { add("order", "Divine Order", table("DivineOrders")); if (lv >= 7) add("strikes", "Blessed Strikes", table("BlessedStrikes")) }
@@ -33,6 +36,14 @@ fun Core.picks(id: String): List<Pick> {
             pickData.getJSONArray("Invocations").objects().filter { it.getInt("level") <= lv }.map { it.getString("name") to it.getString("summary") },
             listOf(1, 2, 2, 5, 5, 7, 9, 12, 15, 18).count { lv >= it })
         "Sorcerer" -> add("metamagic", "Metamagic", table("Metamagic"), if (lv >= 17) 6 else if (lv >= 10) 4 else if (lv >= 2) 2 else 0)
+    }
+    if (name == "Warlock" && sub == "Fiend Patron" && lv >= 10) add("fiend-resist", "Fiendish Resilience", names(damageTypes))
+    if ("Magic Initiate" in allFeats(c)) add("mi-list", "Magic Initiate spell list", names(initiateLists))
+    fun spellNames(source: String, level: Int) = spells.filter { it.getInt("level") == level && source in it.getJSONArray("classes").strings() }
+        .map { it.getString("name") }.sorted()
+    initiateSources(c).forEach {
+        add("mi-cantrips-$it", "Magic Initiate: $it cantrips", names(spellNames(it, 0)), 2)
+        add("mi-spell-$it", "Magic Initiate: $it level 1 spell", names(spellNames(it, 1)))
     }
     return list
 }
