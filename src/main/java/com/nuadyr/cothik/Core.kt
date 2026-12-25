@@ -30,7 +30,7 @@ class Core(private val dir: File, private val data: (String) -> String) {
     fun load(id: String) = JSONObject(file(id).readText())
     fun save(id: String, c: JSONObject) { dir.mkdirs(); file(id, "tmp").apply { writeText(c.toString()); renameTo(file(id)) } }
 
-    fun score(c: JSONObject, i: Int) = c.getJSONArray("Scores").getInt(i)
+    fun score(c: JSONObject, i: Int) = maxOf(rawScore(c, i), itemScore(c, i))
     fun mod(c: JSONObject, i: Int) = Math.floorDiv(score(c, i) - 10, 2)
     fun prof(level: Int) = 2 + (level - 1) / 4
     fun cls(c: JSONObject) = classes.getValue(c.getString("ClassName"))
@@ -78,12 +78,12 @@ class Core(private val dir: File, private val data: (String) -> String) {
         return if (applies) maxOf(1, mod(c, 4)) else 0
     }
 
-    private fun primary(className: String): List<String> {
+    internal fun primary(className: String): List<String> {
         val text = classes[className]?.optString("primary_ability") ?: ""
         return abilities.filter { it in text }.sortedBy { text.indexOf(it) }
     }
 
-    private fun bonuses(className: String, background: String): List<Pair<String, List<Int>>> {
+    internal fun bonuses(className: String, background: String): List<Pair<String, List<Int>>> {
         val three = backgrounds[background]?.list("ability_scores") ?: return emptyList()
         val first = (primary(className) + "Constitution").first()
         val pairs = three.sortedByDescending { it == first }.flatMap { two -> three.filter { it != two }.map { one ->
@@ -99,11 +99,7 @@ class Core(private val dir: File, private val data: (String) -> String) {
             (k.optJSONObject("subclass_features")?.optJSONArray(sub)?.objects() ?: emptyList()))
             .filter { it.getInt("level") == to }.map { "${it.getString("name")}. ${it.optString("summary")}" }
         val asiLevels = k.optJSONArray("asi_levels")?.strings()?.map { it.toInt() }?.ifEmpty { null } ?: listOf(4, 8, 12, 16, 19)
-        val main = primary(name).plus("Constitution").filter { score(c, abilities.indexOf(it)) < 20 }
-        val top = main.firstOrNull() ?: ""
-        val room = if (top.isEmpty()) 0 else 20 - score(c, abilities.indexOf(top))
-        val even = room >= 2 && score(c, abilities.indexOf(top)) % 2 == 0
-        val picks = listOf(top, if (even) top else main.getOrElse(1) { top })
+        val suggestion = suggestAsi(c)
         val epic = to == 19
         val names = feats.values.filter { val cat = it.getString("category")
             (cat == "General" || (epic && cat == "Epic Boon")) && it.getString("name") != "Ability Score Improvement" }.map { it.getString("name") }.sorted()
@@ -120,7 +116,7 @@ class Core(private val dir: File, private val data: (String) -> String) {
         }
         return JSONObject().put("level", level).put("die", die).put("fixed", die / 2 + 1).put("xp", c.optInt("Xp"))
             .put("next", if (level < 20) xpFor[level] else 0).put("features", arr(features)).put("asi", to in asiLevels).put("epic", epic)
-            .put("picks", arr(picks.filter { it.isNotEmpty() })).put("reason", "Suggested from your class's main abilities.")
+            .put("picks", arr(suggestion.picks)).put("reason", suggestion.reason).put("pending", levelPending(c))
             .put("feats", arr(names)).put("raises", arr(names.filter { effects(it)?.optBoolean("asi_any") == true }))
             .put("subclass", to >= k.optInt("subclass_level", 3).let { if (it <= 0) 3 else it } && load(id).optString("Subclass").isBlank())
             .put("subclasses", arr(k.list("subclasses"))).put("spells", arr(spells)).put("undo", file(id, "undo").exists())
@@ -176,12 +172,16 @@ class Core(private val dir: File, private val data: (String) -> String) {
             }
             "create" -> {
                 val bonus = bonuses(arg("class"), arg("background")).firstOrNull { it.first == arg("bonus") }?.second
-                val scores = (args["scores"] as List<*>).mapIndexed { i, v -> v.toString().toInt() + (bonus?.get(i) ?: 0) }
+                val base = (args["scores"] as List<*>).map { it.toString().toInt() }
+                val mode = when (arg("method")) { "Standard set" -> "array"; "Point buy" -> "pointbuy"; else -> "manual" }
+                val scores = base.mapIndexed { i, v -> v + (bonus?.get(i) ?: 0) }
                 save("c" + System.currentTimeMillis(), JSONObject().put("Name", arg("name")).put("ClassName", arg("class"))
                     .put("Species", arg("species")).put("Size", arg("size"))
                     .put("Picks", JSONObject().apply { if (arg("choice").isNotEmpty()) put("species", arr(listOf(arg("choice")))) }).put("Background", arg("background")).put("Level", 1).put("Xp", 0).put("Subclass", "")
                     .put("Scores", arr(scores)).put("HpRolls", JSONArray()).put("Feats", JSONArray())
-                    .put("ExtraSaves", JSONArray()).put("SkillProficiencies", JSONArray()))
+                    .put("ExtraSaves", JSONArray()).put("SkillProficiencies", JSONArray()).put("ScoreMode", mode).apply {
+                        if (mode != "manual") put("BaseScores", arr(base)).put("BonusScores", arr(bonus ?: List(abilities.size) { 0 }))
+                    })
             }
             "delete" -> { file(id).delete(); file(id, "undo").delete() }
             "sheet" -> load(id).let { return JSONObject().put("name", it.getString("Name")).put("lines", arr(sheet(it))) }

@@ -52,6 +52,7 @@ fun Core.fight(id: String): Fight {
         if (w.getString("name") in picked(c, "mastery")) notes += "Mastery, ${w.optString("mastery")}: ${masteryText(w.optString("mastery"), m, pb)}"
         if (name == "Rogue" && (ranged || "Finesse" in tags)) notes += "Sneak Attack once a turn: +${extra?.optInt("sneak_attack_dice")}d6"
         if (name == "Barbarian" && !ranged && m == str) notes += "While raging: +${extra?.optInt("rage_damage")} damage"
+        if (critFrom(c) < 20) notes += "Critical Hit on ${critFrom(c)} to 20"
         if (per > 1) notes += "$per attacks per action"
         val archery = if (ranged && "Archery" in picked(c, "style")) 2 else 0
         Attack(w.getString("name"), m + (if (trained) pb else 0) + archery + magic - tired,

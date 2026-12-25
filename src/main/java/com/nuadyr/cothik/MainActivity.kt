@@ -33,14 +33,11 @@ class MainActivity : ComponentActivity() {
             var list by remember { mutableStateOf(core.call("list").getJSONArray("list").objects()) }
             var creating by rememberSaveable { mutableStateOf(false) }
             var open by rememberSaveable { mutableStateOf("") }
-            var setup by rememberSaveable { mutableStateOf(false) }
             LaunchedEffect(open) { list = core.call("list").getJSONArray("list").objects() }
-            BackHandler(creating || open != "") { creating = false; open = ""; setup = false }
+            BackHandler(creating || open != "") { creating = false; open = "" }
             Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 when {
-                    creating -> Create(core) { list = core.call("create", it).getJSONArray("list").objects(); creating = false; open = list[0].getString("id")
-                        @Suppress("UNCHECKED_CAST") core.savePicks(open, it["picks"] as Map<String, List<String>>); setup = true }
-                    open != "" && setup -> SetupScreen(core, open) { setup = false }
+                    creating -> Create(core) { list = core.call("create", it).getJSONArray("list").objects(); creating = false }
                     open != "" -> Sheet(core, open, { open = "" }) { val id = open; open = ""; list = core.call("delete", mapOf("id" to id)).getJSONArray("list").objects() }
                     else -> {
                         Title("Your characters")
@@ -100,14 +97,6 @@ class MainActivity : ComponentActivity() {
     info.optJSONObject("gives")?.optString(choice)?.takeIf { it.isNotEmpty() }?.let { Text(it) }
     info.getJSONArray("traits").strings().forEach { Text(it) }
     Picker("Background", bg, backgrounds) { bg = it }
-    val kits = remember(cls) { core.kits(cls) }
-    var kit by remember(cls) { mutableStateOf("A") }
-    Picker("Starting gear", kit, kits.map { it.substringBefore(':') }) { kit = it }
-    Text(kits.firstOrNull { it.startsWith("$kit:") }?.substringAfter(": ") ?: "")
-    var picks by remember(cls, sp, bg) { mutableStateOf(mapOf<String, List<String>>()) }
-    val preview = core.preview(cls, sp, bg, picks)
-    CreateChoices(preview, picks) { picks = it }
-    val missing = preview.asks.filter { (picks[it.key]?.size ?: 0) < it.count }
     Title("Ability scores")
     Picker("Bonus", bonus, bonuses) { bonus = it }
     var method by rememberSaveable { mutableStateOf("Standard set") }
@@ -128,9 +117,8 @@ class MainActivity : ComponentActivity() {
         if (method == "Standard set") l[l.indexOf(v)] = l[i]
         l[i] = v; scores = l
     } }
-    if (missing.isNotEmpty()) Text("Still to choose: " + missing.joinToString { it.label })
-    Button({ done(mapOf("name" to name.trim(), "class" to cls, "species" to sp, "choice" to choice, "size" to size, "background" to bg, "bonus" to bonus, "kit" to kit, "scores" to scores, "picks" to picks)) },
-        Modifier.fillMaxWidth().height(48.dp), enabled = name.isNotBlank() && spent <= 27 && missing.isEmpty()) { Text("Save character") }
+    Button({ done(mapOf("name" to name.trim(), "class" to cls, "species" to sp, "choice" to choice, "size" to size, "background" to bg, "bonus" to bonus, "scores" to scores, "method" to method)) },
+        Modifier.fillMaxWidth().height(48.dp), enabled = name.isNotBlank() && spent <= 27) { Text("Save character") }
 }
 
 @Composable fun Sheet(core: Core, id: String, back: () -> Unit, delete: () -> Unit) {
@@ -152,6 +140,7 @@ class MainActivity : ComponentActivity() {
         6 -> AboutSection(core, id) { version++ }
         else -> {
             sheet.getJSONArray("lines").strings().forEach { Text(it); HorizontalDivider() }
+            ScoresSection(core, id, version) { version++ }
             PickSection(core, id, version) { version++ }
             LevelSection(core, id, version) { version++ }
             OutlinedButton({ confirm = true }, Modifier.fillMaxWidth()) { Text("Delete character", color = MaterialTheme.colorScheme.error) }

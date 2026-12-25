@@ -22,6 +22,7 @@ private const val SCORES = "Raise ability scores"
     var xp by remember(version) { mutableStateOf(info.getInt("xp").toString()) }
     Title("Experience")
     if (level < 20) Text("${info.getInt("xp")} XP. Level ${level + 1} needs ${info.getInt("next")}.")
+    if (info.getBoolean("pending")) Text("You have enough XP to level up.")
     NumberField("Total XP", xp) { xp = it }
     OutlinedButton({ core.call("set_xp", mapOf("id" to id, "xp" to xp)); changed() }, enabled = xp.isNotEmpty()) { Text("Save XP") }
     if (info.getBoolean("undo")) TextButton({ core.call("level_undo", mapOf("id" to id)); changed() }) { Text("Undo last level up") }
@@ -41,14 +42,13 @@ private const val SCORES = "Raise ability scores"
     if (asi) {
         Title("Scores or feat")
         Picker("Choice", choice, listOf(SCORES) + list("feats")) { choice = it; if (it != SCORES) a1 = "" }
-        info.getJSONObject("needs").optString(choice).takeIf { it.isNotEmpty() }?.let { Text("Requires: $it. Check you meet this.") }
         if (choice == SCORES) {
             Text(info.getString("reason"))
             Picker("First +1", a1, abilities) { a1 = it }
             Picker("Second +1", a2, abilities) { a2 = it }
         }
-        if (choice == "Resilient") Picker("Saving throw and +1", save, abilities - list("saves").toSet()) { save = it; a1 = it }
-        else if (choice in list("raises")) Picker("Feat +1", a1, info.getJSONObject("allowed").optJSONArray(choice)?.strings() ?: abilities) { a1 = it }
+        if (choice == "Resilient") Picker("Saving throw", save, abilities) { save = it }
+        if (choice in list("raises")) Picker("Feat +1", a1, abilities) { a1 = it }
     }
     val needs = info.getBoolean("subclass")
     if (needs) {
@@ -57,7 +57,7 @@ private const val SCORES = "Raise ability scores"
         else Picker("Subclass", subclass, list("subclasses")) { subclass = it }
     }
     if (list("spells").isNotEmpty()) { Title("Spells"); list("spells").forEach { Text(it) } }
-    val ready = !asi || (choice.isNotEmpty() && (choice != SCORES || (a1.isNotEmpty() && a2.isNotEmpty())) && (choice != "Resilient" || save.isNotEmpty()) && (choice !in list("raises") || a1.isNotEmpty()))
+    val ready = !asi || (choice.isNotEmpty() && (choice != SCORES || (a1.isNotEmpty() && a2.isNotEmpty())) && (choice != "Resilient" || save.isNotEmpty()))
     Button({
         core.call("level_up", mapOf("id" to id, "hp" to hp, "a1" to a1, "a2" to a2, "save" to save,
             "feat" to if (asi && choice != SCORES) choice else "", "subclass" to if (needs) subclass else ""))
