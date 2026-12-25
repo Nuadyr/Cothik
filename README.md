@@ -23,18 +23,17 @@ It never rolls dice. It looks at your character and says things like *"Roll one 
 **Not built yet:** multiclassing; features of the 36 subclasses that are not in the free SRD; spell descriptions (by design, the book has them); healing and scaling hints for spells outside the SRD; feat benefits other than the ones listed in `data/PROVENANCE.md`.
 
 ## Layout
-- `core/` - C# rules and advice engine (`Cothik.Core`, no UI, unit tested)
-- `app/` - C# Android app (.NET 10 for Android, native views)
-- `tests/` - xUnit tests for the engine
+- `app/` - Kotlin Android app (Jetpack Compose), unit tests in `app/src/test/`
+- `core/`, `tests/`, `bridge/`, `app/*.cs` - legacy C#, not built; kept as the porting reference
 - `data/` - structured mechanics: classes, spells, backgrounds, feats, species (see `data/PROVENANCE.md`)
 - `tools/` - Python: `validate_data.py` checks the data files; `build_srd_data.py` rebuilds the SRD-based files
 
 ## Build
 - CI: push to GitHub; the **Build APK** workflow tests, builds and uploads one signed `Cothik.apk`. Tag `v0.1.0` to attach it to a release.
 - Signing: add repo secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` (optional `ANDROID_KEY_ALIAS`), otherwise a throwaway key is used (updates will not install over older builds, and Android removes the saved characters when you uninstall to install one). **Back up your characters first** (Characters and backup), or set the secrets once so updates install over the top. To make a key: `keytool -genkeypair -keystore release.jks -alias release -keyalg RSA -keysize 2048 -validity 10000`, then `base64 -w0 release.jks` for the secret.
-- Local: `scripts/build-apk.sh` (needs the .NET 10 SDK and a JDK).
-- Tests only: `dotnet test tests/Cothik.Core.Tests/Cothik.Core.Tests.csproj`
-- Android package id: `com.nuadyr.cothik`
+- Local: `scripts/build-apk.sh` (needs Gradle 8.11.1, the Android SDK and JDK 21+).
+- Tests only: `gradle :app:testReleaseUnitTest`
+- Android package id: `com.nuadyr.cothik.preview`
 
 ## Rights
 The Player's Handbook is copyrighted by Wizards of the Coast. This repo contains **no book text** -
